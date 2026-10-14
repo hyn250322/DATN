@@ -1,0 +1,64 @@
+# Dữ liệu ảnh và kết quả chạy (không commit)
+data/
+runs/
+
+# Môi trường Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Khóa API / biến môi trường
+.env
+.env.*
+*.key
+secrets/
+*credentials*.json
+kaggle.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Trọng số mô hình
+*.pt
+*.pth
+*.tflite
+*.onnx
+
+# Gói tải lên Kaggle (sinh bởi src/make_kaggle_package.py)
+kaggle_upload/
+kaggle_upload.zip
+kaggle_ckpt_*.zip
+
+# Dữ liệu chuẩn của test so tensor (có ảnh, sinh bằng src/make_app_golden.py)
+app/test/golden/
+
+# Tệp công cụ / điều phối (giữ trên máy, không đưa lên kho)
+CLAUDE.md
+claude.md
+.claude/
+TASKS.md
+docs/PROGRESS.md
+run_loop.ps1
+loop.zip
+GiaoViec*.md
+GIAOVIEC*.md
+docs/GiaoViec*.md
+docs/GIAOVIEC*.md
+*prompt*.md
+*prompt*.txt
+
+# Tệp nén, khóa Kaggle, token
+*.zip
+.kaggle/
+*token*
+*.pem
+
+# Ảnh (dữ liệu, mẫu, hình): không đưa lên kho
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.gif
+*.bmp
