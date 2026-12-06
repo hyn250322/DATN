@@ -149,6 +149,7 @@ def main(argv=None):
     ap.add_argument("--device", default="auto")
     ap.add_argument("--no_feat", action="store_true", help="bỏ bước cosine (chỉ để thử nhanh)")
     ap.add_argument("--dry", action="store_true", help="không ghi lại external_metadata.csv")
+    ap.add_argument("--khong_bang", action="store_true", help="không vẽ bảng ảnh (chỉ áp lọc trùng + danh sách duyệt)")
     ap.add_argument("--bang", nargs="*", default=[],
                     help="bảng ảnh riêng TEN:ID_DAU:ID_CUOI (vd. 15b:EXT-15-0046:EXT-15-0099) -> runs/external_review/bo_sung/TEN.jpg")
     ap.add_argument("--bo_sung", action="store_true",
@@ -239,6 +240,8 @@ def main(argv=None):
             w.writeheader()
             w.writerows(rows)
         print(f"ghi {a.meta}")
+    if a.khong_bang:
+        return
     contact_sheets(rows, Path(a.review))
     for b in a.bang:
         ten, dau, cuoi = b.split(":")

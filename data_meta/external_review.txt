@@ -1,0 +1,451 @@
+EXT-01-0016 cà chua lẫn ớt chuông, không có loại chính
+EXT-01-0027 món đã nấu (cà chua nướng với phô mai)
+EXT-01-0029 hai loại ngang nhau (cà chua và quả sọc xanh) (phân vân)
+EXT-02-0002 quầy hoa là chính, không thấy rõ cà rốt
+EXT-02-0003 cận cảnh mặt cắt, khó nhận ra
+EXT-02-0004 bản đồ, biểu đồ
+EXT-02-0005 món đã chế biến (gỏi bào)
+EXT-02-0008 kệ siêu thị nhiều loại, không có loại chính
+EXT-02-0012 hạt giống, không phải củ
+EXT-02-0013 củ trắng, nhiều khả năng là củ cải vàng (parsnip) (phân vân)
+EXT-02-0015 máy thu hoạch, không thấy củ
+EXT-02-0018 tủ lạnh, không liên quan
+EXT-02-0020 cà rốt lẫn súp lơ xanh và rau lá, không có loại chính (phân vân)
+EXT-02-0023 quả họ cam quýt, không phải cà rốt
+EXT-02-0025 quầy chợ nhiều loại, không có loại chính
+EXT-03-0001 món chiên
+EXT-03-0002 giấy ghi chú, không liên quan
+EXT-03-0003 món ăn
+EXT-03-0004 khoai thái hạt lựu, đã chế biến
+EXT-03-0008 tấm bia tưởng niệm là chính, khoai quá nhỏ
+EXT-03-0009 biển cảnh báo và bột xanh, không liên quan
+EXT-03-0010 củ vỡ ngoài đồng, không rõ loại
+EXT-03-0011 củ nhỏ trên tay, không rõ là khoai tây (phân vân)
+EXT-03-0015 củ to có lá, nhiều khả năng là su hào hoặc củ cải (phân vân)
+EXT-03-0018 chợ nhiều loại, ở xa
+EXT-03-0020 khoai lẫn bắp ngô, không có loại chính (phân vân)
+EXT-03-0023 xe chở rơm, không liên quan
+EXT-03-0027 quầy chợ nhiều loại, không có loại chính
+EXT-03-0030 bồn cây trang trí, khoai quá nhỏ
+EXT-04-0002 củ nhỏ thành bó, có thể là hành tím (phân vân)
+EXT-04-0003 món chiên
+EXT-04-0007 hành băm đang xào
+EXT-04-0008 hành lá hoặc tỏi tây, sai loại
+EXT-04-0009 cánh đồng, không thấy củ
+EXT-04-0011 món ăn
+EXT-04-0012 rau củ thái lẫn lộn trên thớt
+EXT-04-0019 lối đi chợ, rau lá là chính
+EXT-04-0022 chợ, không rõ hành (phân vân)
+EXT-04-0025 hành lá, sai loại
+EXT-04-0028 món ăn
+EXT-04-0030 búp bê trang trí, không liên quan
+EXT-05-0001 cà chua và ớt chuông là chính
+EXT-05-0002 cà chua và ớt là chính
+EXT-05-0005 tỏi treo quá xa, không rõ (phân vân)
+EXT-05-0013 tượng người cầm tỏi
+EXT-05-0015 quầy chợ cam và hàng khác, không thấy tỏi
+EXT-05-0018 tỏi non có thân lá, khác hẳn củ tỏi (phân vân)
+EXT-05-0019 bánh pizza
+EXT-05-0020 tỏi đen, đã chế biến
+EXT-05-0021 người ở chợ là chính, tỏi không rõ (phân vân)
+EXT-05-0024 bình gốm, không liên quan
+EXT-05-0026 tỏi đen, đã chế biến
+EXT-05-0027 đồ ngâm dầu, đã chế biến
+EXT-05-0028 dụng cụ bóc tỏi là chính (phân vân)
+EXT-06-0002 cửa hàng có bảng chữ, không thấy dưa leo
+EXT-06-0004 món salad
+EXT-06-0005 quả xanh cuộn tròn, không phải dưa leo
+EXT-06-0007 khay đồ ăn (dưa muối, khoai chiên)
+EXT-06-0010 chợ nhiều loại, không có loại chính
+EXT-06-0013 nhiều loại củ lẫn lộn
+EXT-06-0015 nhà kính, không thấy rõ quả (phân vân)
+EXT-06-0017 kệ hàng nhiều loại, không có loại chính (phân vân)
+EXT-06-0018 cây và lá, không thấy rõ quả
+EXT-06-0019 món ăn
+EXT-06-0026 bãi cỏ, không liên quan
+EXT-06-0027 người trong vườn, không thấy quả
+EXT-06-0029 khay cà chua, dưa leo, cà tím, không có loại chính
+EXT-07-0001 ảnh đen trắng, quả cảnh trang trí
+EXT-07-0002 sân khấu trang trí Halloween
+EXT-07-0003 công viên, bí quá xa
+EXT-07-0004 hạt bí
+EXT-07-0005 bí đã sơn vẽ
+EXT-07-0009 khu vườn, bí quá xa
+EXT-07-0010 đống rơm, bí quá nhỏ
+EXT-07-0011 phòng khách, không thấy rõ bí
+EXT-07-0012 đèn bí khắc Halloween
+EXT-07-0013 bí khắc Halloween
+EXT-07-0014 bàn tiệc, không thấy rõ bí
+EXT-07-0015 đường phố, bí quá nhỏ
+EXT-07-0019 tượng trang trí
+EXT-07-0023 đồ gốm hình quả bí
+EXT-07-0025 nhiều loại quả lẫn lộn
+EXT-07-0026 bí khắc Halloween
+EXT-07-0028 tượng ghép từ quả, không phải quả tự nhiên (phân vân)
+EXT-07-0029 cận cảnh vỏ, khó nhận ra (phân vân)
+EXT-08-0006 khối bắp cải tím cắt tạo hình nghệ thuật (phân vân)
+EXT-08-0009 phố chợ, không có loại chính
+EXT-08-0011 người trong ruộng ngô
+EXT-08-0014 cận cảnh lá với giọt nước
+EXT-08-0015 tranh vẽ
+EXT-08-0016 lá tối, không rõ (phân vân)
+EXT-08-0018 người trên ruộng, quá xa (phân vân)
+EXT-08-0021 bắp cải lẫn ớt đỏ, không có loại chính (phân vân)
+EXT-08-0023 cánh đồng xa (phân vân)
+EXT-08-0024 xe máy chở bắp cải, quá xa (phân vân)
+EXT-08-0025 quầy hành tây, cà rốt, không có bắp cải
+EXT-08-0028 ảnh đen trắng chợ cũ
+EXT-08-0030 hình đồ họa có chữ
+EXT-09-0011 món đã nấu
+EXT-09-0012 hình vẽ vector
+EXT-09-0013 nhiều loại rau củ, không có loại chính
+EXT-09-0014 biển tên đường
+EXT-09-0015 quầy súp lơ nhiều màu lẫn lộn
+EXT-09-0016 nhiều loại lẫn lộn (củ cải, nho)
+EXT-09-0020 biển báo trong vườn
+EXT-09-0021 lá đỏ, không liên quan
+EXT-09-0022 ảnh ghép
+EXT-09-0023 hộp cơm, súp lơ trong túi (phân vân)
+EXT-09-0026 cận cảnh cuống, có thể là bông cải non (phân vân)
+EXT-09-0028 món đã nấu
+EXT-10-0003 ảnh ghép, màu bị biến đổi (phân vân)
+EXT-10-0006 món đã nấu
+EXT-10-0007 món ăn
+EXT-10-0008 súp lơ tím và cam, khác hẳn màu (phân vân)
+EXT-10-0009 súp lơ cam, khác hẳn màu (phân vân)
+EXT-10-0013 rau củ nướng
+EXT-10-0015 súp lơ băm, đã chế biến (phân vân)
+EXT-10-0016 chợ nhiều loại, không có loại chính
+EXT-10-0020 súp lơ romanesco, giống khác hẳn
+EXT-10-0022 nhiều loại rau củ, không có loại chính (phân vân)
+EXT-10-0023 súp lơ tím cắt đôi, khác hẳn màu (phân vân)
+EXT-10-0024 biểu đồ
+EXT-10-0028 chợ nhiều loại, không có loại chính
+EXT-11-0001 quầy chợ nhiều loại, không có loại chính (phân vân)
+EXT-11-0008 quầy chợ ớt, dưa leo, cà tím, không có loại chính (phân vân)
+EXT-11-0010 vườn, không thấy rõ quả (phân vân)
+EXT-11-0013 cà tím trắng, khác hẳn màu (phân vân)
+EXT-11-0014 cà pháo, là lớp ngoài phạm vi khi huấn luyện
+EXT-11-0017 cây, không thấy rõ quả (phân vân)
+EXT-11-0021 cà tím chiên
+EXT-11-0022 quả vàng chín, khác hẳn (phân vân)
+EXT-11-0023 cà ngâm, đã chế biến
+EXT-11-0024 cà xanh tròn kiểu Thái, là lớp ngoài phạm vi khi huấn luyện
+EXT-11-0026 cà xanh kiểu Thái, là lớp ngoài phạm vi khi huấn luyện
+EXT-11-0029 quầy chợ đậu, củ, cà, không có loại chính
+EXT-11-0030 tượng trang trí trong vườn
+EXT-12-0001 bụi cây xa, không thấy quả (phân vân)
+EXT-12-0002 ớt chuông và cà chua, ớt chuông là lớp ngoài phạm vi
+EXT-12-0005 ớt khô vụn, đã chế biến (phân vân)
+EXT-12-0009 ớt khô (phân vân)
+EXT-12-0014 chuỗi ớt khô treo (phân vân)
+EXT-12-0017 người trên ruộng, không thấy quả
+EXT-12-0019 quầy tỏi treo và gia vị, không có ớt chính
+EXT-12-0023 món cà chua và phô mai
+EXT-12-0025 người là chính, ớt quá nhỏ (phân vân)
+EXT-12-0026 người trên ruộng, ớt quá nhỏ (phân vân)
+EXT-12-0029 ớt khô với bánh mì dẹt (phân vân)
+EXT-12-0030 ớt khô (phân vân)
+EXT-13-0003 khổ qua chín bổ đôi màu cam, khác hẳn (phân vân)
+EXT-13-0011 khổ qua chín màu cam (phân vân)
+EXT-13-0012 hạt khổ qua
+EXT-13-0020 khổ qua chín bổ đôi màu cam (phân vân)
+EXT-13-0022 khổ qua chín nứt trên cây (phân vân)
+EXT-13-0024 khổ qua chín màu cam (phân vân)
+EXT-13-0025 khổ qua chín màu cam, nhỏ (phân vân)
+EXT-14-0003 hoa vàng, không thấy quả
+EXT-14-0004 hoa trắng, không thấy quả
+EXT-14-0006 bầu khô (phân vân)
+EXT-14-0007 tay cầm hoa, không thấy quả
+EXT-14-0009 bầu cảnh có đốm (phân vân)
+EXT-14-0010 hoa, không thấy quả
+EXT-14-0012 bãi đất xa, quả quá nhỏ
+EXT-14-0015 vỏ bầu khô
+EXT-14-0016 hoa, không thấy quả
+EXT-14-0017 cây con
+EXT-14-0018 bầu khô cắt làm bát
+EXT-14-0019 vật dụng làm từ vỏ bầu
+EXT-14-0021 hạt
+EXT-14-0022 hoa, không thấy quả
+EXT-14-0025 bầu khô trưng bày
+EXT-14-0027 phòng trưng bày bầu khô
+EXT-14-0028 bình trang trí
+EXT-15-0001 củ cải đã nấu
+EXT-15-0003 món mì
+EXT-15-0006 món ăn
+EXT-15-0007 món canh
+EXT-15-0008 củ cải muối sợi
+EXT-15-0010 món ăn
+EXT-15-0011 món chiên
+EXT-15-0012 mầm củ cải
+EXT-15-0013 sơ đồ
+EXT-15-0014 bát đĩa món ăn
+EXT-15-0015 món ăn
+EXT-15-0016 món canh
+EXT-15-0018 củ cải đã chế biến
+EXT-15-0020 món cá
+EXT-15-0021 củ cải đỏ, khác hẳn
+EXT-15-0022 món sashimi
+EXT-15-0023 củ cải bào
+EXT-15-0025 chai lọ, không liên quan
+EXT-15-0026 củ cải đỏ ruột hồng, khác hẳn
+EXT-15-0027 hoa củ cải
+EXT-15-0028 món cơm
+EXT-16-0002 xe bán hàng, không thấy rõ khoai (phân vân)
+EXT-16-0003 khoai nướng bổ đôi (phân vân)
+EXT-16-0005 khoai thái hạt lựu trong nồi
+EXT-16-0006 lá khoai, không thấy củ
+EXT-16-0007 bản đồ
+EXT-16-0014 món hầm
+EXT-16-0016 ảnh đen trắng cánh đồng
+EXT-16-0017 người bán hàng, nhiều loại (phân vân)
+EXT-16-0019 có thể là khoai mỡ hoặc khoai sọ (phân vân)
+EXT-16-0023 ruộng lá, không thấy củ
+EXT-16-0024 quầy nhiều loại củ, không có loại chính (phân vân)
+EXT-16-0025 khoai luộc với trứng
+EXT-17-0002 rau muống xào
+EXT-17-0003 hoa
+EXT-17-0004 người dưới ao, quá xa
+EXT-17-0006 mặt hồ, không thấy rau
+EXT-17-0007 thuyền ở xa
+EXT-17-0009 tay cầm hoa
+EXT-17-0010 hoa là chính (phân vân)
+EXT-17-0011 hoa
+EXT-17-0012 thuyền ở xa
+EXT-17-0013 cây không rõ loại (phân vân)
+EXT-17-0015 hoa
+EXT-17-0017 hoa là chính (phân vân)
+EXT-17-0018 ao xa
+EXT-17-0019 hoa
+EXT-17-0021 hoa
+EXT-17-0023 hoa trắng to, có thể là loài khác
+EXT-17-0024 ao xa
+EXT-17-0025 hoa trắng
+EXT-17-0026 cây không rõ loại (phân vân)
+EXT-17-0029 sông xa
+EXT-17-0030 ao xa
+EXT-18-0001 bắp chuối, không thấy rõ quả (phân vân)
+EXT-18-0003 đống rác hữu cơ
+EXT-18-0005 người bưng đĩa, không thấy rõ quả
+EXT-18-0007 phòng trưng bày
+EXT-18-0010 xe tải
+EXT-18-0011 ảnh cận cảnh mờ, không nhận ra
+EXT-18-0014 ảnh đen trắng cũ
+EXT-18-0015 toa tàu có chữ
+EXT-18-0016 nghi lễ, chuối lẫn đồ khác (phân vân)
+EXT-18-0018 món ăn
+EXT-18-0024 thân chuối cắt
+EXT-18-0025 món hầm
+EXT-18-0026 khu vườn
+EXT-18-0027 cây chuối, không thấy quả (phân vân)
+EXT-18-0028 phao chuối trên biển
+EXT-18-0030 cây chuối và công trình, không thấy quả
+EXT-19-0001 múi đã lột, lẫn bưởi (phân vân)
+EXT-19-0002 bảng so sánh nhiều loại cam quýt
+EXT-19-0003 đống quả nhỏ, có thể là quýt (phân vân)
+EXT-19-0004 nước cam, nước ngọt, lẫn lộn (phân vân)
+EXT-19-0006 quả vàng xanh, có thể là chanh hoặc bưởi (phân vân)
+EXT-19-0007 chợ đêm tối, không nhận ra
+EXT-19-0008 quýt có lá, quýt là lớp ngoài phạm vi (phân vân)
+EXT-19-0010 quầy chợ nhiều loại
+EXT-19-0014 tranh minh họa cũ
+EXT-19-0015 quả bí thối
+EXT-19-0020 sơ đồ
+EXT-19-0021 quầy buffet trái cây cắt (phân vân)
+EXT-19-0024 quả nhỏ có lá, có thể là quýt (phân vân)
+EXT-19-0025 cây quả nhỏ, có thể là quất (phân vân)
+EXT-19-0028 lọ mứt
+EXT-19-0030 quả vàng, có thể là chanh hoặc bưởi (phân vân)
+EXT-20-0003 xoài lẫn chuối và quả khác, không có loại chính (phân vân)
+EXT-20-0005 cận cảnh vỏ, khó nhận ra (phân vân)
+EXT-20-0027 hạt xoài
+EXT-21-0008 quả tròn vỏ nhạt, không chắc là dưa hấu (phân vân)
+EXT-21-0018 dứa là chính
+EXT-21-0019 quả bí, không phải dưa hấu
+EXT-21-0021 tòa nhà, không liên quan
+EXT-22-0006 bãi cỏ, không thấy quả
+EXT-22-0009 quầy trái cây nhiều loại, không có loại chính
+EXT-22-0017 bàn lễ nhiều loại quả, ở xa
+EXT-22-0021 cây xương rồng, không thấy quả (phân vân)
+EXT-22-0025 vườn cây, không thấy quả
+EXT-22-0027 thanh long vàng, khác hẳn (phân vân)
+EXT-23-0001 ảnh bày đồ, dứa quá nhỏ, không có loại chính
+EXT-23-0004 tòa nhà
+EXT-23-0005 dưa lưới là chính (phân vân)
+EXT-23-0011 hình vẽ minh họa
+EXT-23-0014 dứa cảnh màu hồng, khác hẳn (phân vân)
+EXT-23-0015 vải dệt từ sợi dứa
+EXT-23-0017 khung dệt
+EXT-23-0018 ruộng cây, không thấy quả
+EXT-23-0020 xe bán dưa hấu
+EXT-23-0022 tượng trang trí bằng trái cây
+EXT-23-0026 dụng cụ gọt dứa
+EXT-23-0028 chỉ có ngọn lá dứa (phân vân)
+EXT-23-0030 chỉ có ngọn lá dứa (phân vân)
+EXT-24-0002 hoa, không thấy quả
+EXT-24-0003 cây ở xa, không thấy rõ quả
+EXT-24-0006 ngọn cây, không thấy quả
+EXT-24-0012 người dưới cây, quá xa
+EXT-24-0013 quả cắt bị mốc (phân vân)
+EXT-24-0015 hạt
+EXT-24-0016 cây ở xa
+EXT-24-0023 cây ở xa trên nền trời
+EXT-24-0024 hoa
+EXT-24-0025 nhà và vườn, không thấy quả
+EXT-24-0027 hàng cây, không thấy rõ quả
+EXT-24-0030 hoa
+EXT-25-0002 ảnh đen trắng người làm việc
+EXT-25-0003 quả cam trên cây, không chắc là ổi (phân vân)
+EXT-25-0004 cây, không thấy rõ quả (phân vân)
+EXT-25-0006 quả đỏ đốm, không chắc là ổi (phân vân)
+EXT-25-0008 quả cắt ruột đỏ, không chắc là ổi (phân vân)
+EXT-25-0010 quả hình chuông, là mận hoặc roi, sai loại
+EXT-25-0012 xưởng, không liên quan
+EXT-25-0023 lá và nụ, không thấy quả (phân vân)
+EXT-25-0029 quả feijoa, sai loại (feijoa là lớp ngoài phạm vi khi huấn luyện)
+EXT-25-0030 quả nhỏ, có thể là ổi dâu (phân vân)
+EXT-26-0005 ảnh bày nhiều loại quả, không có loại chính
+EXT-26-0008 ảnh bày nhiều loại quả, không có loại chính
+EXT-26-0010 ảnh ghép (phân vân)
+EXT-26-0030 đường phố và tượng, không liên quan
+EXT-27-0005 cây ở xa (phân vân)
+EXT-27-0008 miếng màu nâu, đã chế biến
+EXT-27-0018 tay cầm vật màu xanh, không liên quan
+EXT-27-0022 cây ở xa
+EXT-27-0025 người đóng hộp, không thấy rõ mít (phân vân)
+EXT-27-0026 hạt mít
+EXT-28-0005 quầy hàng, không thấy rõ sầu riêng
+EXT-28-0012 khay làm từ vỏ, sản phẩm chế biến
+EXT-28-0020 mãng cầu xiêm trên cây, sai loại
+EXT-29-0001 đồ khô trong hộp, lẫn lộn (phân vân)
+EXT-29-0003 cửa hàng đồ khô
+EXT-29-0007 hạt và quả khác trên tay, không rõ (phân vân)
+EXT-29-0011 quả đỏ sẫm, có thể là vải (phân vân)
+EXT-29-0013 quả quá nhỏ trong khung
+EXT-29-0014 quả quá nhỏ trong khung (phân vân)
+EXT-29-0015 quả nâu to, có thể là hồng xiêm (phân vân)
+EXT-29-0019 bãi cỏ xa
+EXT-29-0030 nhãn khô
+EXT-30-0001 quả có lông, có thể là chôm chôm (phân vân)
+EXT-30-0002 vải đã chế biến (phân vân)
+EXT-30-0005 cây ở xa (phân vân)
+EXT-30-0010 khay đồ màu đỏ, không rõ (phân vân)
+EXT-30-0012 vườn cây ở xa
+EXT-30-0018 cận cảnh, khó nhận ra (phân vân)
+EXT-30-0030 cây ở xa
+EXT-OOS-0141 cảnh bếp có cà chua, chứa lớp trong phạm vi
+EXT-OOS-0143 có cà tím cạnh ớt chuông, chứa lớp trong phạm vi
+EXT-OOS-0148 sạp có dưa leo, cà rốt, chứa lớp trong phạm vi
+EXT-OOS-0149 hình vẽ biểu tượng, không phải ảnh chụp
+EXT-OOS-0181 sạp rau, có thể có bắp cải hoặc dưa leo (phân vân)
+EXT-OOS-0013 vườn chụp xa, không thấy quả
+EXT-OOS-0015 quả to giống cam, khó chắc là quýt (phân vân)
+EXT-OOS-0091 chỉ có tua cuốn, không thấy quả
+EXT-OOS-0096 bí đỏ chiếm gần hết ảnh, chứa lớp trong phạm vi
+EXT-OOS-0097 chỉ có hoa, không chắc là su su (phân vân)
+EXT-OOS-0098 chỉ có hoa, không chắc là su su (phân vân)
+EXT-OOS-0172 công trường, không thấy túi nilon
+EXT-OOS-0175 con cá dưới nước, sai chủ đề
+EXT-OOS-0178 tàu điện, sai chủ đề
+EXT-OOS-0180 túi rất nhỏ, chủ thể là người (phân vân)
+EXT-OOS-0158 bánh nến, khó thấy bàn tay (phân vân)
+EXT-OOS-0104 giàn cây, quả nhỏ khó thấy (phân vân)
+EXT-OOS-0110 chỉ có lá dây leo (phân vân)
+EXT-OOS-0079 ảnh hiển vi, không phải bí ngòi
+EXT-OOS-0049 sạp có chôm chôm, chứa lớp trong phạm vi
+EXT-OOS-0004 nền có quả tròn nâu giống nhãn (phân vân)
+EXT-OOS-0006 quả bầu khô đựng trà mate, không phải bưởi
+EXT-OOS-0022 tầng dưới là cam, chứa lớp trong phạm vi
+EXT-OOS-0024 ảnh ghép, có ớt
+EXT-OOS-0028 người đứng cạnh biển báo, không thấy chanh
+EXT-OOS-0030 sạp có cà chua, hành tây, chứa lớp trong phạm vi
+EXT-OOS-0125 món ăn có lát cà rốt, chứa lớp trong phạm vi
+EXT-OOS-0128 chợ nhiều rau, có cà chua, bắp cải
+EXT-OOS-0129 giỏ trông như khoai tây, bên phải có hành tây
+EXT-OOS-0127 cải cầu vồng, không phải củ dền (phân vân)
+EXT-OOS-0164 cà chua lát nổi bật trong đĩa salad (phân vân)
+EXT-OOS-0169 ảnh ghép 4 khung
+EXT-OOS-0133 hoa hậu đứng cạnh sạp, sai chủ đề
+EXT-OOS-0134 đầu máy xe lửa, sai chủ đề
+EXT-OOS-0136 sân ga, sai chủ đề
+EXT-OOS-0139 cảnh làng, không thấy gừng
+EXT-OOS-0057 nghi quả mamey, không phải hồng xiêm (phân vân)
+EXT-OOS-0058 nghi quả mamey, không phải hồng xiêm (phân vân)
+EXT-OOS-0081 ảnh ghép có chữ, chứa khổ qua và bí
+EXT-OOS-0085 ruộng chụp xa, không thấy quả
+EXT-OOS-0089 ruộng trống, không thấy quả
+EXT-OOS-0069 chữ thư pháp, không phải ảnh quả
+EXT-OOS-0065 ảnh lóa sáng, khó nhận (phân vân)
+EXT-07-0031 quả trắng, không phải bí đỏ (phân vân)
+EXT-07-0032 chủ yếu hoa và lá
+EXT-07-0033 chỉ có hoa
+EXT-07-0034 chỉ có lá
+EXT-07-0035 bí vỏ trắng xám, khác hẳn bí đỏ (phân vân)
+EXT-07-0038 quả non nhỏ, lá chiếm gần hết ảnh (phân vân)
+EXT-07-0039 quả nhỏ, chụp xa trên bãi cát (phân vân)
+EXT-07-0040 hoa, quả non rất nhỏ
+EXT-07-0042 chỉ có lá
+EXT-07-0044 chỉ có lá
+EXT-07-0045 quả non nhỏ, lá giống lá dưa hấu (phân vân)
+EXT-14-0033 lá và hoa, không thấy quả
+EXT-14-0039 lá và hoa, không thấy quả
+EXT-14-0040 quả bầu khô
+EXT-14-0041 chỉ có lá
+EXT-14-0042 quả nhỏ, chụp xa (phân vân)
+EXT-14-0044 quả bị lá che gần hết (phân vân)
+EXT-15-0031 cây củ cải dại ra hoa, không thấy củ
+EXT-15-0032 chỉ có hoa
+EXT-15-0033 cây ra hoa, không thấy củ
+EXT-15-0034 chỉ có lá, không thấy củ
+EXT-15-0035 cây ra hoa, không thấy củ
+EXT-15-0036 chỉ có hoa
+EXT-15-0037 chỉ có hoa
+EXT-15-0038 chỉ có hoa
+EXT-15-0039 cây ra hoa, không thấy củ
+EXT-15-0040 cây ra hoa, không thấy củ
+EXT-15-0041 chỉ có hoa
+EXT-15-0042 cây ra hoa, không thấy củ
+EXT-15-0043 chỉ có hoa
+EXT-15-0044 chỉ có hoa
+EXT-15-0045 chỉ có hoa
+EXT-17-0031 vũng nước, chỉ có hoa
+EXT-17-0032 thảm hoa
+EXT-17-0033 hoa cận cảnh
+EXT-17-0034 hoa nổi bật hơn lá (phân vân)
+EXT-17-0035 hoa cận cảnh
+EXT-17-0036 thảm cây chụp xa (phân vân)
+EXT-17-0037 hoa chiếm phần lớn ảnh
+EXT-17-0039 bãi cỏ có hoa nhỏ, không rõ là rau muống
+EXT-17-0041 chủ yếu hoa
+EXT-17-0043 dây bò thưa, lá rất ít (phân vân)
+EXT-18-0031 chủ yếu cụm hoa, quả rất nhỏ
+EXT-18-0032 chuối cảnh quả hồng, khác chuối ăn
+EXT-18-0033 chuối cảnh quả hồng, khác chuối ăn
+EXT-18-0036 cả cây chụp xa, không rõ quả
+EXT-18-0037 chuối cảnh quả hồng, khác chuối ăn
+EXT-18-0038 vật khô, không nhận ra quả chuối
+EXT-18-0039 chuối cảnh quả hồng, khác chuối ăn
+EXT-18-0040 chuối cảnh quả hồng, khác chuối ăn
+EXT-18-0041 buồng nhỏ, chụp xa (phân vân)
+EXT-18-0042 buồng nhỏ, bắp chuối nổi bật (phân vân)
+EXT-18-0045 chỉ có bắp chuối
+EXT-19-0031 chỉ có hoa
+EXT-19-0032 cây chụp xa, quả rất nhỏ
+EXT-19-0033 tán cây, không thấy quả
+EXT-19-0035 cây chụp xa, quả rất nhỏ
+EXT-19-0036 chỉ có lá
+EXT-19-0039 bụi cây, không thấy quả
+EXT-19-0040 cây chụp xa, không thấy quả
+EXT-19-0041 chỉ có lá
+EXT-19-0042 cây chụp xa, quả nhỏ (phân vân)
+EXT-19-0043 rừng cây, không thấy quả
+EXT-19-0045 quả xanh vàng rụng, nghi cam chua hoặc chanh (phân vân)
+EXT-15-0046 món sashimi, chỉ có củ cải bào
+EXT-15-0050 luống rau, chỉ thấy lá
+EXT-15-0051 giàn phơi củ cải chụp xa (phân vân)
+EXT-15-0054 củ cải đã bào sợi
+EXT-15-0056 món oden đã nấu
+EXT-15-0057 búp bê đặt trên lá, không thấy củ
+EXT-15-0059 bia đá, không thấy củ cải
+EXT-15-0060 đồi hoa, không thấy củ
+ 
