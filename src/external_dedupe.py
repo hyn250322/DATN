@@ -149,6 +149,8 @@ def main(argv=None):
     ap.add_argument("--device", default="auto")
     ap.add_argument("--no_feat", action="store_true", help="bỏ bước cosine (chỉ để thử nhanh)")
     ap.add_argument("--dry", action="store_true", help="không ghi lại external_metadata.csv")
+    ap.add_argument("--bo_sung", action="store_true",
+                    help="thêm bảng ảnh riêng cho ảnh iNaturalist bổ sung: runs/external_review/bo_sung/<tu_khoa>.jpg")
     a = ap.parse_args(argv)
     t0 = time.time()
 
@@ -236,6 +238,8 @@ def main(argv=None):
             w.writerows(rows)
         print(f"ghi {a.meta}")
     contact_sheets(rows, Path(a.review))
+    if a.bo_sung:
+        contact_sheets([r for r in rows if r["nguon"] == "inaturalist"], Path(a.review) / "bo_sung")
     print(f"bảng ảnh: {a.review} ({len(keys)} tệp), xong sau {time.time() - t0:.0f}s")
     return rows
 

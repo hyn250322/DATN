@@ -269,14 +269,26 @@ def inat_taxon(name):
     return _taxon_cache[name]
 
 
-def inat_candidates(sci, limit):
-    tid = inat_taxon(sci)
+# Bổ sung iNaturalist cho lớp thiếu ảnh sau duyệt (người dùng yêu cầu 07/12/2026). taxon_id tra bằng /v1/taxa:
+# - 15: iNat không có Raphanus sativus var. longipinnatus -> dùng Raphanus raphanistrum sativus (995125, củ cải nói chung).
+# - 19: "Citrus sinensis" trên iNat trả về Citrus × aurantium (331122, gộp cả cam chua/cam đắng).
+# uu_tien_qua: lấy trước quan sát có chú thích "Flowers and Fruits" = "Fruits or Seeds" (term_id=12, term_value_id=14,
+# kiểm qua /v1/controlled_terms), rồi mới đến quan sát khác. Không dùng cho 15, 17 (phần ăn được là củ / lá).
+INAT_BO_SUNG = {
+    "15": (995125, False), "17": (164077, False), "7": (122869, True),
+    "14": (164415, True), "18": (62911, True), "19": (331122, True),
+}
+
+
+def inat_candidates(sci, limit, taxon_id=None, chi_qua=False):
+    tid = taxon_id or inat_taxon(sci)
     if tid is None:
         return []
+    loc = "&term_id=12&term_value_id=14" if chi_qua else ""
     out = []
     for page in (1, 2, 3):
         d = get_json(f"https://api.inaturalist.org/v1/observations?taxon_id={tid}&quality_grade=research"
-                     f"&photo_license=cc0,cc-by,cc-by-nc&per_page=50&page={page}&order_by=votes")
+                     f"&photo_license=cc0,cc-by,cc-by-nc&per_page=50&page={page}&order_by=votes{loc}")
         for o in d.get("results", []):
             for ph in o.get("photos", [])[:1]:  # ảnh đầu của mỗi quan sát
                 lic = INAT_LIC.get(ph.get("license_code") or "")
@@ -323,6 +335,8 @@ def main(argv=None):
     ap.add_argument("--ung_vien", type=int, default=30, help="số ứng viên tối đa mỗi lớp")
     ap.add_argument("--ung_vien_oos", type=int, default=10, help="số ứng viên tối đa mỗi loại ngoài phạm vi")
     ap.add_argument("--toi_da_tac_gia", type=int, default=3)
+    ap.add_argument("--bo_sung_inat", type=int, default=0,
+                    help="chỉ lấy thêm N ảnh iNaturalist cho mỗi khóa trong INAT_BO_SUNG (dùng kèm --chi)")
     args = ap.parse_args(argv)
     rows = read_meta()
     seen_url = {r["url_trang"] for r in rows}
@@ -337,13 +351,26 @@ def main(argv=None):
             continue
         lim = args.ung_vien if cid != "oos" else args.ung_vien_oos
         mine = [r for r in rows if r["tu_khoa"] == key]
+        if args.bo_sung_inat:
+            if key not in INAT_BO_SUNG:
+                log(f"{key}: không có trong INAT_BO_SUNG, bỏ qua")
+                continue
+            lim = len(mine) + args.bo_sung_inat
         if len(mine) >= lim:
             log(f"{key}: đã có {len(mine)}, bỏ qua")
             continue
         try:
-            cands = wm_candidates(goc, lim * 3, key, rau_qua=gan != "xa")
-            if sci:
-                cands += inat_candidates(sci, lim * 3)
+            if args.bo_sung_inat:
+                tid, uu_tien_qua = INAT_BO_SUNG[key]
+                n = args.bo_sung_inat * 4
+                cands = (inat_candidates(None, n, tid, chi_qua=True) if uu_tien_qua else []) \
+                    + inat_candidates(None, n, tid)
+                log(f"{key}: iNaturalist taxon {tid}, {len(cands)} ứng viên"
+                    + (" (có chú thích quả xếp trước)" if uu_tien_qua else ""))
+            else:
+                cands = wm_candidates(goc, lim * 3, key, rau_qua=gan != "xa")
+                if sci:
+                    cands += inat_candidates(sci, lim * 3)
         except Exception as e:  # mạng lỗi: ghi log, sang mục sau
             log(f"{key}: lỗi API {type(e).__name__}: {e}")
             continue
