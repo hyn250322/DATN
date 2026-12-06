@@ -221,12 +221,13 @@ def wm_tep_theo_danh_muc(goc, rau_qua=True, sau=2):
     return tep, da_xet
 
 
-def wm_candidates(goc, limit, khoa, rau_qua=True):
+def wm_candidates(goc, limit, khoa, rau_qua=True, sau=2, bo_ten=None):
     """Ứng viên Wikimedia Commons lấy theo danh mục: trộn tệp bằng seed cố định theo khóa, rồi đọc giấy phép theo lô 50.
     -> dict(url_trang, url_anh, tac_gia, giay_phep, nhom, danh_muc)."""
     import random
-    tep, da_xet = wm_tep_theo_danh_muc(goc, rau_qua)
-    ten = sorted(t for t in tep if not tep_bo(t) and re.search(r"\.(jpe?g|png)$", t, re.I))
+    tep, da_xet = wm_tep_theo_danh_muc(goc, rau_qua, sau)
+    ten = sorted(t for t in tep if not tep_bo(t) and re.search(r"\.(jpe?g|png)$", t, re.I)
+                 and not (bo_ten and bo_ten.search(t)))
     random.Random(f"{khoa}-42").shuffle(ten)
     log(f"{khoa}: {len(da_xet)} danh mục ({', '.join(da_xet[:8])}{'...' if len(da_xet) > 8 else ''}), "
         f"{len(tep)} tệp, {len(ten)} tệp ảnh sau lọc tên")
@@ -277,6 +278,20 @@ def inat_taxon(name):
 INAT_BO_SUNG = {
     "15": (995125, False), "17": (164077, False), "7": (122869, True),
     "14": (164415, True), "18": (62911, True), "19": (331122, True),
+}
+
+
+# Bổ sung Wikimedia lần 2 cho lớp 15 (người dùng yêu cầu 07/12/2026). Kiểm bằng API: "Daikon" có 154 tệp + 14 danh mục
+# con; "Raphanus sativus var. longipinnatus" tồn tại nhưng rỗng; "Mooli", "Radishes (white)" không tồn tại. Danh mục con
+# của Daikon chỉ lấy các giống củ (Miura, Miyashige, Nerima, Sakurajima); bỏ món ăn / dạng chế biến (Takuan, Daikon
+# oroshi, Kiriboshi, Kaiware, Buri daikon, Bettarazuke, Daikotaki, Moriguchizuke, Lady Salad, Daikon in art).
+# Duyệt không đệ quy (sau=0). Tên tệp có từ chỉ hoa / ruộng / củ cải đỏ / món ăn thì bỏ (lọc theo tên, không theo nội dung).
+WM_BO_SUNG = {
+    "15": (["Daikon", "Raphanus sativus var. longipinnatus", "Miura daikon", "Miyashige Daikon", "Nerima Daikon",
+            "Sakurajima radish"],
+           re.compile(r"flower|blossom|bloom|field|farm|garden|plant|seedling|sprout|seed|leaf|leaves|red|pink|purple|"
+                      r"pickl|takuan|oroshi|grated|dish|soup|cook|oden|stew|salad|sushi|dried|kiriboshi|kaiware|"
+                      r"花|畑|漬", re.I)),
 }
 
 
@@ -335,6 +350,8 @@ def main(argv=None):
     ap.add_argument("--ung_vien", type=int, default=30, help="số ứng viên tối đa mỗi lớp")
     ap.add_argument("--ung_vien_oos", type=int, default=10, help="số ứng viên tối đa mỗi loại ngoài phạm vi")
     ap.add_argument("--toi_da_tac_gia", type=int, default=3)
+    ap.add_argument("--bo_sung_wm", type=int, default=0,
+                    help="chỉ lấy thêm N ảnh Wikimedia theo WM_BO_SUNG cho mỗi khóa (dùng kèm --chi)")
     ap.add_argument("--bo_sung_inat", type=int, default=0,
                     help="chỉ lấy thêm N ảnh iNaturalist cho mỗi khóa trong INAT_BO_SUNG (dùng kèm --chi)")
     args = ap.parse_args(argv)
@@ -351,7 +368,12 @@ def main(argv=None):
             continue
         lim = args.ung_vien if cid != "oos" else args.ung_vien_oos
         mine = [r for r in rows if r["tu_khoa"] == key]
-        if args.bo_sung_inat:
+        if args.bo_sung_wm:
+            if key not in WM_BO_SUNG:
+                log(f"{key}: không có trong WM_BO_SUNG, bỏ qua")
+                continue
+            lim = len(mine) + args.bo_sung_wm
+        elif args.bo_sung_inat:
             if key not in INAT_BO_SUNG:
                 log(f"{key}: không có trong INAT_BO_SUNG, bỏ qua")
                 continue
@@ -360,7 +382,10 @@ def main(argv=None):
             log(f"{key}: đã có {len(mine)}, bỏ qua")
             continue
         try:
-            if args.bo_sung_inat:
+            if args.bo_sung_wm:
+                dm, bo_ten = WM_BO_SUNG[key]
+                cands = wm_candidates(dm, args.bo_sung_wm * 4, f"{key}b", sau=0, bo_ten=bo_ten)
+            elif args.bo_sung_inat:
                 tid, uu_tien_qua = INAT_BO_SUNG[key]
                 n = args.bo_sung_inat * 4
                 cands = (inat_candidates(None, n, tid, chi_qua=True) if uu_tien_qua else []) \
