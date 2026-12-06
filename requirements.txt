@@ -1,0 +1,15 @@
+# Giai đoạn dữ liệu
+pandas    # đọc/ghi classes.csv, images_metadata.csv, sources.csv
+pillow    # đọc ảnh, kiểm tra kích thước/định dạng
+tqdm      # thanh tiến trình khi xử lý nhiều ảnh
+pytest    # kiểm thử trong tests/
+numpy     # dedupe.py: so khoảng cách Hamming pHash theo ma trận (đã có sẵn trên máy, numpy 1.26.2)
+scipy     # dedupe.py: DCT cho pHash, thay cho imagehash (đã có sẵn trên máy, scipy 1.16.3)
+# Giai đoạn huấn luyện (Việc 7)
+torch        # huấn luyện; trên máy này 2.9.1+cpu (cài sẵn); Kaggle dùng bản CUDA có sẵn
+torchvision  # transforms, DataLoader tiện ích; máy này 0.24.1+cpu (cài sẵn)
+timm         # mobilenetv3_large_100 pretrained; cài 2026-10-26: timm 1.0.30 (người dùng đồng ý)
+scikit-learn # eval_val.py: macro-F1 (cài sẵn 1.7.2)
+matplotlib   # eval_val.py: ảnh ma trận nhầm (cài sẵn 3.10.7)
+# Xuất model: người dùng đồng ý 2026-11-05, CHỈ cài trong phiên Kaggle vì không có bản Windows (docs/export_options.md)
+# litert-torch==0.10.0

@@ -1,0 +1,239 @@
+Tên: Quả bí ngô, tươi
+Mã số: 4003
+Năng lượng: 29 Kcal
+Ngày truy cập: 2026-11-12
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,3	
+g
+2
+Chất béo (Fat)
+0,0	
+g
+3
+Chất bột đường
+6,8	
+g
+4
+Chất xơ
+0,7	
+g
+5
+Vit A-RAE
+236,8	
+mcg
+6
+ß-carotene
+1.512	
+mcg
+7
+Vit C
+9	
+mg
+8
+Canxi
+24	
+mg
+9
+Sắt
+0,5	
+mg
+10
+Natri
+8,4	
+mg
+11
+Kali
+348,5	
+mg
+12
+Kẽm
+0,1	
+mg
+13
+Nước
+92	
+g
+14
+Tryptophan
+18	
+mg
+15
+Threonine
+31	
+mg
+16
+Isoleucine
+47	
+mg
+17
+Leucine
+69	
+mg
+18
+Lysine
+63	
+mg
+19
+Methionine
+12	
+mg
+20
+Cystine
+10	
+mg
+21
+Phenylalanine
+34	
+mg
+22
+Tyrosine
+18	
+mg
+23
+Valine
+48	
+mg
+24
+Arginine
+46	
+mg
+25
+Histidine
+20	
+mg
+26
+Alanine
+47	
+mg
+27
+Axit Aspartic
+151	
+mg
+28
+Axit Glutamic
+233	
+mg
+29
+Glycine
+31	
+mg
+30
+Proline
+29	
+mg
+31
+Serine
+37	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+C18:0
+0	
+g
+35
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+36
+C16:1 c
+0,0	
+g
+37
+C18:1 c
+0,0	
+g
+38
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+39
+C 18:2, cis, n-6 (Linoleic Acid)
+0	
+g
+40
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0	
+g
+41
+Ash
+0,8	
+g
+42
+Magie
+10	
+mg
+43
+Photpho
+16	
+mg
+44
+Đồng
+0,2	
+mg
+45
+Mangan
+16	
+mg
+46
+Selen
+0,3	
+mcg
+47
+Lutein + zeaxanthin
+1.500	
+mcg
+48
+Carotene, alpha
+515	
+mcg
+49
+Cryptoxanthin, beta
+2.145	
+mcg
+50
+Vit E
+1,0	
+mg
+51
+Vitamin B1 (Thiamin)
+0,0	
+mg
+52
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+53
+Vitamin B3 (Niacin)
+0,4	
+mg
+54
+Vitamin B5 (axit pantothenic)
+0,3	
+mg
+55
+Vit B6
+0,0	
+mg
+56
+Folate tổng số
+16	
+mcg
+57
+Folate, food
+16	
+mcg
+58
+Vit K (phylloquinone)
+1,1	
+mcg
+

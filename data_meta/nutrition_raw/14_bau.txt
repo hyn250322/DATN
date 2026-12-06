@@ -1,0 +1,174 @@
+Tên: Quả bầu, tươi
+Mã số: 4001
+Năng lượng: 18 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,6	
+g
+2
+Chất béo (Fat)
+0,0	
+g
+3
+Chất bột đường
+3,8	
+g
+4
+Chất xơ
+1	
+g
+5
+Vit A-RAE
+0,8	
+mcg
+6
+ß-carotene
+10	
+mcg
+7
+Vit C
+12	
+mg
+8
+Canxi
+21	
+mg
+9
+Sắt
+0,2	
+mg
+10
+Natri
+2	
+mg
+11
+Kali
+150	
+mg
+12
+Kẽm
+0,7	
+mg
+13
+Nước
+95,1	
+g
+14
+Tryptophan
+3	
+mg
+15
+Threonine
+18	
+mg
+16
+Isoleucine
+33	
+mg
+17
+Leucine
+36	
+mg
+18
+Lysine
+21	
+mg
+19
+Methionine
+4	
+mg
+20
+Phenylalanine
+15	
+mg
+21
+Valine
+27	
+mg
+22
+Arginine
+14	
+mg
+23
+Histidine
+4	
+mg
+24
+Axit béo bão hòa tổng số
+0	
+g
+25
+C16:0
+0	
+g
+26
+Axit béo không bão hòa đơn tổng số
+0	
+g
+27
+C18:1 c
+0	
+g
+28
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+29
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+30
+Ash
+0,4	
+g
+31
+Magie
+11	
+mg
+32
+Photpho
+25	
+mg
+33
+Đồng
+0,0	
+mg
+34
+Mangan
+0,0	
+mg
+35
+Selen
+0,2	
+mcg
+36
+Vitamin B1 (Thiamin)
+0,0	
+mg
+37
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+38
+Vitamin B3 (Niacin)
+0,4	
+mg
+39
+Vitamin B5 (axit pantothenic)
+0,1	
+mg
+40
+Vit B6
+0,0	
+mg
+41
+Folate tổng số
+6	
+mcg
+42
+Folate, food
+6	
+mcg

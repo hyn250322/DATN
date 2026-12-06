@@ -1,0 +1,234 @@
+Tên: Súp lơ xanh, tươi
+Mã số: 4100
+Năng lượng: 39 Kcal
+Ngày truy cập: 2026-11-12
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+2,9	
+g
+2
+Chất béo (Fat)
+0,3	
+g
+3
+Chất bột đường
+6,0	
+g
+4
+Chất xơ
+3,2	
+g
+5
+Vit A-RAE
+7,7	
+mcg
+6
+ß-carotene
+93	
+mcg
+7
+Vit C
+88,1	
+mg
+8
+Canxi
+33	
+mg
+9
+Sắt
+0,7	
+mg
+10
+Natri
+23	
+mg
+11
+Kali
+300	
+mg
+12
+Kẽm
+0,6	
+mg
+13
+Nước
+89,7	
+g
+14
+Tryptophan
+39	
+mg
+15
+Threonine
+107	
+mg
+16
+Isoleucine
+112	
+mg
+17
+Leucine
+172	
+mg
+18
+Lysine
+158	
+mg
+19
+Methionine
+42	
+mg
+20
+Cystine
+34	
+mg
+21
+Phenylalanine
+105	
+mg
+22
+Tyrosine
+64	
+mg
+23
+Valine
+148	
+mg
+24
+Arginine
+142	
+mg
+25
+Histidine
+59	
+mg
+26
+Alanine
+156	
+mg
+27
+Axit Aspartic
+345	
+mg
+28
+Axit Glutamic
+393	
+mg
+29
+Glycine
+95	
+mg
+30
+Proline
+127	
+mg
+31
+Serine
+154	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+C18:0
+0	
+g
+35
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+36
+C16:1 c
+0	
+g
+37
+C18:1 c
+0,0	
+g
+38
+Axit béo không bão hòa đa tổng số
+0,1	
+g
+39
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+40
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,1	
+g
+41
+Sugars, total
+3,0	
+g
+42
+Ash
+0,8	
+g
+43
+Magie
+20	
+mg
+44
+Photpho
+62	
+mg
+45
+Đồng
+0,0	
+mg
+46
+Mangan
+0,2	
+mg
+47
+Selen
+0,6	
+mcg
+48
+Lutein + zeaxanthin
+42	
+mcg
+49
+Vit E
+0,0	
+mg
+50
+Vitamin B1 (Thiamin)
+0,0	
+mg
+51
+Vitamin B2 (Riboflavin)
+0,1	
+mg
+52
+Vitamin B3 (Niacin)
+0,7	
+mg
+53
+Vitamin B5 (axit pantothenic)
+0,7	
+mg
+54
+Vit B6
+0,2	
+mg
+55
+Folate tổng số
+57	
+mcg
+56
+Folate, food
+57	
+mcg
+57
+Vit K (phylloquinone)
+20,2	
+mcg

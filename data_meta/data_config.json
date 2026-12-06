@@ -1,0 +1,8 @@
+{
+ "seed": 42,
+ "val_ratio": 0.2,
+ "min_val_per_class": 50,
+ "train_cap_per_class": 800,
+ "train_cap_applied": false,
+ "ghi_chu": "train_cap_per_class là đề xuất, CHƯA áp dụng (split_data.py chỉ báo số ảnh sẽ bị cắt). class_weight = N_train / (K * n_train_lop)."
+}

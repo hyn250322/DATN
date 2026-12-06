@@ -1,0 +1,302 @@
+[
+ {
+  "class_id": 1,
+  "ten": "Cà chua",
+  "file": "01_ca_chua.png",
+  "nguon_o": 1,
+  "kich_thuoc_goc": [
+   167,
+   179
+  ]
+ },
+ {
+  "class_id": 2,
+  "ten": "Cà rốt",
+  "file": "02_ca_rot.png",
+  "nguon_o": 2,
+  "kich_thuoc_goc": [
+   195,
+   190
+  ]
+ },
+ {
+  "class_id": 3,
+  "ten": "Khoai tây",
+  "file": "03_khoai_tay.png",
+  "nguon_o": 3,
+  "kich_thuoc_goc": [
+   195,
+   156
+  ]
+ },
+ {
+  "class_id": 4,
+  "ten": "Hành tây",
+  "file": "04_hanh_tay.png",
+  "nguon_o": 4,
+  "kich_thuoc_goc": [
+   164,
+   179
+  ]
+ },
+ {
+  "class_id": 5,
+  "ten": "Tỏi",
+  "file": "05_toi.png",
+  "nguon_o": 5,
+  "kich_thuoc_goc": [
+   186,
+   183
+  ]
+ },
+ {
+  "class_id": 6,
+  "ten": "Dưa leo",
+  "file": "06_dua_leo.png",
+  "nguon_o": 6,
+  "kich_thuoc_goc": [
+   158,
+   178
+  ]
+ },
+ {
+  "class_id": 7,
+  "ten": "Bí đỏ",
+  "file": "07_bi_do.png",
+  "nguon_o": 7,
+  "kich_thuoc_goc": [
+   206,
+   171
+  ]
+ },
+ {
+  "class_id": 8,
+  "ten": "Bắp cải",
+  "file": "08_bap_cai.png",
+  "nguon_o": 8,
+  "kich_thuoc_goc": [
+   205,
+   178
+  ]
+ },
+ {
+  "class_id": 9,
+  "ten": "Súp lơ xanh",
+  "file": "09_sup_lo_xanh.png",
+  "nguon_o": 9,
+  "kich_thuoc_goc": [
+   204,
+   177
+  ]
+ },
+ {
+  "class_id": 10,
+  "ten": "Súp lơ trắng",
+  "file": "10_sup_lo_trang.png",
+  "nguon_o": 10,
+  "kich_thuoc_goc": [
+   211,
+   175
+  ]
+ },
+ {
+  "class_id": 11,
+  "ten": "Cà tím",
+  "file": "11_ca_tim.png",
+  "nguon_o": 11,
+  "kich_thuoc_goc": [
+   163,
+   169
+  ]
+ },
+ {
+  "class_id": 12,
+  "ten": "Ớt",
+  "file": "12_ot.png",
+  "nguon_o": 12,
+  "kich_thuoc_goc": [
+   188,
+   170
+  ]
+ },
+ {
+  "class_id": 13,
+  "ten": "Khổ qua",
+  "file": "13_kho_qua.png",
+  "nguon_o": 13,
+  "kich_thuoc_goc": [
+   204,
+   173
+  ]
+ },
+ {
+  "class_id": 14,
+  "ten": "Bầu",
+  "file": "14_bau.png",
+  "nguon_o": 14,
+  "kich_thuoc_goc": [
+   145,
+   182
+  ]
+ },
+ {
+  "class_id": 15,
+  "ten": "Củ cải trắng",
+  "file": "15_cu_cai_trang.png",
+  "nguon_o": 15,
+  "kich_thuoc_goc": [
+   192,
+   185
+  ]
+ },
+ {
+  "class_id": 16,
+  "ten": "Khoai lang",
+  "file": "16_khoai_lang.png",
+  "nguon_o": 16,
+  "kich_thuoc_goc": [
+   224,
+   164
+  ]
+ },
+ {
+  "class_id": 17,
+  "ten": "Rau muống",
+  "file": "17_rau_muong.png",
+  "nguon_o": 17,
+  "kich_thuoc_goc": [
+   228,
+   186
+  ]
+ },
+ {
+  "class_id": 18,
+  "ten": "Chuối",
+  "file": "18_chuoi.png",
+  "nguon_o": 18,
+  "kich_thuoc_goc": [
+   200,
+   173
+  ]
+ },
+ {
+  "class_id": 19,
+  "ten": "Cam",
+  "file": "19_cam.png",
+  "nguon_o": 19,
+  "kich_thuoc_goc": [
+   200,
+   181
+  ]
+ },
+ {
+  "class_id": 20,
+  "ten": "Xoài",
+  "file": "20_xoai.png",
+  "nguon_o": 20,
+  "kich_thuoc_goc": [
+   167,
+   175
+  ]
+ },
+ {
+  "class_id": 21,
+  "ten": "Dưa hấu",
+  "file": "21_dua_hau.png",
+  "nguon_o": 21,
+  "kich_thuoc_goc": [
+   210,
+   179
+  ]
+ },
+ {
+  "class_id": 22,
+  "ten": "Thanh long",
+  "file": "22_thanh_long.png",
+  "nguon_o": 22,
+  "kich_thuoc_goc": [
+   186,
+   191
+  ]
+ },
+ {
+  "class_id": 23,
+  "ten": "Dứa",
+  "file": "23_dua.png",
+  "nguon_o": 23,
+  "kich_thuoc_goc": [
+   137,
+   191
+  ]
+ },
+ {
+  "class_id": 24,
+  "ten": "Đu đủ",
+  "file": "24_du_du.png",
+  "nguon_o": 24,
+  "kich_thuoc_goc": [
+   141,
+   186
+  ]
+ },
+ {
+  "class_id": 25,
+  "ten": "Ổi",
+  "file": "25_oi.png",
+  "nguon_o": 25,
+  "kich_thuoc_goc": [
+   204,
+   185
+  ]
+ },
+ {
+  "class_id": 26,
+  "ten": "Chôm chôm",
+  "file": "26_chom_chom.png",
+  "nguon_o": 26,
+  "kich_thuoc_goc": [
+   230,
+   187
+  ]
+ },
+ {
+  "class_id": 27,
+  "ten": "Mít",
+  "file": "27_mit.png",
+  "nguon_o": 28,
+  "kich_thuoc_goc": [
+   219,
+   192
+  ]
+ },
+ {
+  "class_id": 28,
+  "ten": "Sầu riêng",
+  "file": "28_sau_rieng.png",
+  "nguon_o": 27,
+  "kich_thuoc_goc": [
+   216,
+   200
+  ]
+ },
+ {
+  "class_id": 29,
+  "ten": "Nhãn",
+  "file": "29_nhan.png",
+  "nguon_o": 29,
+  "kich_thuoc_goc": [
+   200,
+   190
+  ]
+ },
+ {
+  "class_id": 30,
+  "ten": "Vải",
+  "file": "30_vai.png",
+  "nguon_o": 30,
+  "kich_thuoc_goc": [
+   206,
+   188
+  ]
+ }
+]

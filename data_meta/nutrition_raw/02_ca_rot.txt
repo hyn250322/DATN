@@ -1,0 +1,234 @@
+Tên: Củ cà rốt, tươi
+Mã số: 4007
+Năng lượng: 44 Kcal
+Ngày truy cập: 2026-11-12
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,5	
+g
+2
+Chất béo (Fat)
+0,1	
+g
+3
+Chất bột đường
+9,0	
+g
+4
+Chất xơ
+1,2	
+g
+5
+Vit A-RAE
+681,4	
+mcg
+6
+ß-carotene
+6.597	
+mcg
+7
+Vit C
+3	
+mg
+8
+Canxi
+43	
+mg
+9
+Sắt
+0,8	
+mg
+10
+Natri
+52	
+mg
+11
+Kali
+265,5	
+mg
+12
+Kẽm
+1,1	
+mg
+13
+Nước
+88,5	
+g
+14
+Tryptophan
+7	
+mg
+15
+Threonine
+29	
+mg
+16
+Isoleucine
+30	
+mg
+17
+Leucine
+44	
+mg
+18
+Lysine
+39	
+mg
+19
+Methionine
+12	
+mg
+20
+Cystine
+10	
+mg
+21
+Phenylalanine
+27	
+mg
+22
+Tyrosine
+22	
+mg
+23
+Valine
+44	
+mg
+24
+Arginine
+44	
+mg
+25
+Histidine
+14	
+mg
+26
+Alanine
+48	
+mg
+27
+Axit Aspartic
+117	
+mg
+28
+Axit Glutamic
+194	
+mg
+29
+Glycine
+29	
+mg
+30
+Proline
+28	
+mg
+31
+Serine
+32	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+C18:0
+0	
+g
+35
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+36
+C16:1 c
+0	
+g
+37
+C18:1 c
+0,0	
+g
+38
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+39
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+40
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0	
+g
+41
+Sugars, total
+4,5	
+g
+42
+Ash
+0,8	
+g
+43
+Magie
+12	
+mg
+44
+Photpho
+39	
+mg
+45
+Đồng
+0,1	
+mg
+46
+Mangan
+0,2	
+mg
+47
+Selen
+0,1	
+mcg
+48
+Lutein + zeaxanthin
+94	
+mcg
+49
+Carotene, alpha
+3.036	
+mcg
+50
+Cryptoxanthin, beta
+125	
+mcg
+51
+Vitamin B1 (Thiamin)
+0,0	
+mg
+52
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+53
+Vitamin B3 (Niacin)
+0,4	
+mg
+54
+Vitamin B5 (axit pantothenic)
+0,2	
+mg
+55
+Vit B6
+0,1	
+mg
+56
+Folate tổng số
+19	
+mcg
+57
+Folate, food
+19	
+mcg

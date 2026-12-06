@@ -1,0 +1,70 @@
+{
+ "_trang_thai": "ĐỀ XUẤT, CHƯA CHỐT",
+ "_mac_dinh_tam_thoi": "can_bang",
+ "_ghi_chu": "quyết định 2026-10-27: dùng 'can_bang' làm mặc định tạm; chốt sau khi có ảnh dev tự chụp. Mọi số dưới đây đo TRÊN val + OOS_val công khai",
+ "_diem": "xác suất cực đại sau temperature scaling (MSP)",
+ "_nguon": "run baseline-mnv3, chọn trên val_B + OOS_B (seed 42); kiểm tra chéo trên val_A + OOS_A",
+ "temperature": 1.3431887103429359,
+ "nguong": {
+  "can_bang": {
+   "gia_tri": 0.9960899353027344,
+   "cach_chon": "cực đại TPR − FPR_OOS (Youden J) trên val_B + OOS_B",
+   "tren_val_B_OOS_B": {
+    "nguong": 0.9960899353027344,
+    "tpr": 0.854885520799742,
+    "fpr_oos": 0.060930745657742626,
+    "acc_anh_chap_nhan": 0.997736703130894,
+    "n_chap_nhan": 2651
+   },
+   "fpr_oos_gan": 0.10000000000000002,
+   "fpr_oos_xa": 0.05459519089953873,
+   "kiem_tra_cheo_val_A_OOS_A": {
+    "nguong": 0.9960899353027344,
+    "tpr": 0.8613702155033773,
+    "fpr_oos": 0.06250934980459753,
+    "acc_anh_chap_nhan": 0.9996265870052278,
+    "n_chap_nhan": 2678
+   }
+  },
+  "uu_tien_khong_nhan_nham": {
+   "gia_tri": 0.9999274015426636,
+   "cach_chon": "ngưỡng nhỏ nhất có FPR_OOS (trọng số theo tên) ≤ 1% trên OOS_B",
+   "tren_val_B_OOS_B": {
+    "nguong": 0.9999274015426636,
+    "tpr": 0.6330216059335698,
+    "fpr_oos": 0.009935962251432425,
+    "acc_anh_chap_nhan": 0.9984717269485481,
+    "n_chap_nhan": 1963
+   },
+   "fpr_oos_gan": 0.014444444444444446,
+   "fpr_oos_xa": 0.009204857030943989,
+   "kiem_tra_cheo_val_A_OOS_A": {
+    "nguong": 0.9999274015426636,
+    "tpr": 0.6265680283049212,
+    "fpr_oos": 0.011811134601832276,
+    "acc_anh_chap_nhan": 0.9994866529774127,
+    "n_chap_nhan": 1948
+   }
+  },
+  "uu_tien_khong_bo_sot": {
+   "gia_tri": 0.8887441158294682,
+   "cach_chon": "TPR = 95% ảnh val_B được chấp nhận",
+   "tren_val_B_OOS_B": {
+    "nguong": 0.8887441158294682,
+    "tpr": 0.9500161238310223,
+    "fpr_oos": 0.3042408930806302,
+    "acc_anh_chap_nhan": 0.994908350305499,
+    "n_chap_nhan": 2946
+   },
+   "fpr_oos_gan": 0.36888888888888893,
+   "fpr_oos_xa": 0.29375743430091256,
+   "kiem_tra_cheo_val_A_OOS_A": {
+    "nguong": 0.8887441158294682,
+    "tpr": 0.9559343840463171,
+    "fpr_oos": 0.29320157130066127,
+    "acc_anh_chap_nhan": 0.9973082099596231,
+    "n_chap_nhan": 2972
+   }
+  }
+ }
+}

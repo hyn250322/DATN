@@ -1,0 +1,62 @@
+Tên: Quả cà tím, tươi
+Mã số: 4009
+Năng lượng: 28 Kcal
+Ngày truy cập: 2026-11-13
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1	
+g
+2
+Chất bột đường
+6	
+g
+3
+Chất xơ
+1,5	
+g
+4
+Vit A-RAE
+0,8	
+mcg
+5
+ß-carotene
+10	
+mcg
+6
+Vit C
+15	
+mg
+7
+Canxi
+15	
+mg
+8
+Sắt
+0,4	
+mg
+9
+Nước
+92,5	
+g
+10
+Ash
+0,5	
+g
+11
+Photpho
+34	
+mg
+12
+Vitamin B1 (Thiamin)
+0,0	
+mg
+13
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+14
+Vitamin B3 (Niacin)
+0,6	
+mg

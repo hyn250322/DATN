@@ -1,0 +1,31 @@
+﻿class_id,ten_viet,nhom,cap_de_nham,ten_khoa_hoc,ma_so_vdd,ghi_chu
+1,cà chua,quả/củ dùng làm rau,,,,gốc: Tomato (S4 S6 S7 S12)
+2,cà rốt,quả/củ dùng làm rau,,,,gốc: Carrot (S4 S6 S12)
+3,khoai tây,quả/củ dùng làm rau,,,,gốc: Potato (S4 S6 S12)
+4,hành tây,quả/củ dùng làm rau,,,,gốc: Onion (S6)
+5,tỏi,quả/củ dùng làm rau,,,,gốc: Garlic (S6)
+6,dưa leo,quả/củ dùng làm rau,bầu–dưa leo,,,tên gọi khác: dưa chuột; gốc: Cucumber (S4 S6 S7 S12)
+7,bí đỏ,quả/củ dùng làm rau,,,,tên gọi khác: bí ngô; gốc: Pumpkin (S4 S6)
+8,bắp cải,quả/củ dùng làm rau,,,,gốc: Cabbage (S4 S6)
+9,súp lơ xanh,quả/củ dùng làm rau,bông cải xanh–súp lơ,,,"tên gọi khác: bông cải xanh, broccoli; gốc: Broccoli (S4 S6)"
+10,súp lơ trắng,quả/củ dùng làm rau,bông cải xanh–súp lơ,,,"tên gọi khác: bông cải trắng, cauliflower; gốc: Cauliflower (S4 S6)"
+11,cà tím,quả/củ dùng làm rau,,,,gốc: Brinjal / eggplant (S4 S6 S9); không gồm Thai/Pea eggplant
+12,ớt,quả/củ dùng làm rau,,,,gốc: Chilli / RedChiliPepper / jalapeno (S6 S7 S9); không gồm ớt chuông
+13,khổ qua,quả/củ dùng làm rau,,,,tên gọi khác: mướp đắng; gốc: Bitter Gourd (S4 S6 S9)
+14,bầu,quả/củ dùng làm rau,bầu–dưa leo,,,gốc: Bottle Gourd (S4 S6)
+15,củ cải trắng,quả/củ dùng làm rau,,,,gốc: Radish (S4 S6)
+16,khoai lang,quả/củ dùng làm rau,,,,gốc: Sweet Potato (S6)
+17,rau muống,rau lá,,,,gốc: WaterSpinach (S7 duy nhất; ảnh có bao bì; lớp yếu)
+18,chuối,trái cây,,,,gốc: Banana / Cavendish / LadyFinger / PisangTanduk (S6 S7 S9 S12)
+19,cam,trái cây,,,,gốc: Orange (S6 S12); không gồm bưởi chùm
+20,xoài,trái cây,,,,gốc: Mango / GoldenMango / GreenMango (S6 S7 S9 S12); không gồm Mangosteen
+21,dưa hấu,trái cây,,,,gốc: Watermelon (S6)
+22,thanh long,trái cây,,,,gốc: Dragon Fruit / dragonfruit (S6 S9)
+23,dứa,trái cây,,,,"tên gọi khác: thơm, khóm; gốc: Pineapple (S6 S9); chọn một tên và dùng thống nhất"
+24,đu đủ,trái cây,,,,gốc: Papaya (S4 S6 S9)
+25,ổi,trái cây,,,,gốc: Guava (S6 S7 S9); không gồm strawberry_guava
+26,chôm chôm,trái cây,chôm chôm–vải,,,gốc: Rambutan (S6 S7 S9)
+27,mít,trái cây,mít–sầu riêng,,,gốc: Jackfruit (S6 S9); chưa biết dạng ảnh (quả nguyên hay múi) cần xem ảnh mẫu
+28,sầu riêng,trái cây,mít–sầu riêng,,5048,gốc: durian (S9 duy nhất); chưa biết dạng ảnh cần xem ảnh mẫu; mã số 5048 theo trang Viện Dinh dưỡng
+29,nhãn,trái cây,nhãn–vải,,,gốc: Longan (S6 S7 S9)
+30,vải,trái cây,nhãn–vải|chôm chôm–vải,,,gốc: Litchi / Lychee (S6 S7)

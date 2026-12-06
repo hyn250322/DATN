@@ -1,0 +1,234 @@
+Tên: Cam, tươi
+Mã số: 5002
+Năng lượng: 43 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,9	
+g
+2
+Chất béo (Fat)
+0,0	
+g
+3
+Chất bột đường
+9,7	
+g
+4
+Chất xơ
+1,4	
+g
+5
+Vit A-RAE
+7,7	
+mcg
+6
+ß-carotene
+29	
+mcg
+7
+Vit C
+40	
+mg
+8
+Canxi
+34	
+mg
+9
+Sắt
+0,4	
+mg
+10
+Natri
+3,5	
+mg
+11
+Kali
+108,1	
+mg
+12
+Kẽm
+0,2	
+mg
+13
+Nước
+88,8	
+g
+14
+Tryptophan
+6	
+mg
+15
+Threonine
+12	
+mg
+16
+Isoleucine
+23	
+mg
+17
+Leucine
+22	
+mg
+18
+Lysine
+43	
+mg
+19
+Methionine
+12	
+mg
+20
+Cystine
+10	
+mg
+21
+Phenylalanine
+30	
+mg
+22
+Tyrosine
+17	
+mg
+23
+Valine
+31	
+mg
+24
+Arginine
+52	
+mg
+25
+Histidine
+12	
+mg
+26
+Alanine
+51	
+mg
+27
+Axit Aspartic
+114	
+mg
+28
+Axit Glutamic
+99	
+mg
+29
+Glycine
+83	
+mg
+30
+Proline
+46	
+mg
+31
+Serine
+23	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+35
+C16:1 c
+0	
+g
+36
+C18:1 c
+0,0	
+g
+37
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+38
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+39
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+40
+Sugars, total
+9,3	
+g
+41
+Ash
+0,5	
+g
+42
+Magie
+10	
+mg
+43
+Photpho
+23	
+mg
+44
+Đồng
+0,1	
+mg
+45
+Mangan
+0,5	
+mg
+46
+Selen
+0,4	
+mcg
+47
+Lutein + zeaxanthin
+129	
+mcg
+48
+Carotene, alpha
+12	
+mcg
+49
+Cryptoxanthin, beta
+116	
+mcg
+50
+Vit E
+0,1	
+mg
+51
+Vitamin B1 (Thiamin)
+0,0	
+mg
+52
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+53
+Vitamin B3 (Niacin)
+0,2	
+mg
+54
+Vitamin B5 (axit pantothenic)
+0,2	
+mg
+55
+Vit B6
+0,0	
+mg
+56
+Folate tổng số
+30	
+mcg
+57
+Folate, food
+30	
+mcg

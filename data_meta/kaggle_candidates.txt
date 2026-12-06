@@ -1,0 +1,36 @@
+# Ứng viên Việc 1 (chọn tay từ data/raw/kaggle_survey/search.json). Chỉ liệt kê/đếm, KHÔNG tải ảnh.
+# --- nhiều lớp ---
+moltean/fruits
+kritikseth/fruit-and-vegetable-image-recognition
+aelchimminut/fruits262
+misrakahmed/vegetable-image-dataset
+chrisfilo/fruit-recognition
+abhisheksubhashswami/fruits-and-vegetables
+jingyazhang97/native-southeast-asian-produce-22-classes-v2
+youssefsalahzakria/fruit-and-vegetables-classification
+marquis03/fruits-100
+henningheyen/lvis-fruits-and-vegetables-dataset
+shashwatwork/fruitnet-indian-fruits-dataset-with-quality
+muhriddinmuxiddinov/fruits-and-vegetables-dataset
+moohsassin/fruits-vegetables-wo-360
+traneblow/food-items-fruits-berries-vegetables
+validmodel/grocery-store-dataset
+yash161101/even-more-fruitssssss
+jocelyndumlao/a-dataset-for-vegetable-identification
+marquis03/plants-classification
+amiraamalia/plants-dataset-v2
+# --- chuyên một loại (loại hiếm) ---
+waibing/durianimage
+tankejie/duriansclassification
+hoanghung2004/durian
+phihngtrnnguyn/durian
+fayazazeem/mangojackfruit
+darshanchaithram/jackfruit-images
+nurfitriandini/rambutan
+ct0206181197/rambutan-v3
+giantristiangapostol/magallanes-pomelo
+noamaanabdulazeem/guava-dataset
+riharahaman/bitter-gourd
+leewanhung/mustard-greens-vegetable
+phanhongho/sweet-potato
+nguynphancminh/dragonfruitdataset-qma

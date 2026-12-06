@@ -1,0 +1,226 @@
+Tên: Cải bắp trắng, tươi
+Mã số: 4010
+Năng lượng: 36 Kcal
+Ngày truy cập: 2026-11-12
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,8	
+g
+2
+Chất béo (Fat)
+0,0	
+g
+3
+Chất bột đường
+6,9	
+g
+4
+Chất xơ
+1,6	
+g
+5
+Vit A-RAE
+5,4	
+mcg
+6
+ß-carotene
+65	
+mcg
+7
+Vit C
+41	
+mg
+8
+Canxi
+48	
+mg
+9
+Sắt
+1,1	
+mg
+10
+Natri
+28,3	
+mg
+11
+Kali
+189,5	
+mg
+12
+Kẽm
+0,8	
+mg
+13
+Nước
+90	
+g
+14
+Tryptophan
+18	
+mg
+15
+Threonine
+64	
+mg
+16
+Isoleucine
+52	
+mg
+17
+Leucine
+90	
+mg
+18
+Lysine
+53	
+mg
+19
+Methionine
+18	
+mg
+20
+Cystine
+19	
+mg
+21
+Phenylalanine
+51	
+mg
+22
+Tyrosine
+31	
+mg
+23
+Valine
+72	
+mg
+24
+Arginine
+141	
+mg
+25
+Histidine
+43	
+mg
+26
+Alanine
+86	
+mg
+27
+Axit Aspartic
+111	
+mg
+28
+Axit Glutamic
+148	
+mg
+29
+Glycine
+81	
+mg
+30
+Proline
+62	
+mg
+31
+Serine
+70	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+35
+C18:1 c
+0,0	
+g
+36
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+37
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+38
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+39
+Sugars, total
+3,5	
+g
+40
+Ash
+1,2	
+g
+41
+Magie
+13,1	
+mg
+42
+Photpho
+31	
+mg
+43
+Đồng
+0,1	
+mg
+44
+Mangan
+0,4	
+mg
+45
+Selen
+2,2	
+mcg
+46
+Lutein + zeaxanthin
+310	
+mcg
+47
+Vit E
+0,1	
+mg
+48
+Vitamin B1 (Thiamin)
+0,0	
+mg
+49
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+50
+Vitamin B3 (Niacin)
+0,4	
+mg
+51
+Vitamin B5 (axit pantothenic)
+0,1	
+mg
+52
+Vit B6
+0,1	
+mg
+53
+Folate tổng số
+43	
+mcg
+54
+Folate, food
+43	
+mcg
+55
+Vit K (phylloquinone)
+60	
+mcg

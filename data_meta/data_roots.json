@@ -1,0 +1,8 @@
+{
+ "_mo_ta": "Ánh xạ đường dẫn trên MÁY NÀY. duong_dan bắt đầu bằng prefix -> root + phần còn lại. root tương đối tính từ thư mục gốc dự án.",
+ "S4": {"prefix": "data/raw/kaggle/misrakahmed__vegetable-image-dataset", "root": "data/raw/kaggle/misrakahmed__vegetable-image-dataset"},
+ "S6": {"prefix": "data/raw/kaggle/abhisheksubhashswami__fruits-and-vegetables", "root": "data/raw/kaggle/abhisheksubhashswami__fruits-and-vegetables"},
+ "S7": {"prefix": "data/raw/kaggle/jingyazhang97__native-southeast-asian-produce-22-classes-v2", "root": "data/raw/kaggle/jingyazhang97__native-southeast-asian-produce-22-classes-v2"},
+ "S9": {"prefix": "data/raw/kaggle/marquis03__fruits-100", "root": "data/raw/kaggle/marquis03__fruits-100"},
+ "S12": {"prefix": "data/raw/kaggle/muhriddinmuxiddinov__fruits-and-vegetables-dataset", "root": "data/raw/kaggle/muhriddinmuxiddinov__fruits-and-vegetables-dataset"}
+}

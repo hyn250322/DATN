@@ -1,0 +1,242 @@
+Tên: Quả cà chua, tươi
+Mã số: Mã số: 4005
+Năng lượng: 24 Kcal
+Ngày truy cập: 2026-11-12
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,6	
+g
+2
+Chất béo (Fat)
+0,2	
+g
+3
+Chất bột đường
+4,7	
+g
+4
+Chất xơ
+0,8	
+g
+5
+Vit A-RAE
+58,6	
+mcg
+6
+ß-carotene
+648	
+mcg
+7
+Vit C
+40	
+mg
+8
+Canxi
+12	
+mg
+9
+Sắt
+1,4	
+mg
+10
+Natri
+12,2	
+mg
+11
+Kali
+275,2	
+mg
+12
+Kẽm
+0,7	
+mg
+13
+Nước
+94	
+g
+14
+Tryptophan
+7	
+mg
+15
+Threonine
+20	
+mg
+16
+Isoleucine
+16	
+mg
+17
+Leucine
+24	
+mg
+18
+Lysine
+25	
+mg
+19
+Methionine
+5	
+mg
+20
+Cystine
+5	
+mg
+21
+Phenylalanine
+16	
+mg
+22
+Tyrosine
+12	
+mg
+23
+Valine
+19	
+mg
+24
+Arginine
+19	
+mg
+25
+Histidine
+13	
+mg
+26
+Alanine
+22	
+mg
+27
+Axit Aspartic
+104	
+mg
+28
+Axit Glutamic
+269	
+mg
+29
+Glycine
+16	
+mg
+30
+Proline
+14	
+mg
+31
+Serine
+22	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+C18:0
+0,0	
+g
+35
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+36
+C16:1 c
+0	
+g
+37
+C18:1 c
+0,0	
+g
+38
+Axit béo không bão hòa đa tổng số
+0,1	
+g
+39
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+40
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0	
+g
+41
+Sugars, total
+2,6	
+g
+42
+Ash
+0,4	
+g
+43
+Magie
+15	
+mg
+44
+Photpho
+26	
+mg
+45
+Đồng
+0,0	
+mg
+46
+Mangan
+0,2	
+mg
+47
+Selen
+0,5	
+mcg
+48
+Lycopene
+2.750	
+mcg
+49
+Lutein + zeaxanthin
+27,4	
+mcg
+50
+Carotene, alpha
+112	
+mcg
+51
+Vit E
+0,5	
+mg
+52
+Vitamin B1 (Thiamin)
+0,0	
+mg
+53
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+54
+Vitamin B3 (Niacin)
+0,5	
+mg
+55
+Vitamin B5 (axit pantothenic)
+0,0	
+mg
+56
+Vit B6
+0,0	
+mg
+57
+Folate tổng số
+15	
+mcg
+58
+Folate, food
+15	
+mcg
+59
+Vit K (phylloquinone)
+7,9	
+mcg

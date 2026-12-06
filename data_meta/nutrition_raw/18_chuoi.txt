@@ -1,0 +1,94 @@
+Tên: Chuối tiêu, tươi
+Mã số: 5007
+Năng lượng: 100 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,5	
+g
+2
+Chất béo (Fat)
+0,2	
+g
+3
+Chất bột đường
+23	
+g
+4
+Chất xơ
+0,8	
+g
+5
+Vit A-RAE
+3,7	
+mcg
+6
+ß-carotene
+45	
+mcg
+7
+Vit C
+6	
+mg
+8
+Canxi
+8	
+mg
+9
+Sắt
+0,6	
+mg
+10
+Natri
+19,3	
+mg
+11
+Kali
+329,4	
+mg
+12
+Kẽm
+0,3	
+mg
+13
+Nước
+74,4	
+g
+14
+Ash
+0,9	
+g
+15
+Magie
+41	
+mg
+16
+Photpho
+28	
+mg
+17
+Đồng
+0,1	
+mg
+18
+Mangan
+0,1	
+mg
+19
+Selen
+0,9	
+mcg
+20
+Vitamin B1 (Thiamin)
+0,0	
+mg
+21
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+22
+Vitamin B3 (Niacin)
+0,7	
+mg

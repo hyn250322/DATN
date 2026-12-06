@@ -1,0 +1,214 @@
+Tên: Củ cải trắng, tươi
+Mã số: 4021
+Năng lượng: 27 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,5	
+g
+2
+Chất béo (Fat)
+0,0	
+g
+3
+Chất bột đường
+5,1	
+g
+4
+Chất xơ
+1,5	
+g
+5
+Vit C
+30	
+mg
+6
+Canxi
+40	
+mg
+7
+Sắt
+1,1	
+mg
+8
+Natri
+10	
+mg
+9
+Kali
+242	
+mg
+10
+Kẽm
+0,2	
+mg
+11
+Nước
+92,1	
+g
+12
+Tryptophan
+3	
+mg
+13
+Threonine
+23	
+mg
+14
+Isoleucine
+26	
+mg
+15
+Leucine
+35	
+mg
+16
+Lysine
+27	
+mg
+17
+Methionine
+7	
+mg
+18
+Cystine
+7	
+mg
+19
+Phenylalanine
+27	
+mg
+20
+Tyrosine
+12	
+mg
+21
+Valine
+37	
+mg
+22
+Arginine
+51	
+mg
+23
+Histidine
+13	
+mg
+24
+Alanine
+23	
+mg
+25
+Axit Aspartic
+48	
+mg
+26
+Axit Glutamic
+160	
+mg
+27
+Glycine
+18	
+mg
+28
+Proline
+17	
+mg
+29
+Serine
+17	
+mg
+30
+Axit béo bão hòa tổng số
+0,0	
+g
+31
+C16:0
+0,0	
+g
+32
+C18:0
+0	
+g
+33
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+34
+C18:1 c
+0,0	
+g
+35
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+36
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+37
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+38
+Sugars, total
+2,5	
+g
+39
+Ash
+1,2	
+g
+40
+Magie
+15	
+mg
+41
+Photpho
+41	
+mg
+42
+Đồng
+0,1	
+mg
+43
+Mangan
+0,0	
+mg
+44
+Selen
+3,9	
+mcg
+45
+Vitamin B1 (Thiamin)
+0,0	
+mg
+46
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+47
+Vitamin B3 (Niacin)
+0,5	
+mg
+48
+Vitamin B5 (axit pantothenic)
+0,1	
+mg
+49
+Vit B6
+0,0	
+mg
+50
+Folate tổng số
+28	
+mcg
+51
+Folate, food
+28	
+mcg
+52
+Vit K (phylloquinone)
+0,3	
+mcg

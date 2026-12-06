@@ -62,3 +62,7 @@ docs/GIAOVIEC*.md
 *.webp
 *.gif
 *.bmp
+# Ngoại lệ: ảnh giao diện app và hình báo cáo (người dùng đồng ý 06/12/2026)
+!app/assets/avatars/**
+!app/android/app/src/main/res/**/*.png
+!docs/figures/*.png

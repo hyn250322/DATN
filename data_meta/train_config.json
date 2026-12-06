@@ -1,0 +1,20 @@
+{
+ "_mo_ta": "Cấu hình huấn luyện cơ sở (Việc 7). Tham số dòng lệnh của train.py ghi đè các khóa tương ứng.",
+ "seed": 42,
+ "model": "mobilenetv3_large_100.ra_in1k",
+ "pretrained": true,
+ "img_size": 224,
+ "epochs": 10,
+ "batch_size": 64,
+ "lr": 0.0005,
+ "weight_decay": 0.05,
+ "label_smoothing": 0.0,
+ "cosine_eta_min": 1e-6,
+ "early_stopping_patience": 3,
+ "train_cap_per_class": 800,
+ "use_class_weight": false,
+ "num_workers_cpu": 2,
+ "num_workers_cuda": 4,
+ "log_every": 50,
+ "data_roots": "data_meta/data_roots.json"
+}

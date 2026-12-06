@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+
+import '../core/cai_dat.dart';
+import '../main.dart';
+import '../ui/loi_luu_y.dart';
+import '../ui/theme.dart';
+import '../ui/widgets.dart';
+
+/// Nội dung "Lưu ý khi sử dụng" (chữ lấy từ ui/loi_luu_y.dart).
+class NoiDungLuuY extends StatelessWidget {
+  const NoiDungLuuY({super.key});
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Text(kLuuYMoDau, style: TextStyle(fontSize: 15, height: 1.35)),
+      const SizedBox(height: 10),
+      for (final y in kLuuYCacY)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('•  ', style: TextStyle(fontSize: 15, height: 1.35)),
+              Expanded(child: Text(y, style: const TextStyle(fontSize: 15, height: 1.35))),
+            ],
+          ),
+        ),
+    ],
+  );
+}
+
+/// Màn "Giới thiệu" (mở từ nút ⓘ ở trang chủ).
+class GioiThieuScreen extends StatelessWidget {
+  const GioiThieuScreen({super.key, required this.services});
+  final Services services;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        DauTrang(
+          title: 'Giới thiệu',
+          bg: Mau.xanh,
+          fg: Mau.trang,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: Text(
+              'Nhận diện ${services.config.classOrder.length} loại rau củ quả, chạy không cần mạng.',
+              style: const TextStyle(color: Mau.trang, fontSize: 15),
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 18, 16, 32),
+          child: The(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(kLuuYTieuDe, key: Key('luu_y_tieu_de'), style: Chu.dam),
+                SizedBox(height: 10),
+                NoiDungLuuY(),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Hiện hộp lưu ý một lần (lần mở app đầu tiên); bấm "Tôi đã hiểu" thì ghi vào bảng cai_dat.
+Future<void> hienLuuYLanDau(BuildContext context, CaiDatRepo caiDat) async {
+  if (await caiDat.daHieuLuuY() || !context.mounted) return;
+  await showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (ctx) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        title: const Text(kLuuYTieuDe),
+        content: const SingleChildScrollView(child: NoiDungLuuY()),
+        actions: [
+          FilledButton(
+            key: const Key('nut_da_hieu'),
+            onPressed: () async {
+              await caiDat.ghiDaHieuLuuY();
+              if (ctx.mounted) Navigator.of(ctx).pop();
+            },
+            child: const Text(kNutDaHieu),
+          ),
+        ],
+      ),
+    ),
+  );
+}
