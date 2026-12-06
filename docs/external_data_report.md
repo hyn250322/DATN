@@ -72,7 +72,8 @@ Ngày chốt: 2026-12-07. Ảnh công khai từ Wikimedia Commons (theo danh m�
 
 ## Ghi chú
 
-- Lớp 17 rau muống còn 14 ảnh (dưới 15). Một số nhóm ngoài phạm vi lệch tỉ lệ (vd. mướp 4/3, su su 4/2) do ràng buộc tác giả: tác giả judgefloro có 34 ảnh trên nhiều lớp/nhóm, cả 34 ảnh vào dev_ext.
+- Lớp 17 rau muống còn 14 ảnh (dưới 15); người dùng quyết định giữ nguyên, không chia lại (2026-12-07). Lớp 15 củ cải trắng (11 ảnh test_ext) và lớp 17 rau muống (10 ảnh test_ext) có ít ảnh test nên kết quả từng lớp của hai lớp này có độ tin cậy thấp hơn (một ảnh sai đổi độ chính xác 9–10 điểm phần trăm).
+- dang_anh của lớp 27, 28: người dùng tự điền vào data_meta/dang_anh_27_28.csv (image_id, class_id, dang_anh; không có cột split, tạo mà không mở ảnh). Một số nhóm ngoài phạm vi lệch tỉ lệ (vd. mướp 4/3, su su 4/2) do ràng buộc tác giả: tác giả judgefloro có 34 ảnh trên nhiều lớp/nhóm, cả 34 ảnh vào dev_ext.
 - Cột dang_anh (nguyen_qua / mui) cho lớp 27 mít, 28 sầu riêng CHƯA điền trong tập ngoài.
 - Ảnh iNaturalist CC BY-NC chỉ dùng cho đánh giá trong đồ án (phi thương mại), không phân phối lại.
 
