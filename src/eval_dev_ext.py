@@ -164,9 +164,13 @@ def tu_choi_val_B(run_dir, va, lv, yv, clean, T, khac):
     return out
 
 
-def pick_thresholds(s_in, correct_in, s_out, w_out):
-    """3 quy tắc như thresholds.json, chọn trên chính (s_in, s_out)."""
+def pick_thresholds(s_in, correct_in, s_out, w_out, san=None):
+    """3 quy tắc như thresholds.json, chọn trên chính (s_in, s_out).
+    san (B2): ngưỡng nhỏ nhất hợp lệ = điểm nhỏ nhất của ảnh không có top-1 = khac; ngưỡng thấp hơn sẽ chấp nhận cả ảnh
+    top-1 = khac, trái quy tắc khac. Nếu TPR 95% không đạt được -> ghi khong_dat và tpr_toi_da."""
     cand = np.unique(np.r_[s_in, s_out])
+    if san is not None:
+        cand = cand[cand >= san]
     tpr = np.array([(s_in >= t).mean() for t in cand])
     fpr = np.array([(w_out * (s_out >= t)).sum() / w_out.sum() for t in cand])
     out = {}
@@ -177,8 +181,13 @@ def pick_thresholds(s_in, correct_in, s_out, w_out):
     out["uu_tien_khong_nhan_nham"] = {"cach_chon": "ngưỡng nhỏ nhất có FPR (trọng số theo nhóm) ≤ 1% trên dev_ext",
                                       **rej_metrics(s_in, correct_in, s_out, w_out, t)}
     t = at_tpr(s_in, 0.95)
-    out["uu_tien_khong_bo_sot"] = {"cach_chon": "TPR = 95% ảnh trong phạm vi của dev_ext được chấp nhận",
-                                   **rej_metrics(s_in, correct_in, s_out, w_out, t)}
+    out["uu_tien_khong_bo_sot"] = {"cach_chon": "TPR = 95% ảnh trong phạm vi của dev_ext được chấp nhận"}
+    if san is not None and t < san:
+        t = san
+        out["uu_tien_khong_bo_sot"].update({"khong_dat": True, "tpr_toi_da": float((s_in >= san).mean()),
+                                            "ghi_chu": "TPR 95% không đạt được vì ảnh top-1 = khac luôn bị từ chối; "
+                                                       "số dưới đây tại ngưỡng thấp nhất hợp lệ"})
+    out["uu_tien_khong_bo_sot"].update(rej_metrics(s_in, correct_in, s_out, w_out, t))
     return out
 
 
@@ -239,10 +248,15 @@ def main(argv=None):
     gan = np.array([r["muc_gan"] == "gan" for r in rows if r["class_id"] == "oos"])
     w = weights_by(names)
     rej = {}
+    khong_khac = lo.argmax(1) != khac if khac is not None else None
+    san = {k: (float(s[k][khong_khac].min()) if khac is not None else None) for k in ("msp", "energy", "margin")}
     for k in ("msp", "energy", "margin"):
         si, so = s[k][ins], s[k][~ins]
         t95 = at_tpr(si, 0.95)
         rej[k] = {"auroc": auroc(si, so, w), "fpr_at_tpr95": float((w * (so >= t95)).sum() / w.sum())}
+        if san[k] is not None and t95 < san[k]:  # B2: TPR 95% không đạt được khi ảnh top-1 = khac luôn bị từ chối
+            rej[k].update({"fpr_at_tpr95": None, "tpr_toi_da": float((si >= san[k]).mean()),
+                           "fpr_tai_tpr_toi_da": float((w * (so >= san[k])).sum() / w.sum())})
         for g, m in (("gan", gan), ("xa", ~gan)):
             rej[k][f"auroc_{g}"] = auroc(si, so[m], weights_by([n for n, b in zip(names, m) if b])) if m.any() else None
     res["tu_choi"] = rej
@@ -256,13 +270,14 @@ def main(argv=None):
     p_all = softmax(lo / T)
     res["ba_muc"] = ba_muc(p_all[ins], yi, p_all[~ins], w, khac)
     res["diem_tot_nhat"] = max(rej, key=lambda k: rej[k]["auroc"])
-    res["nguong"] = {k: pick_thresholds(s[k][ins], correct, s[k][~ins], w) for k in ("msp", "energy", "margin")}
+    res["nguong"] = {k: pick_thresholds(s[k][ins], correct, s[k][~ins], w, san[k]) for k in ("msp", "energy", "margin")}
 
     cm = confusion(yi, pred, K)
     res["cap_de_nham"] = confusable_summary(cm, classes)
     nham = [(int(cm[i, j]), classes[i][0], classes[i][1], classes[j][0], classes[j][1])
             for i in range(K) for j in range(K) if i != j and cm[i, j]]
-    nham.sort(key=lambda t: (-t[0], int(t[1]), int(t[3])))
+    so = lambda c: int(c) if c.isdigit() else 10 ** 6  # noqa: E731  (lớp "khac" xếp cuối)
+    nham.sort(key=lambda t: (-t[0], so(t[1]), so(t[3])))
     res["cap_nham_nhieu_nhat"] = [{"so_anh": n, "that": f"{a} {an}", "du_doan": f"{b} {bn}",
                                    "n_lop_that": int(cm[int(lab[a])].sum())} for n, a, an, b, bn in nham[:10]]
     out = run_dir / "dev_ext"

@@ -104,7 +104,34 @@ def phan_b2(R, a):
                  f"{pct(i['b_co_the_la_dung_top3'])} | {pct(i['co_the_la_khong_co_trong_top3'])} | {pct(i['c_tu_choi'])} | "
                  f"**{pct(i['a_cong_b'])}** | {pct(o['chap_nhan'])} ({kt['chap_nhan']}) | {pct(o['co_the_la'])} "
                  f"({kt['co_the_la']}) | {pct(o['tu_choi'])} ({kt['tu_choi']}) |")
-    L += ["", "### 9d. Đề xuất phương án chốt", ""]
+    L += ["", "### 9d. So sánh theo cặp, ảnh B2 đoán \"khac\", tốc độ", ""]
+    sc = ROOT / "runs/b2-aug-manh-khac/dev_ext/so_cap.json"
+    if sc.exists():
+        s = json.loads(sc.read_text(encoding="utf-8"))
+        L += ["top-1 trên cùng ảnh trong phạm vi của dev_ext, " + s["cach_tinh"] + ".", "",
+              "| so sánh | n | chênh top-1 (điểm %) [CI 95%] | chỉ run trước đúng | chỉ run sau đúng |", "|---|---|---|---|---|"]
+        for k, v in s.items():
+            if k == "cach_tinh":
+                continue
+            ra, rb = k.split(" - ")
+            L.append(f"| {ra} − {rb} | {v['n']} | {100 * v['hieu']:+.1f} [{100 * v['ci95'][0]:+.1f}; {100 * v['ci95'][1]:+.1f}] | "
+                     f"{v['chi_' + ra + '_dung']} | {v['chi_' + rb + '_dung']} |")
+        L.append("")
+    bk = ROOT / "runs/b2-aug-manh-khac/dev_ext/bo_khac.json"
+    if bk.exists():
+        b = json.loads(bk.read_text(encoding="utf-8"))
+        L += [f"B2 đoán top-1 = khac cho {b['top1_khac']}/{b['n']} ảnh trong phạm vi (lớp thật: "
+              f"{', '.join(sorted(b['anh_top1_khac_lop_that'], key=int))}); nếu bỏ lớp khac (argmax trên 30 lớp) thì chỉ "
+              f"{b['anh_top1_khac_lop30_tot_nhat_dung']} ảnh trong số đó đúng. B2 bỏ khac: top-1 {f4(b['top1_bo_khac'])}, "
+              f"top-3 {f4(b['top3_bo_khac'])} (top-3 ở mục 2 của B2 tính trên 31 lớp, khac chiếm một chỗ).", ""]
+    bc = ROOT / "runs/bench_cpu_b12/bench_cpu.json"
+    if bc.exists():
+        b = json.loads(bc.read_text(encoding="utf-8"))
+        L += ["Tốc độ CPU (src/bench_cpu.py, cùng một lần đo, 200 lần, 1 luồng, PyTorch): " + "; ".join(
+            f"{Path(x['run_dir']).name} trung vị {x['median_ms']:.1f} ms (TB {x['mean_ms']:.1f} ± {x['std_ms']:.1f}, "
+            f"p90 {x['p90_ms']:.1f}), {x['params'] / 1e6:.4f} M tham số" for x in b["ket_qua"])
+              + ". Cùng kiến trúc; chênh lệch trung vị nhỏ hơn độ lệch chuẩn của lần đo (máy không yên tĩnh).", ""]
+    L += ["### 9e. Đề xuất phương án chốt", ""]
     p = Path(a.de_xuat_b2)
     L += [p.read_text(encoding="utf-8").strip() if p.exists() else "Chưa viết."]
     return L
@@ -224,7 +251,8 @@ def main(argv=None):
 
     L += ["", "## 4. Từ chối ảnh ngoài phạm vi", "",
           "dev_ext: ảnh trong phạm vi vs ảnh ngoài phạm vi của dev_ext, mỗi nhóm ngoài phạm vi tổng trọng số 1. "
-          "val: val_B_sạch vs OOS_B (compare_eval.py).", "",
+          "val: val_B_sạch vs OOS_B (compare_eval.py). B2: AUROC dev_ext có quy tắc khac; cột AUROC val của B2 là "
+          "KHÔNG quy tắc khac (compare_eval.py trên Kaggle) — số có quy tắc xem mục 9b.", "",
           "| Run | AUROC dev_ext msp | energy | margin | msp gần / xa | FPR@TPR95 dev_ext (msp) | AUROC val msp | energy | margin |",
           "|---|---|---|---|---|---|---|---|---|"]
     for r, _ in RUNS:
@@ -235,7 +263,10 @@ def main(argv=None):
         t = d["tu_choi"]
         tv = c["tu_choi"] if c else None
         L.append(f"| {r} | {f4(t['msp']['auroc'])} | {f4(t['energy']['auroc'])} | {f4(t['margin']['auroc'])} | "
-                 f"{f4(t['msp']['auroc_gan'])} / {f4(t['msp']['auroc_xa'])} | {pct(t['msp']['fpr_at_tpr95'])} | "
+                 f"{f4(t['msp']['auroc_gan'])} / {f4(t['msp']['auroc_xa'])} | "
+                 + (pct(t['msp']['fpr_at_tpr95']) if t['msp']['fpr_at_tpr95'] is not None else
+                    f"không đạt (TPR tối đa {pct(t['msp']['tpr_toi_da'])}, FPR tại đó {pct(t['msp']['fpr_tai_tpr_toi_da'])})")
+                 + " | "
                  + (" | ".join(f4(tv[k]["tat_ca"]["auroc"]) for k in ("msp", "energy", "margin")) if tv else "— | — | —")
                  + " |")
 
@@ -251,7 +282,8 @@ def main(argv=None):
                 continue
             for q in NGUONG:
                 x = d["nguong"][k][q]
-                L.append(f"| {r} | {q} | {x['nguong']:.6g} | {pct(x['tpr'])} | {pct(x['fpr_oos'])} | "
+                qq = q + (" (không đạt TPR 95%: ngưỡng thấp nhất hợp lệ)" if x.get("khong_dat") else "")
+                L.append(f"| {r} | {qq} | {x['nguong']:.6g} | {pct(x['tpr'])} | {pct(x['fpr_oos'])} | "
                          f"{pct(x['acc_anh_chap_nhan'])} | {x['n_chap_nhan']} |")
         L.append("")
 
