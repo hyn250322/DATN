@@ -65,7 +65,10 @@ def main(argv=None):
         v = R[r]
         ep = f"{v['cmp']['epoch']} / {len(v['metrics'])}" if v["cmp"] else "chưa có"
         g = v["gpu"]
-        gt = f"{g['giay_tu_dau_kernel'] / 60:.0f} phút (cả kernel, {g.get('gpu', '')})" if g else (
+        if g:
+            gpus = [x for x in g.get("gpu", "").splitlines() if x.strip()]
+            hw = f"{gpus[0]} ×{len(gpus)} được cấp, train.py dùng 1" if len(gpus) > 1 else (gpus[0] if gpus else "")
+        gt = f"{g['giay_tu_dau_kernel'] / 60:.0f} phút (thời gian cả kernel, {hw})" if g else (
             "trước đó (không đo lại)" if r == "baseline-mnv3" else "chưa có")
         L.append(f"| {r} | {m} | {ep} | {gt} |")
 

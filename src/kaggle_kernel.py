@@ -16,6 +16,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -45,7 +46,8 @@ def an(s):
 
 
 def kaggle(*args):
-    p = subprocess.run(["kaggle", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    env = {**os.environ, "PYTHONUTF8": "1"}  # log kernel có tiếng Việt; mặc định cp1252 làm hỏng file log
+    p = subprocess.run(["kaggle", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     txt = "\n".join(l for l in (p.stdout + p.stderr).splitlines() if "outdated `kaggle` version" not in l)
     print(an(txt))
     return p.returncode, txt
