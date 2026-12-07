@@ -13,3 +13,4 @@ scikit-learn # eval_val.py: macro-F1 (cài sẵn 1.7.2)
 matplotlib   # eval_val.py: ảnh ma trận nhầm (cài sẵn 3.10.7)
 # Xuất model: người dùng đồng ý 2026-11-05, CHỈ cài trong phiên Kaggle vì không có bản Windows (docs/export_options.md)
 # litert-torch==0.10.0
+ai-edge-litert==2.4.1  # verify_export.py: chạy .tflite trên máy (val_sạch + dev_ext, không đưa dev_ext lên Kaggle); người dùng đồng ý 2026-12-07; chỉ interpreter, có wheel Windows

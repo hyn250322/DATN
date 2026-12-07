@@ -16,7 +16,7 @@ from make_model_config import file_sha256  # noqa: E402
 from model_contract import CLASSES, CONFIG, LABELS, build_preprocess, load_config, read_csv, validate  # noqa: E402
 from verify_export import ACCEPT_TOP1, compare, pick_rows, to_layout  # noqa: E402
 
-BEST = ROOT / "runs/baseline-mnv3/best.pt"
+BEST = ROOT / "runs/b1-aug-manh/best.pt"  # model chốt 2026-12-07
 
 
 @pytest.fixture
@@ -30,7 +30,8 @@ def errs(c):
 
 def test_contract_valid(cfg):
     assert errs(cfg) == []
-    assert cfg["so_lop"] == 30 and "TẠM" in cfg["trang_thai"] and cfg["diem_tu_choi"] == "msp"
+    assert cfg["so_lop"] == 30 and "CHỐT" in cfg["trang_thai"] and cfg["diem_tu_choi"] == "msp"
+    assert cfg["nguon_run"] == "b1-aug-manh"
 
 
 def test_thirty_classes_match_files(cfg):
@@ -46,7 +47,10 @@ def test_thirty_classes_match_files(cfg):
 def test_threshold_and_T_from_thresholds_json(cfg):
     th = json.loads((ROOT / "data_meta/thresholds.json").read_text(encoding="utf-8"))
     tam = cfg["nguong_lam_viec_tam"]
-    assert cfg["nhiet_do_T"] == th["temperature"] and round(cfg["nhiet_do_T"], 4) == 1.3432
+    assert cfg["nhiet_do_T"] == th["temperature"] and round(cfg["nhiet_do_T"], 4) == 0.5754
+    m3 = cfg["che_do_3_muc"]
+    assert m3["t_cao"] == th["che_do_3_muc"]["t_cao"] and m3["t_thap"] == th["che_do_3_muc"]["t_thap"]
+    assert 0 < m3["t_thap"] < m3["t_cao"] < 1
     assert tam["ten"] == th["_mac_dinh_tam_thoi"] == "can_bang"
     assert tam["gia_tri"] == th["nguong"]["can_bang"]["gia_tri"]
 

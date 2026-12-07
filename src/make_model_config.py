@@ -3,7 +3,8 @@
 T và ngưỡng lấy nguyên độ chính xác từ thresholds.json (ngưỡng được chọn với đúng T đó; làm tròn sẽ lệch quyết định ở
 sát 1.0). Các trường do export_model.py ghi (tep_mo_hinh, ...) và layout được giữ lại khi chạy lại nếu cùng checkpoint.
 
-Chạy: python -I src/make_model_config.py [--run_dir runs/baseline-mnv3] [--threshold can_bang]
+Chạy: python -I src/make_model_config.py [--run_dir runs/b1-aug-manh] [--threshold can_bang] [--version ...]
+Model chốt (2026-12-07): --run_dir runs/b1-aug-manh --version 1.0.0 --trang_thai "CHỐT ..." (xem docs/freeze.md).
 """
 import argparse
 import csv
@@ -29,7 +30,7 @@ def file_sha256(p):
     return h.hexdigest()
 
 
-def build(run_dir, threshold, version):
+def build(run_dir, threshold, version, trang_thai, ghi_chu):
     pt = Path(run_dir) / "best.pt"
     ck = torch.load(pt, map_location="cpu", weights_only=False)
     c, dc = ck["config"], ck["config"]["data_config"]
@@ -37,9 +38,8 @@ def build(run_dir, threshold, version):
     img = int(c["img_size"])
     return {
         "version": version,
-        "trang_thai": "TẠM, chưa chốt",
-        "ghi_chu": "Model TẠM để dựng ứng dụng; sẽ thay bằng model cuối. Ngưỡng từ chối chưa chốt, đo trên val + OOS_val "
-                   "công khai, chốt sau khi có ảnh dev tự chụp. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
+        "trang_thai": trang_thai,
+        "ghi_chu": ghi_chu,
         "nguon_run": Path(run_dir).name,
         "kien_truc": c["model"],
         "checkpoint_epoch": ck["epoch"] + 1,
@@ -61,7 +61,10 @@ def build(run_dir, threshold, version):
         "diem_tu_choi": "msp",
         "cach_tinh_diem": "softmax(logits / nhiet_do_T), lấy giá trị lớn nhất; từ chối nếu < nguong_lam_viec_tam.gia_tri",
         "nguong_lam_viec_tam": {"ten": threshold, "gia_tri": float(th["nguong"][threshold]["gia_tri"]),
-                                "nguon": "data_meta/thresholds.json", "pham_vi_do": "val + OOS_val công khai"},
+                                "nguon": "data_meta/thresholds.json", "pham_vi_do": th.get("_nguon", "val + OOS_val công khai")},
+        **({"che_do_3_muc": {"t_cao": float(th["che_do_3_muc"]["t_cao"]), "t_thap": float(th["che_do_3_muc"]["t_thap"]),
+                              "quy_tac_hien_thi": th["che_do_3_muc"]["quy_tac_hien_thi"],
+                              "nguon": "data_meta/thresholds.json"}} if "che_do_3_muc" in th else {}),
     }, ck["classes"]
 
 
@@ -71,8 +74,11 @@ def main(argv=None):
     ap.add_argument("--run_dir", default=str(ROOT / "runs/baseline-mnv3"))
     ap.add_argument("--threshold", default="can_bang")
     ap.add_argument("--version", default="0.1.0-tam")
+    ap.add_argument("--trang_thai", default="TẠM, chưa chốt")
+    ap.add_argument("--ghi_chu", default="Model TẠM để dựng ứng dụng; sẽ thay bằng model cuối. Mọi thông số tiền xử lý "
+                    "trong app phải đọc từ file này.")
     args = ap.parse_args(argv)
-    cfg, ck_classes = build(args.run_dir, args.threshold, args.version)
+    cfg, ck_classes = build(args.run_dir, args.threshold, args.version, args.trang_thai, args.ghi_chu)
     classes = read_csv(CLASSES)
     # Thứ tự lớp (class_id) phải khớp; tên chỉ để hiển thị, lấy theo classes.csv (có thể đã đổi sau khi huấn luyện).
     ids = sorted(r["class_id"] for r in classes)

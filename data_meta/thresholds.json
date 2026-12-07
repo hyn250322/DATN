@@ -1,69 +1,52 @@
 {
- "_trang_thai": "ĐỀ XUẤT, CHƯA CHỐT",
+ "_trang_thai": "CHỐT 2026-12-07 (người dùng duyệt B1)",
+ "_mo_hinh": "b1-aug-manh (mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0.1)",
+ "_che_do_mac_dinh": "che_do_3_muc",
  "_mac_dinh_tam_thoi": "can_bang",
- "_ghi_chu": "quyết định 2026-10-27: dùng 'can_bang' làm mặc định tạm; chốt sau khi có ảnh dev tự chụp. Mọi số dưới đây đo TRÊN val + OOS_val công khai",
- "_diem": "xác suất cực đại sau temperature scaling (MSP)",
- "_nguon": "run baseline-mnv3, chọn trên val_B + OOS_B (seed 42); kiểm tra chéo trên val_A + OOS_A",
- "temperature": 1.3431887103429359,
+ "_ghi_chu": "T khớp trên toàn bộ val_sạch (src/eval_dev_ext.py). t_cao, t_thap và can_bang chọn và đo trên CHÍNH dev_ext (182 ảnh trong phạm vi, 51 ảnh ngoài phạm vi / 19 nhóm) -> số đi kèm lạc quan; con số không thiên lệch chỉ có sau test_ext (Phần C). Ngưỡng dùng đúng T này với nguyên độ chính xác (không làm tròn). Bản trước (baseline-mnv3, chọn trên val_B + OOS_B) xem lịch sử git trước commit 45166ec.",
+ "_diem": "msp = max softmax(logits / temperature) trên 30 lớp",
+ "_nguon": "runs/b1-aug-manh/dev_ext/summary.json (ba_muc, nguong.msp)",
+ "temperature": 0.5753902475650094,
+ "che_do_3_muc": {
+  "t_cao": 0.9909754256877116,
+  "t_thap": 0.7278133294702177,
+  "quy_tac_hien_thi": "msp >= t_cao -> chấp nhận (hiện top-1); t_thap <= msp < t_cao -> 'có thể là' (hiện top-3); msp < t_thap -> từ chối",
+  "cach_chon": "OOS chấp nhận thẳng <= 15%, OOS lọt (chấp nhận + có thể là) <= 50% (trọng số nhóm); tối đa (a)+(b) trong phạm vi; chọn trên CHÍNH dev_ext",
+  "tren_dev_ext": {
+   "trong_pham_vi": {
+    "n": 182,
+    "a_chap_nhan_dung": 0.36813186813186816,
+    "chap_nhan_sai": 0.005494505494505495,
+    "b_co_the_la_dung_top3": 0.4175824175824176,
+    "co_the_la_khong_co_trong_top3": 0.03296703296703297,
+    "c_tu_choi": 0.17582417582417584,
+    "a_cong_b": 0.7857142857142858
+   },
+   "ngoai_pham_vi": {
+    "n": 51,
+    "chap_nhan": 0.1359649122807018,
+    "co_the_la": 0.36403508771929827,
+    "tu_choi": 0.5000000000000002,
+    "khong_trong_so": {
+     "chap_nhan": 6,
+     "co_the_la": 22,
+     "tu_choi": 23
+    }
+   }
+  }
+ },
  "nguong": {
   "can_bang": {
-   "gia_tri": 0.9960899353027344,
-   "cach_chon": "cực đại TPR − FPR_OOS (Youden J) trên val_B + OOS_B",
-   "tren_val_B_OOS_B": {
-    "nguong": 0.9960899353027344,
-    "tpr": 0.854885520799742,
-    "fpr_oos": 0.060930745657742626,
-    "acc_anh_chap_nhan": 0.997736703130894,
-    "n_chap_nhan": 2651
-   },
-   "fpr_oos_gan": 0.10000000000000002,
-   "fpr_oos_xa": 0.05459519089953873,
-   "kiem_tra_cheo_val_A_OOS_A": {
-    "nguong": 0.9960899353027344,
-    "tpr": 0.8613702155033773,
-    "fpr_oos": 0.06250934980459753,
-    "acc_anh_chap_nhan": 0.9996265870052278,
-    "n_chap_nhan": 2678
-   }
-  },
-  "uu_tien_khong_nhan_nham": {
-   "gia_tri": 0.9999274015426636,
-   "cach_chon": "ngưỡng nhỏ nhất có FPR_OOS (trọng số theo tên) ≤ 1% trên OOS_B",
-   "tren_val_B_OOS_B": {
-    "nguong": 0.9999274015426636,
-    "tpr": 0.6330216059335698,
-    "fpr_oos": 0.009935962251432425,
-    "acc_anh_chap_nhan": 0.9984717269485481,
-    "n_chap_nhan": 1963
-   },
-   "fpr_oos_gan": 0.014444444444444446,
-   "fpr_oos_xa": 0.009204857030943989,
-   "kiem_tra_cheo_val_A_OOS_A": {
-    "nguong": 0.9999274015426636,
-    "tpr": 0.6265680283049212,
-    "fpr_oos": 0.011811134601832276,
-    "acc_anh_chap_nhan": 0.9994866529774127,
-    "n_chap_nhan": 1948
-   }
-  },
-  "uu_tien_khong_bo_sot": {
-   "gia_tri": 0.8887441158294682,
-   "cach_chon": "TPR = 95% ảnh val_B được chấp nhận",
-   "tren_val_B_OOS_B": {
-    "nguong": 0.8887441158294682,
-    "tpr": 0.9500161238310223,
-    "fpr_oos": 0.3042408930806302,
-    "acc_anh_chap_nhan": 0.994908350305499,
-    "n_chap_nhan": 2946
-   },
-   "fpr_oos_gan": 0.36888888888888893,
-   "fpr_oos_xa": 0.29375743430091256,
-   "kiem_tra_cheo_val_A_OOS_A": {
-    "nguong": 0.8887441158294682,
-    "tpr": 0.9559343840463171,
-    "fpr_oos": 0.29320157130066127,
-    "acc_anh_chap_nhan": 0.9973082099596231,
-    "n_chap_nhan": 2972
+   "gia_tri": 0.9706864622622904,
+   "che_do": "2 mức, chỉ để tham khảo",
+   "cach_chon": "cực đại TPR − FPR (Youden J) trên dev_ext",
+   "tren_dev_ext": {
+    "cach_chon": "cực đại TPR − FPR (Youden J) trên dev_ext",
+    "nguong": 0.9706864622622904,
+    "tpr": 0.6153846153846154,
+    "fpr_oos": 0.1973684210526316,
+    "acc_anh_chap_nhan": 0.9553571428571429,
+    "n_chap_nhan": 112
    }
   }
  }

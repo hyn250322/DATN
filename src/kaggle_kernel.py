@@ -25,7 +25,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NB = ROOT / "kaggle/compare_b.ipynb"
-RUNS = ("cmp-effl0", "cmp-mnv3s", "b1-aug-manh", "b2-aug-manh-khac")
+RUNS = ("cmp-effl0", "cmp-mnv3s", "b1-aug-manh", "b2-aug-manh-khac", "export-b1")
+# export-b1: kaggle/export_b1.ipynb, CPU, nguồn = datn-code + output kernel datn-b-b1-aug-manh (best.pt); KHÔNG có ảnh.
+EXPORT_NB = ROOT / "kaggle/export_b1.ipynb"
 _OWNER = None
 
 
@@ -62,7 +64,25 @@ def nguon_anh():
     return [v["prefix"].split("/")[-1].replace("__", "/") for k, v in roots.items() if not k.startswith("_")]
 
 
+def push_export():
+    meta = {"id": f"{owner()}/{slug('export-b1')}", "title": slug("export-b1"), "code_file": "export_b1.ipynb",
+            "language": "python", "kernel_type": "notebook", "is_private": "true", "enable_gpu": "false",
+            "enable_internet": "true", "dataset_sources": [f"{owner()}/datn-code"], "competition_sources": [],
+            "kernel_sources": [f"{owner()}/{slug('b1-aug-manh')}"], "model_sources": []}
+    d = Path(tempfile.mkdtemp(prefix="kpush_"))
+    try:
+        shutil.copy2(EXPORT_NB, d / "export_b1.ipynb")
+        (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+        print("nguồn:", [an(x) for x in meta["dataset_sources"] + meta["kernel_sources"]])
+        rc, _ = kaggle("kernels", "push", "-p", str(d))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    return rc
+
+
 def push(run, acc="NvidiaTeslaT4"):
+    if run == "export-b1":
+        return push_export()
     nb = json.loads(NB.read_text(encoding="utf-8"))
     c0 = "".join(nb["cells"][0]["source"])
     assert 'RUN_NAME = "cmp-effl0"' in c0
