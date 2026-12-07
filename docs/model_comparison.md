@@ -75,6 +75,16 @@ Mỗi lớp chỉ 4–9 ảnh dev_ext (~6) → một ảnh đổi 11–25 điể
 - **cmp-effl0**: 8 bắp cải → 10 súp lơ: 2/6; 16 khoai lang → 3 khoai tây: 2/6; 21 dưa hấu → 2 cà rốt: 2/8; 28 sầu riêng → 27 mít: 2/9; 1 cà chua → 20 xoài: 1/9; 2 cà rốt → 1 cà chua: 1/5; 2 cà rốt → 29 nhãn: 1/5; 3 khoai tây → 20 xoài: 1/5; 3 khoai tây → 29 nhãn: 1/5; 4 hành tây → 9 bông cải xanh: 1/5
 - **cmp-mnv3s**: 3 khoai tây → 29 nhãn: 2/5; 14 bầu → 1 cà chua: 2/8; 17 rau muống → 12 ớt: 2/4; 20 xoài → 27 mít: 2/8; 21 dưa hấu → 2 cà rốt: 2/8; 24 đu đủ → 20 xoài: 2/6; 1 cà chua → 2 cà rốt: 1/9; 1 cà chua → 19 cam: 1/9; 2 cà rốt → 7 bí đỏ: 1/5; 2 cà rốt → 24 đu đủ: 1/5
 
+### 2c. Mít / sầu riêng theo dạng ảnh trên dev_ext
+
+dang_anh do người dùng gán (data_meta/dang_anh_27_28.csv, gộp vào external_metadata.csv): nguyen_qua (gồm cả quả bổ đôi còn vỏ) / mui. Rất ít ảnh mỗi ô → CI 95% bootstrap rất rộng.
+
+| Run | 27 mít nguyên quả | 27 mít múi | 28 sầu riêng nguyên quả | 28 sầu riêng múi |
+|---|---|---|---|---|
+| baseline-mnv3 | 1/3 = 0.33 [0.00; 1.00] | 4/5 = 0.80 [0.40; 1.00] | 5/6 = 0.83 [0.50; 1.00] | 0/3 = 0.00 [0.00; 0.00] |
+| cmp-effl0 | 2/3 = 0.67 [0.00; 1.00] | 4/5 = 0.80 [0.40; 1.00] | 5/6 = 0.83 [0.50; 1.00] | 1/3 = 0.33 [0.00; 1.00] |
+| cmp-mnv3s | 1/3 = 0.33 [0.00; 1.00] | 3/5 = 0.60 [0.20; 1.00] | 3/6 = 0.50 [0.17; 0.84] | 0/3 = 0.00 [0.00; 0.00] |
+
 ## 3. Hiệu chỉnh (temperature scaling)
 
 T khớp trên **toàn bộ val_sạch** (eval_dev_ext.py); ECE 15 bin / NLL đo trên ảnh trong phạm vi của dev_ext. Cột val_B_sạch: số của compare_eval.py (T khớp trên val_A_sạch), để tham khảo.

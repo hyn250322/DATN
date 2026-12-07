@@ -120,6 +120,18 @@ def main(argv=None):
             L.append(f"- **{r}**: " + "; ".join(f"{x['that']} → {x['du_doan']}: {x['so_anh']}/{x['n_lop_that']}"
                                                 for x in d["cap_nham_nhieu_nhat"]))
 
+    L += ["", "### 2c. Mít / sầu riêng theo dạng ảnh trên dev_ext", "",
+          "dang_anh do người dùng gán (data_meta/dang_anh_27_28.csv, gộp vào external_metadata.csv): nguyen_qua "
+          "(gồm cả quả bổ đôi còn vỏ) / mui. Rất ít ảnh mỗi ô → CI 95% bootstrap rất rộng.", "",
+          "| Run | 27 mít nguyên quả | 27 mít múi | 28 sầu riêng nguyên quả | 28 sầu riêng múi |", "|---|---|---|---|---|"]
+    for r, _ in RUNS:
+        dd = (R[r]["dev"] or {}).get("theo_dang_anh")
+        if dd:
+            cell = lambda x: (f"{x['dung']}/{x['n']} = {x['top1']:.2f} [{x['ci95_bootstrap'][0]:.2f}; "  # noqa: E731
+                              f"{x['ci95_bootstrap'][1]:.2f}]") if x["n"] else "—"
+            L.append(f"| {r} | " + " | ".join(cell(dd[k]) for k in ("27_nguyen_qua", "27_mui", "28_nguyen_qua", "28_mui"))
+                     + " |")
+
     L += ["", "## 3. Hiệu chỉnh (temperature scaling)", "",
           "T khớp trên **toàn bộ val_sạch** (eval_dev_ext.py); ECE 15 bin / NLL đo trên ảnh trong phạm vi của dev_ext. "
           "Cột val_B_sạch: số của compare_eval.py (T khớp trên val_A_sạch), để tham khảo.", "",

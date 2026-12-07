@@ -62,6 +62,19 @@ def bootstrap_ci(correct, n_boot=2000, seed=42, alpha=0.05):
     return [float(np.quantile(m, alpha / 2)), float(np.quantile(m, 1 - alpha / 2))]
 
 
+def theo_dang_anh(rows_in, correct):
+    """Độ chính xác lớp 27 mít / 28 sầu riêng tách theo dang_anh (nguyen_qua / mui) trong external_metadata.csv."""
+    out = {}
+    for cid in ("27", "28"):
+        for d in ("nguyen_qua", "mui"):
+            c = [float(x) for r, x in zip(rows_in, correct) if r["class_id"] == cid and r.get("dang_anh") == d]
+            out[f"{cid}_{d}"] = {"n": len(c), "dung": int(sum(c)), "top1": (sum(c) / len(c)) if c else None,
+                                 "ci95_bootstrap": bootstrap_ci(c)}
+        thieu = sum(1 for r in rows_in if r["class_id"] == cid and r.get("dang_anh") not in ("nguyen_qua", "mui"))
+        assert thieu == 0, f"lớp {cid}: {thieu} ảnh chưa có dang_anh"
+    return out
+
+
 def pick_thresholds(s_in, correct_in, s_out, w_out):
     """3 quy tắc như thresholds.json, chọn trên chính (s_in, s_out)."""
     cand = np.unique(np.r_[s_in, s_out])
@@ -122,6 +135,7 @@ def main(argv=None):
     res["bootstrap"] = {"n_boot": 2000, "seed": 42, "kieu": "percentile, lấy lại ảnh có hoàn lại"}
     res["theo_nguon"] = {s: cls_metrics(li[m], yi[m], K) for s in ("wikimedia", "inaturalist")
                          for m in [np.array([r["nguon"] == s for r in rows])[ins]] if m.any()}
+    res["theo_dang_anh"] = theo_dang_anh([r for r in rows if r["class_id"] != "oos"], correct)
     cal = {}
     for tag, t in (("truoc", 1.0), ("sau", T)):
         p = softmax(li / t)

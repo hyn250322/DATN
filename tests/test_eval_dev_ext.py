@@ -41,3 +41,10 @@ def test_bootstrap_ci():
     assert 0.3 <= lo < 0.7 < hi <= 1.0
     assert bootstrap_ci([1, 1, 1]) == [1.0, 1.0] and bootstrap_ci([]) is None
     assert bootstrap_ci([1, 0] * 10) == bootstrap_ci([1, 0] * 10)  # seed cố định
+
+
+def test_dang_anh_27_28_complete():
+    from eval_dev_ext import theo_dang_anh
+    rows = [r for r in dev_rows() if r["class_id"] != "oos"]
+    out = theo_dang_anh(rows, [1.0] * len(rows))  # assert bên trong: mọi ảnh 27/28 có dang_anh
+    assert sum(v["n"] for v in out.values()) == sum(r["class_id"] in ("27", "28") for r in rows)
