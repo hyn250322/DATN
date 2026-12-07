@@ -9,6 +9,8 @@
        cho thấy "Chất bột đường" của trang đã gồm xơ (tổng không xơ ≈ 100 g ở mọi lớp) -> đánh dấu theo tổng KHÔNG xơ;
      - giá trị > 10 × trung vị của chất đó trên các lớp có số (> 0).
   4. Đối chiếu 10 lớp đợt 1 (data_meta/nutrition_source.csv, 9 chất, chép tay 2026-10-26) với tệp txt mới.
+  5. Giá trị đã thay thế (data_meta/nutrition_thay_the.csv, áp vào CSDL bằng src/thay_the_dinh_duong.py): VN 2007 / USDA /
+     AFCD. Mục 1–4 vẫn kiểm số Viện trong txt (txt không sửa).
 Chạy: python -I src/check_nutrition.py
 """
 import argparse
@@ -25,6 +27,7 @@ from parse_nutrition_txt import CHAT, MA, RAW_DIR, doc_tep, norm, parse, so  # n
 ROOT = Path(__file__).resolve().parent.parent
 CLASSES_V3 = ROOT / "data_meta/classes_v3.csv"
 BATCH1 = ROOT / "data_meta/nutrition_source.csv"
+THAY_THE = ROOT / "data_meta/nutrition_thay_the.csv"
 OUT = ROOT / "docs/nutrition_check.md"
 TEN_CHAT = {c[0]: c[1] for c in CHAT}
 TEN_CU = {"Năng lượng": "nang_luong", "Chất đạm": "chat_dam", "Chất béo": "chat_beo", "Chất bột đường": "chat_bot_duong",
@@ -161,7 +164,10 @@ def main(argv=None):
         L.append(f"| {c} | {cls.get(c)} | " + " | ".join(fmt(x) for x in parts.values()) + f" | {fmt(tong)} | {fmt(ko_xo)} | "
                  + (", ".join(k for k, x in parts.items() if x is None) or "—") + f" | {'⚠' if bad else ''} |")
     L += ["", f"### 3c. Giá trị > {BOI_TRUNG_VI} × trung vị của chất đó (các lớp có số > 0)", "",
-          "| chất | trung vị (n lớp) | class_id | ten_viet | giá trị | bội số |", "|---|---|---|---|---|---|"]
+          "| chất | trung vị (n lớp) | class_id | ten_viet | giá trị | bội số | |", "|---|---|---|---|---|---|---|"]
+    with THAY_THE.open(encoding="utf-8-sig") as f:
+        thay = list(csv.DictReader(f))
+    da_thay = {(r["class_id"], r["chat"]) for r in thay}
     n_le = 0
     for m in MA:
         xs = [V[c][m] for c in ids if V[c].get(m)]
@@ -173,9 +179,9 @@ def main(argv=None):
             if x and med > 0 and x > BOI_TRUNG_VI * med:
                 n_le += 1
                 L.append(f"| {TEN_CHAT[m]} ({dict((q[0], q[2]) for q in CHAT)[m]}) | {fmt(med)} ({len(xs)}) | {c} | "
-                         f"{cls.get(c)} | {fmt(x)} | {x / med:.1f}× |")
+                         f"{cls.get(c)} | {fmt(x)} | {x / med:.1f}× | {'đã thay (mục 5)' if (c, m) in da_thay else ''} |")
     if not n_le:
-        L.append("| — | | | | | không có |")
+        L.append("| — | | | | | không có | |")
 
     # 4. Đối chiếu đợt 1
     with BATCH1.open(encoding="utf-8-sig") as f:
@@ -200,6 +206,28 @@ def main(argv=None):
     if not n_lech:
         L.append(f"| — | | | | không lệch ({len(old)} ô so) |")
     L += ["", "Mã số / tên trên trang: " + ("lệch:" if meta_lech else "khớp cả 10 lớp.")] + meta_lech
+
+    # 5. Giá trị đã thay thế
+    dv = {q[0]: q[2] for q in CHAT}
+    L += ["", "## 5. Giá trị đã thay thế", "",
+          "Ô nghi lỗi trong nguồn gốc, người dùng quyết định thay (data_meta/nutrition_thay_the.csv). Tệp txt và "
+          "nutrition_raw.csv giữ nguyên số của Viện; chỉ CSDL app (nutrition.sqlite) dùng số mới, cột `nguon` ghi nguồn thay, "
+          "cột `gia_tri_goc_vdd` giữ số Viện, cột `ghi_chu` ghi lý do; log: data_meta/nutrition_thay_the_log.csv. "
+          "Số USDA và AFCD do người dùng cung cấp. App hiện dấu * ở các ô này.", "",
+          "| class_id | loại | chất | VN 2007 (mã số) | USDA | AFCD | app dùng | nguồn thay | ghi chú |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in thay:
+        c, m, u = r["class_id"], r["chat"], dv[r["chat"]]
+        vn = V[c].get(m)
+        nguyen = lambda x: f"{float(x):g}".replace(".", ",")  # noqa: E731  (không làm tròn: 0,125 giữ 3 chữ số)
+        afcd = f"{nguyen(r['gia_tri_afcd'])} {u}" if r.get("gia_tri_afcd", "").strip() else "chưa có"
+        L.append(f"| {c} | {cls.get(c)} | {TEN_CHAT[m]} | {fmt(vn)} {u} ({INFO[c][1].get('Mã số')}) | "
+                 f"{nguyen(r['gia_tri_moi'])} {u} | {afcd} | USDA | {r['nguon']} | {r['ghi_chu']} |")
+        if vn is None or abs(vn - float(r["gia_tri_vdd"])) > 1e-9:
+            L.append(f"| ⚠ {c} | | {TEN_CHAT[m]} | txt {fmt(vn)} ≠ gia_tri_vdd {r['gia_tri_vdd']} trong CSV | | | | | |")
+    L += ["", "Ghi chú nguồn: mã FDC 168448 (bí đỏ) do người dùng cung cấp. Mã FDC của mục \"Sweet potato, raw, unprepared\" "
+          "(SR Legacy) chưa tra được: ngày 2026-12-08 máy không truy cập được fdc.nal.usda.gov / api.nal.usda.gov (lỗi DNS), "
+          "nên ghi tên mục thay cho mã."]
 
     tom = (f"Tóm tắt: {len(ids)} tệp; đầu tệp cảnh báo {n_canh_bao}; mã số trùng {len(trung)}; năng lượng lệch > 20%: "
            f"{n_kcal}; tổng khối lượng (không xơ) > 100,5 g: {n_tong}; giá trị > 10× trung vị: {n_le}; lệch so với đợt 1: {n_lech} ô"

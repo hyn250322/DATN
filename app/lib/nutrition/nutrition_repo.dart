@@ -64,6 +64,8 @@ class NutrientRow {
     this.giaTri,
     this.donVi,
     this.choDoiChieu = false,
+    this.nguon,
+    this.ghiChuNguon,
   });
 
   /// Mã chất (chat.ma), vd. "vit_c".
@@ -79,6 +81,12 @@ class NutrientRow {
   final double? giaTri;
   final String? donVi;
   final bool choDoiChieu;
+
+  /// Cột `nguon`: null = Viện Dinh dưỡng; khác null = số đã thay do nghi lỗi nguồn gốc (app hiện dấu *).
+  final String? nguon;
+
+  /// Cột `ghi_chu` của ô đã thay (lý do thay); null khi nguon == null.
+  final String? ghiChuNguon;
 }
 
 class SourceInfo {
@@ -129,6 +137,8 @@ class RankItem {
     required this.giaTri,
     required this.giaTriGoc,
     required this.donVi,
+    this.nguon,
+    this.ghiChuNguon,
   });
   final String classId;
   final String tenViet;
@@ -136,6 +146,10 @@ class RankItem {
   final double giaTri;
   final String giaTriGoc;
   final String donVi;
+
+  /// Như NutrientRow.nguon / ghiChuNguon.
+  final String? nguon;
+  final String? ghiChuNguon;
 }
 
 List<String> _splitAliases(Object? v) =>
@@ -259,7 +273,7 @@ class NutritionRepo {
     );
     if (lop.isEmpty) throw ArgumentError('không có class_id $classId trong CSDL');
     final rows = await _query(
-      'SELECT chat, don_vi, gia_tri, gia_tri_goc, ma_so_vdd, nguon_url, ngay_truy_cap, ghi_chu '
+      'SELECT chat, don_vi, gia_tri, gia_tri_goc, ma_so_vdd, nguon_url, ngay_truy_cap, ghi_chu, nguon '
       'FROM chat_dinh_duong WHERE class_id = ?',
       [classId],
     );
@@ -289,6 +303,8 @@ class NutritionRepo {
             giaTri: byChat[ch.ma]?['gia_tri_goc'] == null ? null : (byChat[ch.ma]?['gia_tri'] as num?)?.toDouble(),
             donVi: (byChat[ch.ma]?['don_vi'] as String?) ?? ch.donVi,
             choDoiChieu: ((byChat[ch.ma]?['ghi_chu'] as String?) ?? '').contains(kGhiChuChoPdf),
+            nguon: byChat[ch.ma]?['nguon'] as String?,
+            ghiChuNguon: byChat[ch.ma]?['nguon'] == null ? null : byChat[ch.ma]?['ghi_chu'] as String?,
           ),
       ],
     );
@@ -355,7 +371,7 @@ class NutritionRepo {
       for (final r in await _query('SELECT class_id, ten_viet, ten_goi_khac FROM lop', [])) r['class_id'] as String: r,
     };
     final rows = await _query(
-      'SELECT class_id, gia_tri, gia_tri_goc, don_vi FROM chat_dinh_duong WHERE chat = ? AND gia_tri_goc IS NOT NULL',
+      'SELECT class_id, gia_tri, gia_tri_goc, don_vi, nguon, ghi_chu FROM chat_dinh_duong WHERE chat = ? AND gia_tri_goc IS NOT NULL',
       [chat],
     );
     final out = [
@@ -368,6 +384,8 @@ class NutritionRepo {
             giaTri: (r['gia_tri'] as num).toDouble(),
             giaTriGoc: r['gia_tri_goc'] as String,
             donVi: r['don_vi'] as String,
+            nguon: r['nguon'] as String?,
+            ghiChuNguon: r['nguon'] == null ? null : r['ghi_chu'] as String?,
           ),
     ];
     out.sort((a, b) {

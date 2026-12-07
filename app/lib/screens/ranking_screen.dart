@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../nutrition/nutrition_repo.dart';
+import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -146,9 +147,15 @@ class _RankingScreenState extends State<RankingScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              top.giaTriGoc,
-                              style: const TextStyle(color: Mau.nhan, fontSize: 32, fontWeight: FontWeight.w800),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  top.giaTriGoc,
+                                  style: const TextStyle(color: Mau.nhan, fontSize: 32, fontWeight: FontWeight.w800),
+                                ),
+                                SaoNguon(nguon: top.nguon, ghiChu: top.ghiChuNguon, color: Mau.nhan),
+                              ],
                             ),
                             Text(top.donVi, style: const TextStyle(color: Color(0xFFDDE8D6))),
                           ],
@@ -194,6 +201,7 @@ class _RankingScreenState extends State<RankingScreen> {
                                       '${items[i].giaTriGoc} ${items[i].donVi}',
                                       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                                     ),
+                                    SaoNguon(nguon: items[i].nguon, ghiChu: items[i].ghiChuNguon),
                                   ],
                                 ),
                                 const SizedBox(height: 6),

@@ -58,8 +58,15 @@ void main() {
       }
     });
 
+    // CSDL thật (2026-12-08) không còn ô "chờ PDF gốc": giả lập cho sầu riêng bằng queryBienDoi.
     testWidgets('sầu riêng (chờ PDF gốc): không hiện tên lạ trên trang, có dòng chờ đối chiếu', (t) async {
-      await pump(t, DetailScreen(services: fakeServices(), classId: '28'));
+      await pump(
+        t,
+        DetailScreen(
+          services: fakeServices(query: queryBienDoi(choPdf: {'28'})),
+          classId: '28',
+        ),
+      );
       expect(find.textContaining('trò chuyện'), findsNothing);
       expect(find.text('Số liệu chờ đối chiếu nguồn.'), findsOneWidget);
     });
@@ -73,8 +80,15 @@ void main() {
       expect(find.text('0,0 g'), findsNothing);
     });
 
+    // CSDL thật (2026-12-08) đủ 30 lớp: giả lập mít chưa có số liệu.
     testWidgets('loại chưa có số liệu: không có bảng số', (t) async {
-      await pump(t, DetailScreen(services: fakeServices(), classId: '27'));
+      await pump(
+        t,
+        DetailScreen(
+          services: fakeServices(query: queryBienDoi(boLop: {'27'})),
+          classId: '27',
+        ),
+      );
       expect(find.textContaining('chưa có dữ liệu dinh dưỡng'), findsOneWidget);
       expect(find.text('kcal / 100 g'), findsNothing);
     });
@@ -155,7 +169,12 @@ void main() {
   });
 
   testWidgets('tra cứu: đếm trong 30 loại, không dấu, tên gọi khác, lọc nhóm, kcal hoặc "Chưa có dữ liệu"', (t) async {
-    await pump(t, SearchScreen(services: fakeServices()));
+    await pump(
+      t,
+      SearchScreen(
+        services: fakeServices(query: queryBienDoi(boLop: {'27'})),
+      ),
+    ); // mít giả lập chưa có số
     expect((t.widget(find.byKey(const Key('dem_ket_qua'))) as Text).data, '30 kết quả trong 30 loại');
     await t.enterText(find.byKey(const Key('o_tra_cuu')), 'cai');
     await t.pumpAndSettle();
@@ -205,14 +224,21 @@ void main() {
     final tt = (t.widget(find.byKey(const Key('tom_tat_so_sanh'))) as Text).textSpan!.toPlainText();
     expect(
       tt,
-      'Điểm khác chính: Nhãn cao hơn ở chất đạm, chất bột đường, vitamin C, kali, canxi; '
-      'Vải cao hơn ở sắt; gần bằng (chênh dưới 10%): năng lượng, chất xơ.',
+      'Điểm khác chính: Nhãn cao hơn ở chất đạm, chất bột đường, vitamin C, kali, canxi, kẽm, mangan, natri; '
+      'Vải cao hơn ở sắt; gần bằng (chênh dưới 10%): năng lượng, chất xơ, magie, đồng, nước.',
     );
     expect(find.textContaining('"Nhãn, tươi" mã 5035'), findsOneWidget);
   });
 
   testWidgets('so sánh với loại chưa có số liệu: không kết luận', (t) async {
-    await pump(t, CompareScreen(services: fakeServices(), a: '29', b: '27'));
+    await pump(
+      t,
+      CompareScreen(
+        services: fakeServices(query: queryBienDoi(boLop: {'27'})),
+        a: '29',
+        b: '27',
+      ),
+    );
     final tt = (t.widget(find.byKey(const Key('tom_tat_so_sanh'))) as Text).textSpan!.toPlainText();
     expect(tt, contains('chưa so sánh được'));
   });

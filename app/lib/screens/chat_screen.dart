@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../nutrition/nutrition_repo.dart';
+import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -125,6 +126,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     '${top[i].giaTriGoc} ${top[i].donVi}',
                                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                                   ),
+                                  SaoNguon(nguon: top[i].nguon, ghiChu: top[i].ghiChuNguon),
                                 ],
                               ),
                             ),

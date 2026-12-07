@@ -7,6 +7,8 @@ Nguồn số liệu (quy tắc 1, chỉ từ người dùng cung cấp, không b
 - Giữ gia_tri_goc nguyên văn kiểu trang (dấu phẩy thập phân, dấu chấm hàng nghìn); số cũ ở (2) viết dấu chấm thập phân
   được đổi sang dấu phẩy để hiển thị cùng kiểu. gia_tri là số thực để sắp xếp/so sánh.
 - Trang ghi 0 / 0,0 -> có dòng, gia_tri 0, app hiện nguyên văn "0,0". Trang không có chất -> KHÔNG có dòng, app hiện "–".
+- Ô nghi lỗi nguồn (data_meta/nutrition_thay_the.csv, người dùng quyết định) được thay sau khi dựng: cột nguon khác NULL,
+  số Viện giữ ở gia_tri_goc_vdd (src/thay_the_dinh_duong.py). Tệp txt và nutrition.csv giữ nguyên số Viện.
 - Bảng `chat` (ma, ten_hien_thi, don_vi, nhom, thu_tu, ghi_chu) là danh sách chất duy nhất app dùng (không viết cứng Dart).
 - Bảng `khuyen_nghi_loai_tru`: loại không cộng vào mốc khuyến nghị (khoai tây 3, khoai lang 16: WHO không tính củ giàu tinh
   bột vào 400 g rau và trái cây; quyết định người dùng 2026-12). Vẫn hiện dinh dưỡng bình thường.
@@ -26,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from parse_nutrition_txt import CHAT, DON_VI as DON_VI_CHAT, MA  # noqa: E402
+from thay_the_dinh_duong import LOG as LOG_THAY_THE, THAY_THE, ap_dung as ap_dung_thay_the  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data_meta/nutrition_source.csv"
@@ -51,7 +54,8 @@ CREATE TABLE chat (ma TEXT PRIMARY KEY, ten_hien_thi TEXT NOT NULL, don_vi TEXT 
                   thu_tu INTEGER NOT NULL, ghi_chu TEXT);
 CREATE TABLE chat_dinh_duong (class_id TEXT NOT NULL REFERENCES lop(class_id), chat TEXT NOT NULL REFERENCES chat(ma),
                   don_vi TEXT NOT NULL, gia_tri REAL NOT NULL, gia_tri_goc TEXT NOT NULL, ma_so_vdd TEXT NOT NULL,
-                  nguon_url TEXT NOT NULL, ngay_truy_cap TEXT NOT NULL, ghi_chu TEXT, PRIMARY KEY (class_id, chat));
+                  nguon_url TEXT NOT NULL, ngay_truy_cap TEXT NOT NULL, ghi_chu TEXT, nguon TEXT, gia_tri_goc_vdd REAL,
+                  PRIMARY KEY (class_id, chat));
 CREATE INDEX idx_chat ON chat_dinh_duong(chat, gia_tri);
 CREATE TABLE khuyen_nghi_tham_chieu (ma TEXT PRIMARY KEY, mo_ta TEXT NOT NULL, gia_tri REAL NOT NULL, don_vi TEXT NOT NULL,
                   doi_tuong TEXT NOT NULL, to_chuc TEXT NOT NULL, nguon_url TEXT);
@@ -177,6 +181,8 @@ def main(argv=None):
     ap.add_argument("--out_csv", default=str(OUT_CSV))
     ap.add_argument("--out_db", default=str(OUT_DB))
     ap.add_argument("--report", default=str(REPORT))
+    ap.add_argument("--thay_the", default=str(THAY_THE), help="'' = không áp dụng data_meta/nutrition_thay_the.csv")
+    ap.add_argument("--thay_the_log", default=str(LOG_THAY_THE), help="'' = không ghi log thay thế")
     ap.add_argument("--thong_tin", default=None,
                     help="data_meta/nutrient_info.csv ĐÃ được người dùng duyệt; không truyền thì bảng chat_thong_tin để trống")
     args = ap.parse_args(argv)
@@ -232,7 +238,7 @@ def main(argv=None):
         conn.execute("INSERT INTO lop VALUES (?, ?, ?, ?, ?, ?, ?)",
                      (c["class_id"], c["ten_viet"], c["nhom"], rr[0]["ma_so_vdd"] if rr else None,
                       rr[0]["ten_tren_trang"] if rr else None, int(bool(rr)), ten_goi_khac(c.get("ghi_chu"))))
-    conn.executemany("INSERT INTO chat_dinh_duong VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    conn.executemany("INSERT INTO chat_dinh_duong VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)",
                      [(r["class_id"], r["chat"], r["don_vi"], r["gia_tri"], r["gia_tri_goc"], r["ma_so_vdd"],
                        r["nguon_url"], r["ngay_truy_cap"], r.get("ghi_chu") or None) for r in all_ok])
     conn.executemany("INSERT INTO khuyen_nghi_tham_chieu VALUES (?, ?, ?, ?, ?, ?, ?)", KHUYEN_NGHI)
@@ -251,6 +257,9 @@ def main(argv=None):
                       ("don_vi_so_lieu", "mỗi 100 g ăn được"), ("luu_y", "Chỉ mang tính tham khảo, không phải tư vấn y khoa.")])
     conn.commit()
     conn.close()
+    if args.thay_the:  # ô nghi lỗi nguồn: thay số, giữ số Viện ở gia_tri_goc_vdd (src/thay_the_dinh_duong.py)
+        thay = ap_dung_thay_the(tmp, args.thay_the, args.thay_the_log or None)
+        print("thay thế:", thay)
     os.replace(tmp, args.out_db)
 
     co = [c for c in cls if by.get(c["class_id"])]

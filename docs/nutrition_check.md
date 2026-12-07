@@ -182,20 +182,20 @@ Thành phần NULL không cộng (ghi ra). **Nhận xét từ số đo:** tổng
 
 ### 3c. Giá trị > 10 × trung vị của chất đó (các lớp có số > 0)
 
-| chất | trung vị (n lớp) | class_id | ten_viet | giá trị | bội số |
-|---|---|---|---|---|---|
-| Vitamin A (RAE) (mcg) | 12 (22) | 2 | cà rốt | 681,4 | 56.8× |
-| Vitamin A (RAE) (mcg) | 12 (22) | 7 | bí đỏ | 236,8 | 19.7× |
-| Vitamin A (RAE) (mcg) | 12 (22) | 17 | rau muống | 141,7 | 11.8× |
-| Beta-caroten (mcg) | 115,5 (24) | 2 | cà rốt | 6 597,0 | 57.1× |
-| Beta-caroten (mcg) | 115,5 (24) | 7 | bí đỏ | 1 512,0 | 13.1× |
-| Beta-caroten (mcg) | 115,5 (24) | 17 | rau muống | 1 701,0 | 14.7× |
-| Folat (mcg) | 19 (23) | 17 | rau muống | 194 | 10.2× |
-| Vitamin C (mg) | 23 (29) | 12 | ớt | 250 | 10.9× |
-| Vitamin K (mcg) | 2,6 (17) | 8 | bắp cải | 60 | 23.1× |
-| Vitamin K (mcg) | 2,6 (17) | 17 | rau muống | 482,9 | 185.7× |
-| Magie (mg) | 15 (27) | 16 | khoai lang | 201 | 13.4× |
-| Mangan (mg) | 0,2 (21) | 7 | bí đỏ | 16 | 80.0× |
+| chất | trung vị (n lớp) | class_id | ten_viet | giá trị | bội số | |
+|---|---|---|---|---|---|---|
+| Vitamin A (RAE) (mcg) | 12 (22) | 2 | cà rốt | 681,4 | 56.8× |  |
+| Vitamin A (RAE) (mcg) | 12 (22) | 7 | bí đỏ | 236,8 | 19.7× |  |
+| Vitamin A (RAE) (mcg) | 12 (22) | 17 | rau muống | 141,7 | 11.8× |  |
+| Beta-caroten (mcg) | 115,5 (24) | 2 | cà rốt | 6 597,0 | 57.1× |  |
+| Beta-caroten (mcg) | 115,5 (24) | 7 | bí đỏ | 1 512,0 | 13.1× |  |
+| Beta-caroten (mcg) | 115,5 (24) | 17 | rau muống | 1 701,0 | 14.7× |  |
+| Folat (mcg) | 19 (23) | 17 | rau muống | 194 | 10.2× |  |
+| Vitamin C (mg) | 23 (29) | 12 | ớt | 250 | 10.9× |  |
+| Vitamin K (mcg) | 2,6 (17) | 8 | bắp cải | 60 | 23.1× |  |
+| Vitamin K (mcg) | 2,6 (17) | 17 | rau muống | 482,9 | 185.7× |  |
+| Magie (mg) | 15 (27) | 16 | khoai lang | 201 | 13.4× | đã thay (mục 5) |
+| Mangan (mg) | 0,2 (21) | 7 | bí đỏ | 16 | 80.0× | đã thay (mục 5) |
 
 ## 4. Đối chiếu 10 lớp đợt 1 (data_meta/nutrition_source.csv, chép tay 2026-10-26) với tệp txt mới
 
@@ -207,3 +207,14 @@ So số (bản cũ viết dấu chấm thập phân), mã số, tên trên trang
 
 Mã số / tên trên trang: lệch:
 - ⚠ lớp 28: bản cũ 5048 "Sầu riêng (giá trị bạn dán ở đầu cuộc trò chuyện)" / txt 5048 "Sầu riêng, tươi"
+
+## 5. Giá trị đã thay thế
+
+Ô nghi lỗi trong nguồn gốc, người dùng quyết định thay (data_meta/nutrition_thay_the.csv). Tệp txt và nutrition_raw.csv giữ nguyên số của Viện; chỉ CSDL app (nutrition.sqlite) dùng số mới, cột `nguon` ghi nguồn thay, cột `gia_tri_goc_vdd` giữ số Viện, cột `ghi_chu` ghi lý do; log: data_meta/nutrition_thay_the_log.csv. Số USDA và AFCD do người dùng cung cấp. App hiện dấu * ở các ô này.
+
+| class_id | loại | chất | VN 2007 (mã số) | USDA | AFCD | app dùng | nguồn thay | ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| 7 | bí đỏ | Mangan | 16 mg (4003) | 0,125 mg | 0,06 mg | USDA | USDA FoodData Central, FDC 168448 (Pumpkin, raw) | Bảng TPTP VN 2007 (mã 4003) ghi 16 mg, cao ~100 lần các bảng quốc tế, nghi lỗi nhập liệu |
+| 16 | khoai lang | Magie | 201 mg (2008) | 25 mg | chưa có | USDA | USDA FoodData Central, SR Legacy (Sweet potato, raw, unprepared) | Bảng TPTP VN 2007 (mã 2008) ghi 201 mg, ≈ 559 × 32/89 quy từ khoai lang khô (mã 2022), cao ~8 lần các bảng quốc tế |
+
+Ghi chú nguồn: mã FDC 168448 (bí đỏ) do người dùng cung cấp. Mã FDC của mục "Sweet potato, raw, unprepared" (SR Legacy) chưa tra được: ngày 2026-12-08 máy không truy cập được fdc.nal.usda.gov / api.nal.usda.gov (lỗi DNS), nên ghi tên mục thay cho mã.

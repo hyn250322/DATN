@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../main.dart';
 import '../nutrition/nutrition_repo.dart';
+import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -132,6 +133,7 @@ class _CompareScreenState extends State<CompareScreen> {
           Row(
             children: [
               Text(ra.giaTriGoc ?? '–', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              SaoNguon(nguon: ra.nguon, ghiChu: ra.ghiChuNguon),
               Expanded(
                 child: InkWell(
                   key: ValueKey('ss_chat_$chat'),
@@ -144,6 +146,7 @@ class _CompareScreenState extends State<CompareScreen> {
                 ),
               ),
               Text(rb.giaTriGoc ?? '–', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              SaoNguon(nguon: rb.nguon, ghiChu: rb.ghiChuNguon),
             ],
           ),
           const SizedBox(height: 4),

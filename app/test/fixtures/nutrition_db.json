@@ -184,9 +184,9 @@
 "class_id": "21",
 "ten_viet": "dưa hấu",
 "nhom": "trái cây",
-"ma_so_vdd": null,
-"ten_tren_trang": null,
-"co_du_lieu": 0,
+"ma_so_vdd": "5011",
+"ten_tren_trang": "Dưa hấu, tươi",
+"co_du_lieu": 1,
 "ten_goi_khac": null
 },
 {
@@ -202,27 +202,27 @@
 "class_id": "23",
 "ten_viet": "dứa",
 "nhom": "trái cây",
-"ma_so_vdd": null,
-"ten_tren_trang": null,
-"co_du_lieu": 0,
+"ma_so_vdd": "5014",
+"ten_tren_trang": "Dứa ta, tươi",
+"co_du_lieu": 1,
 "ten_goi_khac": "thơm, khóm"
 },
 {
 "class_id": "24",
 "ten_viet": "đu đủ",
 "nhom": "trái cây",
-"ma_so_vdd": null,
-"ten_tren_trang": null,
-"co_du_lieu": 0,
+"ma_so_vdd": "5017",
+"ten_tren_trang": "Đu đủ chín, tươi",
+"co_du_lieu": 1,
 "ten_goi_khac": null
 },
 {
 "class_id": "25",
 "ten_viet": "ổi",
 "nhom": "trái cây",
-"ma_so_vdd": null,
-"ten_tren_trang": null,
-"co_du_lieu": 0,
+"ma_so_vdd": "5040",
+"ten_tren_trang": "Ổi, quả chín, tươi",
+"co_du_lieu": 1,
 "ten_goi_khac": null
 },
 {
@@ -238,9 +238,9 @@
 "class_id": "27",
 "ten_viet": "mít",
 "nhom": "trái cây",
-"ma_so_vdd": null,
-"ten_tren_trang": null,
-"co_du_lieu": 0,
+"ma_so_vdd": "5028",
+"ten_tren_trang": "Mít dai, tươi",
+"co_du_lieu": 1,
 "ten_goi_khac": null
 },
 {
@@ -248,7 +248,7 @@
 "ten_viet": "sầu riêng",
 "nhom": "trái cây",
 "ma_so_vdd": "5048",
-"ten_tren_trang": "Sầu riêng (giá trị bạn dán ở đầu cuộc trò chuyện)",
+"ten_tren_trang": "Sầu riêng, tươi",
 "co_du_lieu": 1,
 "ten_goi_khac": null
 },
@@ -451,7 +451,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -462,7 +464,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -473,7 +477,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -484,7 +490,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -495,7 +503,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -506,7 +516,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -517,7 +529,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -528,7 +542,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -539,7 +555,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -550,7 +568,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -561,7 +581,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -572,7 +594,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -583,7 +607,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -594,7 +620,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -605,7 +633,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -616,7 +646,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -627,7 +659,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -638,7 +672,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -649,7 +685,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -660,7 +698,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "1",
@@ -671,7 +711,9 @@
 "ma_so_vdd": "4005",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -682,7 +724,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -693,7 +737,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -704,7 +750,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -715,7 +763,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -726,7 +776,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -737,7 +789,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -748,7 +802,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -759,7 +815,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -770,7 +828,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -781,7 +841,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -792,7 +854,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -803,7 +867,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -814,7 +880,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -825,7 +893,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -836,7 +906,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -847,7 +919,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -858,7 +932,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -869,7 +945,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "2",
@@ -880,7 +958,9 @@
 "ma_so_vdd": "4007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -891,7 +971,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -902,7 +984,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -913,7 +997,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -924,7 +1010,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -935,7 +1023,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -946,7 +1036,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -957,7 +1049,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -968,7 +1062,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -979,7 +1075,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -990,7 +1088,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1001,7 +1101,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1012,7 +1114,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1023,7 +1127,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1034,7 +1140,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1045,7 +1153,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1056,7 +1166,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1067,7 +1179,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1078,7 +1192,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1089,7 +1205,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1100,7 +1218,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "3",
@@ -1111,7 +1231,9 @@
 "ma_so_vdd": "2014",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1122,7 +1244,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1133,7 +1257,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1144,7 +1270,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1155,7 +1283,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1166,7 +1296,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1177,7 +1309,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1188,7 +1322,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1199,7 +1335,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1210,7 +1348,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1221,7 +1361,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1232,7 +1374,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1243,7 +1387,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1254,7 +1400,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1265,7 +1413,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1276,7 +1426,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1287,7 +1439,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1298,7 +1452,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1309,7 +1465,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1320,7 +1478,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1331,7 +1491,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "4",
@@ -1342,7 +1504,9 @@
 "ma_so_vdd": "4039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1353,7 +1517,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1364,7 +1530,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1375,7 +1543,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1386,7 +1556,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1397,7 +1569,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1408,7 +1582,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1419,7 +1595,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1430,7 +1608,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1441,7 +1621,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1452,7 +1634,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1463,7 +1647,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1474,7 +1660,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1485,7 +1673,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1496,7 +1686,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1507,7 +1699,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1518,7 +1712,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1529,7 +1725,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1540,7 +1738,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "5",
@@ -1551,7 +1751,9 @@
 "ma_so_vdd": "4103",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1562,7 +1764,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1573,7 +1777,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1584,7 +1790,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1595,7 +1803,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1606,7 +1816,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1617,7 +1829,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1628,7 +1842,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1639,7 +1855,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1650,7 +1868,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1661,7 +1881,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1672,7 +1894,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1683,7 +1907,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1694,7 +1920,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1705,7 +1933,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1716,7 +1946,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1727,7 +1959,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1738,7 +1972,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1749,7 +1985,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1760,7 +1998,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1771,7 +2011,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "6",
@@ -1782,7 +2024,9 @@
 "ma_so_vdd": "4027",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1793,7 +2037,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1804,7 +2050,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1815,7 +2063,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1826,7 +2076,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1837,7 +2089,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1848,7 +2102,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1859,7 +2115,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1870,7 +2128,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1881,7 +2141,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1892,7 +2154,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1903,7 +2167,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1914,7 +2180,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1925,7 +2193,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1936,7 +2206,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1947,7 +2219,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1958,7 +2232,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -1969,18 +2245,22 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
 "chat": "mangan",
 "don_vi": "mg",
-"gia_tri": 16.0,
-"gia_tri_goc": "16",
+"gia_tri": 0.125,
+"gia_tri_goc": "0,125",
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": "Bảng TPTP VN 2007 (mã 4003) ghi 16 mg, cao ~100 lần các bảng quốc tế, nghi lỗi nhập liệu",
+"nguon": "USDA FoodData Central, FDC 168448 (Pumpkin, raw)",
+"gia_tri_goc_vdd": 16.0
 },
 {
 "class_id": "7",
@@ -1991,7 +2271,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -2002,7 +2284,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "7",
@@ -2013,7 +2297,9 @@
 "ma_so_vdd": "4003",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2024,7 +2310,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2035,7 +2323,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2046,7 +2336,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2057,7 +2349,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2068,7 +2362,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2079,7 +2375,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2090,7 +2388,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2101,7 +2401,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2112,7 +2414,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2123,7 +2427,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2134,7 +2440,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2145,7 +2453,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2156,7 +2466,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2167,7 +2479,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2178,7 +2492,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2189,7 +2505,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2200,7 +2518,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2211,7 +2531,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2222,7 +2544,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2233,7 +2557,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "8",
@@ -2244,7 +2570,9 @@
 "ma_so_vdd": "4010",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2255,7 +2583,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2266,7 +2596,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2277,7 +2609,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2288,7 +2622,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2299,7 +2635,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2310,7 +2648,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2321,7 +2661,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2332,7 +2674,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2343,7 +2687,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2354,7 +2700,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2365,7 +2713,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2376,7 +2726,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2387,7 +2739,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2398,7 +2752,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2409,7 +2765,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2420,7 +2778,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2431,7 +2791,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2442,7 +2804,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2453,7 +2817,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2464,7 +2830,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "9",
@@ -2475,7 +2843,9 @@
 "ma_so_vdd": "4100",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-12",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2486,7 +2856,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2497,7 +2869,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2508,7 +2882,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2519,7 +2895,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2530,7 +2908,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2541,7 +2921,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2552,7 +2934,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2563,7 +2947,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2574,7 +2960,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2585,7 +2973,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2596,7 +2986,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2607,7 +2999,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2618,7 +3012,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2629,7 +3025,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2640,7 +3038,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2651,7 +3051,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2662,7 +3064,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2673,7 +3077,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2684,7 +3090,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2695,7 +3103,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "10",
@@ -2706,7 +3116,9 @@
 "ma_so_vdd": "4099",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2717,7 +3129,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2728,7 +3142,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2739,7 +3155,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2750,7 +3168,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2761,7 +3181,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2772,7 +3194,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2783,7 +3207,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2794,7 +3220,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2805,7 +3233,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "11",
@@ -2816,7 +3246,9 @@
 "ma_so_vdd": "4009",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-13",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2827,7 +3259,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2838,7 +3272,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2849,7 +3285,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2860,7 +3298,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2871,7 +3311,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2882,7 +3324,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2893,7 +3337,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2904,7 +3350,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2915,7 +3363,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2926,7 +3376,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2937,7 +3389,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2948,7 +3402,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "12",
@@ -2959,7 +3415,9 @@
 "ma_so_vdd": "13039",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -2970,7 +3428,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -2981,7 +3441,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -2992,7 +3454,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3003,7 +3467,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3014,7 +3480,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3025,7 +3493,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3036,7 +3506,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3047,7 +3519,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3058,7 +3532,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3069,7 +3545,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3080,7 +3558,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3091,7 +3571,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3102,7 +3584,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3113,7 +3597,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3124,7 +3610,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3135,7 +3623,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3146,7 +3636,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "13",
@@ -3157,7 +3649,9 @@
 "ma_so_vdd": "4055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3168,7 +3662,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3179,7 +3675,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3190,7 +3688,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3201,7 +3701,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3212,7 +3714,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3223,7 +3727,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3234,7 +3740,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3245,7 +3753,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3256,7 +3766,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3267,7 +3779,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3278,7 +3792,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3289,7 +3805,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3300,7 +3818,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3311,7 +3831,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3322,7 +3844,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3333,7 +3857,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3344,7 +3870,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3355,7 +3883,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "14",
@@ -3366,7 +3896,9 @@
 "ma_so_vdd": "4001",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3377,7 +3909,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3388,7 +3922,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3399,7 +3935,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3410,7 +3948,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3421,7 +3961,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3432,7 +3974,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3443,7 +3987,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3454,7 +4000,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3465,7 +4013,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3476,7 +4026,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3487,7 +4039,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3498,7 +4052,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3509,7 +4065,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3520,7 +4078,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3531,7 +4091,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3542,7 +4104,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3553,7 +4117,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "15",
@@ -3564,7 +4130,9 @@
 "ma_so_vdd": "4021",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3575,7 +4143,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3586,7 +4156,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3597,7 +4169,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3608,7 +4182,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3619,7 +4195,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3630,7 +4208,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3641,7 +4221,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3652,7 +4234,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3663,7 +4247,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3674,7 +4260,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3685,7 +4273,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3696,7 +4286,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3707,18 +4299,22 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
 "chat": "magie",
 "don_vi": "mg",
-"gia_tri": 201.0,
-"gia_tri_goc": "201",
+"gia_tri": 25.0,
+"gia_tri_goc": "25",
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": "Bảng TPTP VN 2007 (mã 2008) ghi 201 mg, ≈ 559 × 32/89 quy từ khoai lang khô (mã 2022), cao ~8 lần các bảng quốc tế",
+"nguon": "USDA FoodData Central, SR Legacy (Sweet potato, raw, unprepared)",
+"gia_tri_goc_vdd": 201.0
 },
 {
 "class_id": "16",
@@ -3729,7 +4325,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3740,7 +4338,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3751,7 +4351,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3762,7 +4364,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3773,7 +4377,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3784,7 +4390,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "16",
@@ -3795,7 +4403,9 @@
 "ma_so_vdd": "2008",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3806,7 +4416,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3817,7 +4429,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3828,7 +4442,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3839,7 +4455,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3850,7 +4468,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3861,7 +4481,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3872,7 +4494,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3883,7 +4507,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3894,7 +4520,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3905,7 +4533,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3916,7 +4546,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3927,7 +4559,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3938,7 +4572,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3949,7 +4585,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3960,7 +4598,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3971,7 +4611,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3982,7 +4624,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -3993,7 +4637,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -4004,7 +4650,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -4015,7 +4663,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "17",
@@ -4026,7 +4676,9 @@
 "ma_so_vdd": "4083",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4037,7 +4689,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4048,7 +4702,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4059,7 +4715,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4070,7 +4728,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4081,7 +4741,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4092,7 +4754,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4103,7 +4767,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4114,7 +4780,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4125,7 +4793,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4136,7 +4806,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4147,7 +4819,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4158,7 +4832,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4169,7 +4845,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4180,7 +4858,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4191,7 +4871,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4202,7 +4884,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "18",
@@ -4213,7 +4897,9 @@
 "ma_so_vdd": "5007",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4224,7 +4910,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4235,7 +4923,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4246,7 +4936,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4257,7 +4949,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4268,7 +4962,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4279,7 +4975,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4290,7 +4988,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4301,7 +5001,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4312,7 +5014,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4323,7 +5027,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4334,7 +5040,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4345,7 +5053,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4356,7 +5066,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4367,7 +5079,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4378,7 +5092,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4389,7 +5105,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4400,7 +5118,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4411,7 +5131,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4422,7 +5144,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "19",
@@ -4433,7 +5157,9 @@
 "ma_so_vdd": "5002",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "20",
@@ -4444,7 +5170,529 @@
 "ma_so_vdd": "5055",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
 "ngay_truy_cap": "2026-11-14",
-"ghi_chu": null
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 0.6,
+"gia_tri_goc": "0,6",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "chat_beo",
+"don_vi": "g",
+"gia_tri": 0.3,
+"gia_tri_goc": "0,3",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 15.9,
+"gia_tri_goc": "15,9",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 38.2,
+"gia_tri_goc": "38,2",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 445.0,
+"gia_tri_goc": "445",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 14.0,
+"gia_tri_goc": "14",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 30.0,
+"gia_tri_goc": "30",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "vit_e",
+"don_vi": "mg",
+"gia_tri": 1.1,
+"gia_tri_goc": "1,1",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "vit_k",
+"don_vi": "mcg",
+"gia_tri": 4.2,
+"gia_tri_goc": "4,2",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 114.1,
+"gia_tri_goc": "114,1",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 9.0,
+"gia_tri_goc": "9",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 0.4,
+"gia_tri_goc": "0,4",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 10.0,
+"gia_tri_goc": "10",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.5,
+"gia_tri_goc": "0,5",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.2,
+"gia_tri_goc": "0,2",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 2.1,
+"gia_tri_goc": "2,1",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "20",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 82.6,
+"gia_tri_goc": "82,6",
+"ma_so_vdd": "5055",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "nang_luong",
+"don_vi": "kcal",
+"gia_tri": 18.0,
+"gia_tri_goc": "18",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 1.2,
+"gia_tri_goc": "1,2",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "chat_beo",
+"don_vi": "g",
+"gia_tri": 0.2,
+"gia_tri_goc": "0,2",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 2.8,
+"gia_tri_goc": "2,8",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "chat_xo",
+"don_vi": "g",
+"gia_tri": 0.5,
+"gia_tri_goc": "0,5",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 36.8,
+"gia_tri_goc": "36,8",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 403.0,
+"gia_tri_goc": "403",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 3.0,
+"gia_tri_goc": "3",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 7.0,
+"gia_tri_goc": "7",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "vit_e",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "vit_k",
+"don_vi": "mcg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 187.2,
+"gia_tri_goc": "187,2",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 15.0,
+"gia_tri_goc": "15",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 1.0,
+"gia_tri_goc": "1",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 8.0,
+"gia_tri_goc": "8",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 4.5,
+"gia_tri_goc": "4,5",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "21",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 95.5,
+"gia_tri_goc": "95,5",
+"ma_so_vdd": "5011",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4454,8 +5702,10 @@
 "gia_tri_goc": "47",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4465,8 +5715,10 @@
 "gia_tri_goc": "1,3",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4476,8 +5728,10 @@
 "gia_tri_goc": "10,5",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4487,8 +5741,10 @@
 "gia_tri_goc": "1,8",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4498,8 +5754,10 @@
 "gia_tri_goc": "9,6",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4509,8 +5767,10 @@
 "gia_tri_goc": "0,6",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "22",
@@ -4520,8 +5780,777 @@
 "gia_tri_goc": "10,7",
 "ma_so_vdd": "5044",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "22",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 87.6,
+"gia_tri_goc": "87,6",
+"ma_so_vdd": "5044",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "nang_luong",
+"don_vi": "kcal",
+"gia_tri": 32.0,
+"gia_tri_goc": "32",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 0.8,
+"gia_tri_goc": "0,8",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 7.3,
+"gia_tri_goc": "7,3",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "chat_xo",
+"don_vi": "g",
+"gia_tri": 0.8,
+"gia_tri_goc": "0,8",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 3.3,
+"gia_tri_goc": "3,3",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 40.0,
+"gia_tri_goc": "40",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 24.0,
+"gia_tri_goc": "24",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 156.9,
+"gia_tri_goc": "156,9",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 22.0,
+"gia_tri_goc": "22",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 0.5,
+"gia_tri_goc": "0,5",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 15.0,
+"gia_tri_goc": "15",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.2,
+"gia_tri_goc": "0,2",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.3,
+"gia_tri_goc": "0,3",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 24.2,
+"gia_tri_goc": "24,2",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "23",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 91.5,
+"gia_tri_goc": "91,5",
+"ma_so_vdd": "5014",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "nang_luong",
+"don_vi": "kcal",
+"gia_tri": 38.0,
+"gia_tri_goc": "38",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 1.0,
+"gia_tri_goc": "1",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "chat_beo",
+"don_vi": "g",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 8.1,
+"gia_tri_goc": "8,1",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "chat_xo",
+"don_vi": "g",
+"gia_tri": 0.6,
+"gia_tri_goc": "0,6",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 55.7,
+"gia_tri_goc": "55,7",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 265.0,
+"gia_tri_goc": "265",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 38.0,
+"gia_tri_goc": "38",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 54.0,
+"gia_tri_goc": "54",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "vit_e",
+"don_vi": "mg",
+"gia_tri": 0.7,
+"gia_tri_goc": "0,7",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "vit_k",
+"don_vi": "mcg",
+"gia_tri": 2.6,
+"gia_tri_goc": "2,6",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 220.5,
+"gia_tri_goc": "220,5",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 8.0,
+"gia_tri_goc": "8",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 2.6,
+"gia_tri_goc": "2,6",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 40.0,
+"gia_tri_goc": "40",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.8,
+"gia_tri_goc": "0,8",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 4.3,
+"gia_tri_goc": "4,3",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "24",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 90.1,
+"gia_tri_goc": "90,1",
+"ma_so_vdd": "5017",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "nang_luong",
+"don_vi": "kcal",
+"gia_tri": 61.0,
+"gia_tri_goc": "61",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 0.6,
+"gia_tri_goc": "0,6",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "chat_beo",
+"don_vi": "g",
+"gia_tri": 0.7,
+"gia_tri_goc": "0,7",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 12.9,
+"gia_tri_goc": "12,9",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "chat_xo",
+"don_vi": "g",
+"gia_tri": 6.0,
+"gia_tri_goc": "6",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 31.1,
+"gia_tri_goc": "31,1",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 374.0,
+"gia_tri_goc": "374",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 49.0,
+"gia_tri_goc": "49",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 62.0,
+"gia_tri_goc": "62",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "vit_e",
+"don_vi": "mg",
+"gia_tri": 0.7,
+"gia_tri_goc": "0,7",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "vit_k",
+"don_vi": "mcg",
+"gia_tri": 2.6,
+"gia_tri_goc": "2,6",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 291.0,
+"gia_tri_goc": "291",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 22.0,
+"gia_tri_goc": "22",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 1.3,
+"gia_tri_goc": "1,3",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 10.0,
+"gia_tri_goc": "10",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 2.4,
+"gia_tri_goc": "2,4",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 4.0,
+"gia_tri_goc": "4",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "25",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 85.0,
+"gia_tri_goc": "85",
+"ma_so_vdd": "5040",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4531,8 +6560,10 @@
 "gia_tri_goc": "77",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4542,8 +6573,10 @@
 "gia_tri_goc": "1,5",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4553,8 +6586,10 @@
 "gia_tri_goc": "17,7",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4564,8 +6599,10 @@
 "gia_tri_goc": "1,3",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4575,8 +6612,23 @@
 "gia_tri_goc": "69",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "26",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 25.0,
+"gia_tri_goc": "25",
+"ma_so_vdd": "5004",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4586,8 +6638,10 @@
 "gia_tri_goc": "0,5",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "26",
@@ -4597,8 +6651,283 @@
 "gia_tri_goc": "27,8",
 "ma_so_vdd": "5004",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "26",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 94.0,
+"gia_tri_goc": "94",
+"ma_so_vdd": "5004",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "26",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 80.3,
+"gia_tri_goc": "80,3",
+"ma_so_vdd": "5004",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "nang_luong",
+"don_vi": "kcal",
+"gia_tri": 54.0,
+"gia_tri_goc": "54",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "chat_dam",
+"don_vi": "g",
+"gia_tri": 0.6,
+"gia_tri_goc": "0,6",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "chat_beo",
+"don_vi": "g",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "chat_bot_duong",
+"don_vi": "g",
+"gia_tri": 12.4,
+"gia_tri_goc": "12,4",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "chat_xo",
+"don_vi": "g",
+"gia_tri": 1.2,
+"gia_tri_goc": "1,2",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 15.0,
+"gia_tri_goc": "15",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 180.0,
+"gia_tri_goc": "180",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 14.0,
+"gia_tri_goc": "14",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "vit_c",
+"don_vi": "mg",
+"gia_tri": 5.0,
+"gia_tri_goc": "5",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "kali",
+"don_vi": "mg",
+"gia_tri": 367.5,
+"gia_tri_goc": "367,5",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 37.0,
+"gia_tri_goc": "37",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "sat",
+"don_vi": "mg",
+"gia_tri": 0.4,
+"gia_tri_goc": "0,4",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "canxi",
+"don_vi": "mg",
+"gia_tri": 21.0,
+"gia_tri_goc": "21",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.6,
+"gia_tri_goc": "0,6",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 2.5,
+"gia_tri_goc": "2,5",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "27",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 85.4,
+"gia_tri_goc": "85,4",
+"ma_so_vdd": "5028",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4608,8 +6937,10 @@
 "gia_tri_goc": "138",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4619,8 +6950,10 @@
 "gia_tri_goc": "2,5",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4630,8 +6963,10 @@
 "gia_tri_goc": "1,6",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4641,8 +6976,10 @@
 "gia_tri_goc": "28,3",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4652,8 +6989,62 @@
 "gia_tri_goc": "1,4",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "vit_a_rae",
+"don_vi": "mcg",
+"gia_tri": 2.1,
+"gia_tri_goc": "2,1",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "beta_caroten",
+"don_vi": "mcg",
+"gia_tri": 23.0,
+"gia_tri_goc": "23",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.3,
+"gia_tri_goc": "0,3",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 36.0,
+"gia_tri_goc": "36",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4663,8 +7054,10 @@
 "gia_tri_goc": "37",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4674,8 +7067,23 @@
 "gia_tri_goc": "601",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 33.0,
+"gia_tri_goc": "33",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4685,8 +7093,10 @@
 "gia_tri_goc": "0,9",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "28",
@@ -4696,8 +7106,75 @@
 "gia_tri_goc": "20",
 "ma_so_vdd": "5048",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": "chờ PDF gốc"
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.2,
+"gia_tri_goc": "0,2",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.3,
+"gia_tri_goc": "0,3",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 1.0,
+"gia_tri_goc": "1",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "28",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 66.8,
+"gia_tri_goc": "66,8",
+"ma_so_vdd": "5048",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4707,8 +7184,10 @@
 "gia_tri_goc": "52",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4718,8 +7197,10 @@
 "gia_tri_goc": "0,9",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4729,8 +7210,10 @@
 "gia_tri_goc": "12",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4740,8 +7223,10 @@
 "gia_tri_goc": "1",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4751,8 +7236,10 @@
 "gia_tri_goc": "58",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4762,8 +7249,23 @@
 "gia_tri_goc": "257,1",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 10.0,
+"gia_tri_goc": "10",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4773,8 +7275,10 @@
 "gia_tri_goc": "0,4",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "29",
@@ -4784,8 +7288,75 @@
 "gia_tri_goc": "21",
 "ma_so_vdd": "5035",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.2,
+"gia_tri_goc": "0,2",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 25.5,
+"gia_tri_goc": "25,5",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "29",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 86.3,
+"gia_tri_goc": "86,3",
+"ma_so_vdd": "5035",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4795,8 +7366,10 @@
 "gia_tri_goc": "49",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4806,8 +7379,10 @@
 "gia_tri_goc": "0,7",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4817,8 +7392,10 @@
 "gia_tri_goc": "0,3",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4828,8 +7405,10 @@
 "gia_tri_goc": "10,7",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4839,8 +7418,36 @@
 "gia_tri_goc": "1,1",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "vit_b6",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "folat",
+"don_vi": "mcg",
+"gia_tri": 14.0,
+"gia_tri_goc": "14",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4850,8 +7457,36 @@
 "gia_tri_goc": "36",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "vit_e",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "vit_k",
+"don_vi": "mcg",
+"gia_tri": 0.4,
+"gia_tri_goc": "0,4",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4861,8 +7496,23 @@
 "gia_tri_goc": "171",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "magie",
+"don_vi": "mg",
+"gia_tri": 10.0,
+"gia_tri_goc": "10",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4872,8 +7522,10 @@
 "gia_tri_goc": "0,5",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 },
 {
 "class_id": "30",
@@ -4883,8 +7535,75 @@
 "gia_tri_goc": "6",
 "ma_so_vdd": "5052",
 "nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-"ngay_truy_cap": "2026-10-26",
-"ghi_chu": null
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "kem",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "mangan",
+"don_vi": "mg",
+"gia_tri": 0.0,
+"gia_tri_goc": "0,0",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "dong",
+"don_vi": "mg",
+"gia_tri": 0.1,
+"gia_tri_goc": "0,1",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "natri",
+"don_vi": "mg",
+"gia_tri": 1.0,
+"gia_tri_goc": "1",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
+},
+{
+"class_id": "30",
+"chat": "nuoc",
+"don_vi": "g",
+"gia_tri": 87.8,
+"gia_tri_goc": "87,8",
+"ma_so_vdd": "5052",
+"nguon_url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+"ngay_truy_cap": "2026-11-14",
+"ghi_chu": null,
+"nguon": null,
+"gia_tri_goc_vdd": null
 }
 ],
 "khuyen_nghi_tham_chieu": [

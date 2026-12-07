@@ -41,14 +41,16 @@ Services coThongTin() => Services(
 );
 
 void main() {
-  testWidgets('chưa có nội dung đã duyệt: chỉ có 5 loại giàu nhất (dữ liệu xếp hạng), không có vai trò/biểu hiện', (t) async {
+  testWidgets('chưa có nội dung đã duyệt: chỉ có 5 loại giàu nhất (dữ liệu xếp hạng), không có vai trò/biểu hiện', (
+    t,
+  ) async {
     await pump(t, ChatScreen(services: fakeServices(), ma: 'vit_c'));
     expect(find.text('Vitamin C'), findsOneWidget);
     expect(find.text('trong 30 loại của ứng dụng, mỗi 100 g ăn được'), findsOneWidget);
     expect(find.byKey(const Key('vai_tro')), findsNothing);
     expect(find.byKey(const Key('luu_y_thieu')), findsNothing);
     final ids = (await NutritionRepo(fakeQuery).ranking('vit_c')).take(5).map((r) => r.classId).toList();
-    expect(ids, ['12', '9', '29', '8', '1']);
+    expect(ids, ['12', '9', '25', '29', '24']);
     for (final id in ids) {
       expect(find.byKey(ValueKey('top_$id')), findsOneWidget);
     }

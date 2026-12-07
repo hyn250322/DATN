@@ -12,14 +12,10 @@ void main() {
     expect(vc.take(3).map((r) => (r.tenViet, r.giaTriGoc)).toList(), [
       ('ớt', '250'),
       ('súp lơ xanh', '88,1'),
-      ('nhãn', '58'),
+      ('ổi', '62'),
     ]);
-    expect(vc.length, 23);
-    expect(
-      vc.any((r) => r.classId == '26' || r.classId == '20'),
-      isFalse,
-      reason: 'chôm chôm, xoài không có số vitamin C',
-    );
+    expect(vc.length, 29);
+    expect(vc.any((r) => r.classId == '26'), isFalse, reason: 'chôm chôm không có số vitamin C');
     final kali = await repo.ranking('kali');
     expect((kali.first.tenViet, kali.first.giaTriGoc), ('sầu riêng', '601'));
     expect(kali.any((r) => r.classId == '22'), isFalse, reason: 'thanh long không có số kali');
@@ -47,9 +43,10 @@ void main() {
   test('so sánh: ngưỡng 10% theo giá trị lớn hơn, bỏ chất thiếu ở một bên', () async {
     final a = await repo.card('29'), b = await repo.card('30');
     final ss = soSanh(a, b);
-    expect(ss.aCaoHon, ['chat_dam', 'chat_bot_duong', 'vit_c', 'kali', 'canxi']); // thứ tự bảng chat
+    // thứ tự bảng chat
+    expect(ss.aCaoHon, ['chat_dam', 'chat_bot_duong', 'vit_c', 'kali', 'canxi', 'kem', 'mangan', 'natri']);
     expect(ss.bCaoHon, ['sat']);
-    expect(ss.gan, ['nang_luong', 'chat_xo']); // 52/49: 5,8%; 1/1,1: 9,1%
+    expect(ss.gan, ['nang_luong', 'chat_xo', 'magie', 'dong', 'nuoc']); // 52/49: 5,8%; 1/1,1: 9,1%
     expect([...ss.aCaoHon, ...ss.bCaoHon, ...ss.gan], isNot(contains('chat_beo'))); // nhãn thiếu
   });
 

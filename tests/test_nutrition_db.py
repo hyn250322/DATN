@@ -34,7 +34,7 @@ def run(tmp_path, rows, raw_txt=None):
         parse_main(["--raw_dir", str(d), "--out", str(raw)])
     db = tmp_path / "n.sqlite"
     res = main(["--source", str(src), "--raw", str(raw), "--out_csv", str(tmp_path / "n.csv"), "--out_db", str(db),
-                "--report", str(tmp_path / "r.md")])
+                "--report", str(tmp_path / "r.md"), "--thay_the", ""])
     return res, sqlite3.connect(db), (tmp_path / "r.md").read_text(encoding="utf-8")
 
 
@@ -161,7 +161,8 @@ def test_bad_rows_listed_not_filled(tmp_path, bad):
 
 def test_real_files_values_only_from_sources(tmp_path):
     """CSDL thật: mọi số đến từ nutrition_raw.csv hoặc nutrition_source.csv, không thêm số nào."""
-    res = main(["--out_csv", str(tmp_path / "n.csv"), "--out_db", str(tmp_path / "n.sqlite"), "--report", str(tmp_path / "r.md")])
+    res = main(["--out_csv", str(tmp_path / "n.csv"), "--out_db", str(tmp_path / "n.sqlite"), "--report", str(tmp_path / "r.md"),
+                "--thay_the_log", ""])
     c = sqlite3.connect(tmp_path / "n.sqlite")
     with (ROOT / "data_meta/nutrition_raw.csv").open(encoding="utf-8-sig") as f:
         raw = {(r["class_id"], r["chat"]): r["gia_tri_goc"] for r in csv.DictReader(f)}
@@ -170,7 +171,15 @@ def test_real_files_values_only_from_sources(tmp_path):
         old = {(r["class_id"], TEN_CU[r["chat_dinh_duong"]]): r["gia_tri_tren_100g_an_duoc"].replace(".", ",")
                for r in csv.DictReader(f) if r["gia_tri_tren_100g_an_duoc"]}
     raw_cls = {k[0] for k in raw}
-    db = {(a, b): v for a, b, v in c.execute("SELECT class_id, chat, gia_tri_goc FROM chat_dinh_duong")}
+    # Ô đã thay (nguon khác NULL): so số Viện giữ ở gia_tri_goc_vdd; danh sách ô thay đúng bằng nutrition_thay_the.csv.
+    db, thay = {}, set()
+    for a, b, v, nguon, vdd in c.execute("SELECT class_id, chat, gia_tri_goc, nguon, gia_tri_goc_vdd FROM chat_dinh_duong"):
+        if nguon is not None:
+            thay.add((a, b))
+            v = f"{vdd:g}".replace(".", ",")
+        db[(a, b)] = v
+    with (ROOT / "data_meta/nutrition_thay_the.csv").open(encoding="utf-8-sig") as f:
+        assert thay == {(r["class_id"], r["chat"]) for r in csv.DictReader(f)}
     expect = {**{k: v for k, v in old.items() if k[0] not in raw_cls}, **raw}
     assert db == expect and not res["bad"]
     assert [x[0] for x in CHAT] == MA

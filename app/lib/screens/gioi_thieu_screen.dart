@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/cai_dat.dart';
 import '../main.dart';
+import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -56,6 +57,21 @@ class GioiThieuScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(48, 20, 48, 0),
           child: Image.asset(kLogo, key: const Key('logo_gioi_thieu'), semanticLabel: 'NutriLens'),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 18, 16, 0),
+          child: The(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Nguồn dữ liệu', key: Key('nguon_du_lieu_tieu_de'), style: Chu.dam),
+                SizedBox(height: 10),
+                Text(kNguonThayThe, key: Key('nguon_thay_the'), style: TextStyle(fontSize: 15, height: 1.35)),
+                SizedBox(height: 6),
+                Text('Các ô này có dấu *; chạm vào để xem nguồn.', style: TextStyle(fontSize: 13, color: Mau.chuPhu)),
+              ],
+            ),
+          ),
         ),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 18, 16, 32),

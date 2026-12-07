@@ -46,6 +46,29 @@ Future<List<Map<String, Object?>>> fakeQuery(String sql, List<Object?> args) asy
   throw UnsupportedError(sql);
 }
 
+/// fakeQuery trên dữ liệu thật đã biến đổi, để giữ test cho các trường hợp CSDL thật không còn (từ 2026-12-08 đủ 30 lớp,
+/// không ô nào "chờ PDF gốc"). boLop: lớp coi như chưa có số liệu; choPdf: lớp có ghi_chu chờ PDF và tên trên trang lạ.
+QueryFn queryBienDoi({Set<String> boLop = const {}, Set<String> choPdf = const {}}) => (sql, args) async {
+  final rows = await fakeQuery(sql, args);
+  if (sql.contains('FROM lop')) {
+    return [
+      for (final r in rows)
+        {
+          ...r,
+          if (boLop.contains(r['class_id'])) ...{'co_du_lieu': 0, 'ma_so_vdd': null, 'ten_tren_trang': null},
+          if (choPdf.contains(r['class_id'])) 'ten_tren_trang': 'Bạn dán đoạn trò chuyện',
+        },
+    ];
+  }
+  if (sql.contains('FROM chat_dinh_duong')) {
+    return [
+      for (final r in rows)
+        if (!boLop.contains(r['class_id'])) {...r, if (choPdf.contains(r['class_id'])) 'ghi_chu': kGhiChuChoPdf},
+    ];
+  }
+  return rows;
+};
+
 ModelConfig loadCfg() => ModelConfig.parse(
   File('assets/model/model_config.json').readAsStringSync(),
   File('assets/model/labels.csv').readAsStringSync(),
@@ -135,10 +158,11 @@ Services fakeServices({
   MemoryCollectStore? collect,
   Decision? result,
   MemoryCaiDatStore? caiDat,
+  QueryFn? query,
 }) => Services(
   loadCfg(),
   FakeClassifier(result),
-  NutritionRepo(fakeQuery),
+  NutritionRepo(query ?? fakeQuery),
   FakeHistory(history ?? []),
   IntakeRepo(intake ?? MemoryIntakeStore(), now: now),
   collect == null ? null : CollectRepo(collect, Directory.systemTemp),

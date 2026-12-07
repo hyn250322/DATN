@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../classify/decision.dart';
 import '../main.dart';
 import '../nutrition/nutrition_repo.dart';
+import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -210,9 +211,15 @@ class _DetailScreenState extends State<DetailScreen> {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(
-              r.giaTriGoc == null ? '–' : (noiBat ? r.giaTriGoc! : '${r.giaTriGoc} ${r.donVi}'),
-              style: TextStyle(fontSize: noiBat ? 30 : 22, fontWeight: FontWeight.w800),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  r.giaTriGoc == null ? '–' : (noiBat ? r.giaTriGoc! : '${r.giaTriGoc} ${r.donVi}'),
+                  style: TextStyle(fontSize: noiBat ? 30 : 22, fontWeight: FontWeight.w800),
+                ),
+                SaoNguon(nguon: r.nguon, ghiChu: r.ghiChuNguon),
+              ],
             ),
           ),
           Text(nhan, maxLines: 2, style: TextStyle(fontSize: 12, color: noiBat ? Mau.chu : Mau.chuPhu)),
@@ -246,6 +253,7 @@ class _DetailScreenState extends State<DetailScreen> {
             r.giaTriGoc == null ? '–' : '${r.giaTriGoc} ${r.donVi}',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
+          SaoNguon(nguon: r.nguon, ghiChu: r.ghiChuNguon),
           const Icon(Icons.chevron_right, size: 18, color: Mau.chuPhu),
         ],
       ),
