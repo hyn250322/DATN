@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -76,16 +78,35 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late final Future<Services> _services = loadServices().then((s) {
-    debugPrint('APP_READY ${_khoiDong.elapsedMilliseconds}');
+  // Màn khởi động: logo được nạp sẵn, hiện ít nhất 1 giây kể từ khi logo đã giải mã (không nháy trắng);
+  // APP_READY vẫn đo lúc model + CSDL nạp xong.
+  final Completer<void> _logoSan = Completer<void>();
+  late final Future<Services> _services = Future.wait<Object?>([
+    loadServices().then((s) {
+      debugPrint('APP_READY ${_khoiDong.elapsedMilliseconds}');
+      return s;
+    }),
+    _logoSan.future.then((_) => Future<void>.delayed(const Duration(seconds: 1))),
+  ]).then((r) {
+    final s = r.first! as Services;
     if (mounted) setState(() => _avatars = s.avatars);
     return s;
   });
   AvatarIndex _avatars = AvatarIndex.rong;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_logoSan.isCompleted) {
+      precacheImage(const AssetImage(kLogo), context).whenComplete(() {
+        if (!_logoSan.isCompleted) _logoSan.complete();
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Rau củ quả',
+    title: 'NutriLens',
     theme: appTheme(),
     // Đặt trên Navigator để mọi màn (cả màn mở bằng Navigator.push) đều thấy chỉ mục ảnh đại diện.
     builder: boAvatar(_avatars),
@@ -101,12 +122,39 @@ class _AppState extends State<App> {
           );
         }
         if (!s.hasData) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator(color: Mau.xanh)),
-          );
+          return const ManKhoiDong();
         }
         return AppShell(services: s.data!);
       },
+    ),
+  );
+}
+
+/// Logo NutriLens (bản 720 px của assets/branding/logo.png, sinh bởi src/make_branding.py).
+const kLogo = 'assets/branding/logo_720.png';
+
+/// Màn khởi động: logo NutriLens trên nền trắng trong lúc nạp model + CSDL.
+class ManKhoiDong extends StatelessWidget {
+  const ManKhoiDong({super.key});
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    key: const Key('man_khoi_dong'),
+    backgroundColor: Mau.trang,
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: FractionallySizedBox(
+              widthFactor: 0.72,
+              child: Image.asset(kLogo, semanticLabel: 'NutriLens', gaplessPlayback: true),
+            ),
+          ),
+          const SizedBox(height: 28),
+          const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(color: Mau.xanh, strokeWidth: 3)),
+        ],
+      ),
     ),
   );
 }

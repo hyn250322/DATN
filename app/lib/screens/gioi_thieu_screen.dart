@@ -37,6 +37,7 @@ class GioiThieuScreen extends StatelessWidget {
   final Services services;
   @override
   Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Mau.trang,
     body: ListView(
       padding: EdgeInsets.zero,
       children: [
@@ -51,6 +52,10 @@ class GioiThieuScreen extends StatelessWidget {
               style: const TextStyle(color: Mau.trang, fontSize: 15),
             ),
           ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(48, 20, 48, 0),
+          child: Image.asset(kLogo, key: const Key('logo_gioi_thieu'), semanticLabel: 'NutriLens'),
         ),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 18, 16, 32),

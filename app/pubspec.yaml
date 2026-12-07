@@ -51,6 +51,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -69,6 +70,8 @@ flutter:
     - assets/fonts/OFL.txt
     # Ảnh đại diện 30 loại (bản 2.0x/, 3.0x/ Flutter tự chọn) + index.json ánh xạ class_id -> tệp.
     - assets/avatars/
+    # NutriLens: logo cho màn khởi động và trang Giới thiệu (icon launcher sinh vào res/, không đóng gói ở đây).
+    - assets/branding/logo_720.png
 
   # Be Vietnam Pro (SIL OFL 1.1, assets/fonts/OFL.txt), đóng gói sẵn, không tải từ mạng.
   fonts:
@@ -115,3 +118,13 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# NutriLens (2026-12-07): sinh icon launcher bằng `dart run flutter_launcher_icons`.
+# Foreground adaptive = icon.png thu 70% trên nền trong suốt (src/make_branding.py); inset 0 vì đã thu sẵn.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/branding/icon.png"
+  adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground_inset: 0
