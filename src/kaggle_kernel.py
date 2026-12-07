@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NB = ROOT / "kaggle/compare_b.ipynb"
-RUNS = ("cmp-effl0", "cmp-mnv3s")
+RUNS = ("cmp-effl0", "cmp-mnv3s", "b1-aug-manh", "b2-aug-manh-khac")
 _OWNER = None
 
 
@@ -99,13 +99,50 @@ def output(run, lan):
     return rc
 
 
+def upload_code(msg):
+    """Tạo gói mã (make_kaggle_package.py, không ảnh/token) và đẩy phiên bản mới của dataset datn-code của người dùng.
+    Metadata dataset tải từ Kaggle (kaggle datasets metadata) để không đổi tiêu đề/giấy phép; thư mục tạm xóa sau đó.
+    Kiểm tra lại bằng `kaggle datasets files` (kích thước src/train.py, data_meta/khac_train.csv)."""
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(ROOT / "src/make_kaggle_package.py")],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(r.stdout.splitlines()[-1] if r.stdout else r.stderr)
+    if r.returncode:
+        return r.returncode
+    d = Path(tempfile.mkdtemp(prefix="kcode_"))
+    try:
+        pkg = d / "pkg"
+        shutil.copytree(ROOT / "kaggle_upload", pkg)
+        rc, _ = kaggle("datasets", "metadata", f"{owner()}/datn-code", "-p", str(pkg))
+        mf = pkg / "dataset-metadata.json"
+        if rc or not mf.exists():
+            return rc or 1
+        info = json.loads(mf.read_text(encoding="utf-8"))["info"]  # dạng tải về: {"info": {ownerUser, datasetSlug, ...}}
+        mf.write_text(json.dumps({"id": f"{info['ownerUser']}/{info['datasetSlug']}", "title": info["title"],
+                                  "licenses": info["licenses"]}, ensure_ascii=False), encoding="utf-8")
+        rc, _ = kaggle("datasets", "version", "-p", str(pkg), "-m", msg, "-r", "zip")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    return rc
+
+
+def code_files():
+    return kaggle("datasets", "files", f"{owner()}/datn-code", "--page-size", "100")
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lenh", choices=["push", "status", "output"])
-    ap.add_argument("run", choices=RUNS)
+    ap.add_argument("lenh", choices=["push", "status", "output", "code", "code_files"])
+    ap.add_argument("run", nargs="?", choices=RUNS)
+    ap.add_argument("-m", "--message", default="cập nhật mã", help="ghi chú phiên bản (lệnh code)")
     ap.add_argument("--lan", type=int, default=1, help="lần chạy (thư mục tải về v<lan>)")
     a = ap.parse_args(argv)
+    if a.lenh == "code":
+        sys.exit(upload_code(a.message))
+    if a.lenh == "code_files":
+        sys.exit(code_files()[0])
+    if a.run is None:
+        ap.error("cần tên run")
     if a.lenh == "push":
         sys.exit(push(a.run))
     if a.lenh == "status":

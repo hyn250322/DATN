@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "kaggle_upload"
 ZIP = ROOT / "kaggle_upload.zip"
 DATA_META = ["images_metadata.csv", "classes.csv", "class_weights.csv", "out_of_scope.csv",
-             "data_roots_kaggle.json", "train_config.json", "val_audit.csv"]
+             "data_roots_kaggle.json", "train_config.json", "val_audit.csv",
+             "khac_train.csv"]
 FORBIDDEN_NAMES = {"kaggle.json", "claude.md", ".env"}
 FORBIDDEN_PARTS = {".kaggle", "raw"}
 FORBIDDEN_SUBSTR = ("credentials", "token", "secret")

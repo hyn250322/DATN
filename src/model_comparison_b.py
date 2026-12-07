@@ -16,8 +16,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS = [("baseline-mnv3", "mobilenetv3_large_100.ra_in1k"), ("cmp-effl0", "tf_efficientnet_lite0.in1k"),
-        ("cmp-mnv3s", "mobilenetv3_small_100.lamb_in1k")]
+ALL_RUNS = [("baseline-mnv3", "mobilenetv3_large_100.ra_in1k"), ("cmp-effl0", "tf_efficientnet_lite0.in1k"),
+        ("cmp-mnv3s", "mobilenetv3_small_100.lamb_in1k"),
+        ("b1-aug-manh", "mobilenetv3_large_100.ra_in1k + aug mạnh, LS 0.1, 15 epoch"),
+        ("b2-aug-manh-khac", "như B1 + lớp 31 khac (de_danh)")]
+B12 = ("baseline-mnv3", "b1-aug-manh", "b2-aug-manh-khac")
 NGUONG = ("can_bang", "uu_tien_khong_nhan_nham", "uu_tien_khong_bo_sot")
 
 
@@ -38,14 +41,85 @@ def load(run):
             "gpu": j("gpu_time.json"), "metrics": m}
 
 
+def phan_b2(R, a):
+    """Mục 9: B1 (aug mạnh) và B2 (aug mạnh + lớp khac), chế độ 3 mức, đề xuất phương án chốt."""
+    L = ["", "## 9. Phần B2: aug mạnh (B1) và lớp \"khac\" (B2)", "",
+         "**dev_ext đã được dùng để chọn giữa 3 phương án (baseline / B1 / B2) và để chọn ngưỡng** → số dev_ext của phương "
+         "án được chọn lạc quan; con số không thiên lệch chỉ có sau khi chạy test_ext một lần (Phần C).", "",
+         "- B1 `b1-aug-manh`: mobilenetv3_large_100.ra_in1k, RandomResizedCrop scale (0.25, 1), lật ngang, RandAugment "
+         "(num_ops 2, magnitude 9), ColorJitter 0.4/0.4/0.4/0.05 (baseline 0.2/0.2/0.2/0.02), GaussianBlur (kernel 23, "
+         "sigma 0.1–2) p 0.2, RandomErasing p 0.25, label smoothing 0.1, 15 epoch, early stopping patience 4. Còn lại như "
+         "baseline (seed 42, cap 800/lớp/epoch, AdamW 5e-4 wd 0.05, cosine, 224 px, batch 64, AMP).",
+         "- B2 `b2-aug-manh-khac`: như B1, thêm lớp 31 \"khac\" train bằng ảnh OOS **de_danh** (data_meta/khac_train.csv, "
+         "src/khac_pool.py); cap 800/epoch như mọi lớp. Quy tắc từ chối: top-1 = khac HOẶC điểm dưới ngưỡng (áp cho "
+         "mục 4, 5 và chế độ 3 mức của B2). Phân loại của B2 (mục 2) tính argmax trên 31 lớp: đoán \"khac\" cho ảnh "
+         "trong phạm vi = sai.", ""]
+    kp = ROOT / "runs/khac_pool/summary.json"
+    if kp.exists():
+        k = json.loads(kp.read_text(encoding="utf-8"))
+        L += ["### 9a. Tập train lớp \"khac\"", "",
+              f"- de_danh: {k['de_danh']} ảnh, {k['ten_de_danh']} tên. Tên bị loại vì có thể trùng 30 lớp "
+              f"({len(k['ten_bi_loai'])}): " + "; ".join(f"`{t}` ({v})" for t, v in k["ten_bi_loai"].items()) + ".",
+              f"- Lấy mẫu tối đa {k['per_name']} ảnh/tên (seed {k['seed']}) → {k['pool']} ảnh, {k['ten_pool']} tên.",
+              f"- Lọc trùng (sha256, pHash Hamming ≤ {k['nguong']['phash_max']}, cosine ≥ {k['nguong']['cos_min']} đặc "
+              f"trưng {k['nguong']['dac_trung']}) với train/val 30 lớp, oos_val, dev_ext, test_ext: loại {k['loai_trung']} "
+              f"ảnh (theo tập: {json.dumps(k['loai_theo_tap'], ensure_ascii=False)}). Đặc trưng test_ext lấy từ đệm "
+              "trích trước khi chia (không mở ảnh test_ext). Danh sách loại: runs/khac_pool/loai.csv.",
+              f"- Giữ **{k['giu']} ảnh** ({k['giu_gan']} thuộc tên \"gần\"), theo nguồn: "
+              f"{json.dumps(k['giu_theo_nguon'], ensure_ascii=False)}.", ""]
+    L += ["### 9b. AUROC trên oos_val của B2 (lạc quan)", "",
+          "**de_danh cùng nguồn (cùng 5 bộ Kaggle, cùng tên) với oos_val nên AUROC trên oos_val của B2 lạc quan; dev_ext "
+          "(nguồn khác) mới là thước đo chính khi so B2 với baseline/B1.**", ""]
+    d2 = R["b2-aug-manh-khac"]["dev"]
+    if d2 and d2.get("tu_choi_val_B_quy_tac_khac"):
+        v = d2["tu_choi_val_B_quy_tac_khac"]
+        L += ["| điểm | AUROC val_B_sạch vs OOS_B, có quy tắc khac | không quy tắc | AUROC dev_ext có quy tắc | không quy tắc |",
+              "|---|---|---|---|---|"]
+        for s in ("msp", "energy", "margin"):
+            L.append(f"| {s} | {f4(v[s]['auroc'])} | {f4(v[s]['auroc_khong_quy_tac'])} | {f4(d2['tu_choi'][s]['auroc'])} | "
+                     f"{f4(d2['tu_choi_khong_quy_tac_khac'][s]['auroc'])} |")
+        t = d2["ti_le_top1_khac"]
+        L += ["", f"Tỉ lệ top-1 = khac: OOS_B {pct(v['ti_le_top1_khac_oos_B'])} (trọng số tên), val_B_sạch "
+              f"{pct(v['ti_le_top1_khac_val_B_sach'])}; dev_ext ngoài phạm vi {pct(t['dev_ngoai_pham_vi_trong_so'])} "
+              f"(trọng số nhóm), dev_ext trong phạm vi {pct(t['dev_trong_pham_vi'])}.", ""]
+    else:
+        L += ["Chưa có kết quả B2.", ""]
+    L += ["### 9c. Chế độ 3 mức trên dev_ext (msp)", "",
+          "msp ≥ t_cao → chấp nhận (hiện top-1); t_thap ≤ msp < t_cao → \"có thể là\" (hiện top-3); msp < t_thap → từ chối "
+          "(B2: top-1 = khac → từ chối). Chọn trên CHÍNH dev_ext: ảnh ngoài phạm vi bị chấp nhận thẳng ≤ 15% và ngoài phạm "
+          "vi lọt (chấp nhận + có thể là) ≤ 50% (ràng buộc thứ hai do người dùng chọn vì chỉ tối đa (a)+(b) thì t_thap "
+          "luôn về mức thấp nhất), tối đa hóa (a)+(b) cho ảnh trong phạm vi. Ngoài phạm vi: trọng số mỗi nhóm = 1 "
+          "(trong ngoặc: số ảnh).", "",
+          "| Run | t_cao | t_thap | (a) chấp nhận đúng | chấp nhận sai | (b) có thể là, đúng trong top-3 | có thể là, không trong top-3 "
+          "| (c) từ chối | (a)+(b) | OOS chấp nhận | OOS có thể là | OOS từ chối |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in B12:
+        d = R[r]["dev"]
+        if not d or not d.get("ba_muc"):
+            L.append(f"| {r} | chưa có |" + " |" * 10)
+            continue
+        b = d["ba_muc"]
+        i, o = b["trong_pham_vi"], b["ngoai_pham_vi"]
+        kt = o["khong_trong_so"]
+        L.append(f"| {r} | {b['t_cao']:.4f} | {b['t_thap']:.4f} | {pct(i['a_chap_nhan_dung'])} | {pct(i['chap_nhan_sai'])} | "
+                 f"{pct(i['b_co_the_la_dung_top3'])} | {pct(i['co_the_la_khong_co_trong_top3'])} | {pct(i['c_tu_choi'])} | "
+                 f"**{pct(i['a_cong_b'])}** | {pct(o['chap_nhan'])} ({kt['chap_nhan']}) | {pct(o['co_the_la'])} "
+                 f"({kt['co_the_la']}) | {pct(o['tu_choi'])} ({kt['tu_choi']}) |")
+    L += ["", "### 9d. Đề xuất phương án chốt", ""]
+    p = Path(a.de_xuat_b2)
+    L += [p.read_text(encoding="utf-8").strip() if p.exists() else "Chưa viết."]
+    return L
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=str(ROOT / "docs/model_comparison.md"))
     ap.add_argument("--bench", default=str(ROOT / "runs/bench_cpu_b/bench_cpu.json"))
     ap.add_argument("--de_xuat", default=str(ROOT / "docs/_de_xuat_phan_b.md"))
+    ap.add_argument("--de_xuat_b2", default=str(ROOT / "docs/_de_xuat_phan_b2.md"))
     a = ap.parse_args(argv)
-    R = {r: load(r) for r, _ in RUNS}
+    R = {r: load(r) for r, _ in ALL_RUNS}
+    RUNS = [(r, m) for r, m in ALL_RUNS if R[r]["dev"] or r in ("baseline-mnv3", "cmp-effl0", "cmp-mnv3s")]
     bench = json.loads(Path(a.bench).read_text(encoding="utf-8")) if Path(a.bench).exists() else None
     any_dev = next(v["dev"] for v in R.values() if v["dev"])
 
@@ -211,6 +285,7 @@ def main(argv=None):
     L += ["", "## 8. Đề xuất", ""]
     p = Path(a.de_xuat)
     L += [p.read_text(encoding="utf-8").strip() if p.exists() else "Chưa viết."]
+    L += phan_b2(R, a)
     Path(a.out).write_text("\n".join(L) + "\n", encoding="utf-8")
     print("ghi", a.out)
 

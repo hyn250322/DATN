@@ -25,8 +25,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from calibrate import at_tpr, auroc, ece, fit_temperature, nll, rej_metrics  # noqa: E402
-from data_common import load_split_rows, load_val_near_dup  # noqa: E402
+from calibrate import at_tpr, auroc, ece, fit_temperature, nll, oos_weights, rej_metrics, split_oos, split_val  # noqa: E402
+from data_common import KHAC, OOS, load_split_rows, load_val_near_dup  # noqa: E402
 from infer_common import cached_extract, load_model, pick_device  # noqa: E402
 from metrics_common import cls_metrics, confusable_md, confusable_summary, confusion, scores, softmax  # noqa: E402
 
@@ -62,6 +62,72 @@ def bootstrap_ci(correct, n_boot=2000, seed=42, alpha=0.05):
     return [float(np.quantile(m, alpha / 2)), float(np.quantile(m, 1 - alpha / 2))]
 
 
+def ap_quy_tac_khac(s, logits, khac):
+    """Phần B2: từ chối nếu lớp 'khac' là top-1 HOẶC điểm dưới ngưỡng -> ảnh có top-1 = khac nhận điểm thấp hơn mọi
+    ảnh khác (luôn bị từ chối trước). khac=None: giữ nguyên."""
+    if khac is None:
+        return s
+    out = s.astype(np.float64).copy()
+    m = logits.argmax(1) == khac
+    out[m] = s.min() - 1.0 - (s.max() - s.min())
+    return out
+
+
+def ba_muc(p_in, y_in, p_out, w_out, khac=None, oos_max_chap_nhan=0.15, oos_max_lot=0.50):
+    """Chế độ 3 mức trên msp (softmax(logits/T)): msp >= t_cao -> chấp nhận (hiện top-1); t_thap <= msp < t_cao ->
+    "có thể là" (hiện top-3 của 30 lớp); msp < t_thap -> từ chối. Với B2: top-1 = khac -> từ chối.
+    Chọn (t_cao, t_thap): ảnh ngoài phạm vi bị chấp nhận thẳng <= 15% và ngoài phạm vi lọt (chấp nhận + có thể là)
+    <= 50% (trọng số theo nhóm; ràng buộc 50% do người dùng chọn 2026-12-07); tối đa hóa (a)+(b) của ảnh trong phạm
+    vi; bằng nhau thì (a) lớn hơn, rồi ngoài phạm vi lọt ít hơn."""
+    K30 = p_in.shape[1] - (1 if khac is not None else 0)
+
+    def parts(p):
+        msp = p.max(1)
+        kt = (p.argmax(1) == khac) if khac is not None else np.zeros(len(p), bool)
+        top3 = np.argsort(-p[:, :K30], 1)[:, :3]
+        return msp, kt, top3
+
+    mi, ki, t3 = parts(p_in)
+    mo, ko, _ = parts(p_out)
+    dung1 = p_in.argmax(1) == y_in
+    trong3 = (t3 == y_in[:, None]).any(1)
+    wo = w_out / w_out.sum()
+    grid = np.unique(np.quantile(np.r_[mi, mo], np.linspace(0, 1, 201)))
+    grid = np.r_[0.0, grid, 1.0 + 1e-9]
+    best = None
+    for tc in grid:
+        acc_i, acc_o = (mi >= tc) & ~ki, (mo >= tc) & ~ko
+        o_acc = float(wo[acc_o].sum())
+        if o_acc > oos_max_chap_nhan:
+            continue
+        a = float((acc_i & dung1).mean())
+        for tt in grid[grid <= tc]:
+            may_i, may_o = (mi >= tt) & (mi < tc) & ~ki, (mo >= tt) & (mo < tc) & ~ko
+            o_lot = o_acc + float(wo[may_o].sum())
+            if o_lot > oos_max_lot:
+                continue
+            b = float((may_i & trong3).mean())
+            key = (round(a + b, 9), round(a, 9), -round(o_lot, 9), tt)
+            if best is None or key > best[0]:
+                best = (key, tc, tt)
+    if best is None:
+        return None
+    _, tc, tt = best
+    acc_i, acc_o = (mi >= tc) & ~ki, (mo >= tc) & ~ko
+    may_i, may_o = (mi >= tt) & (mi < tc) & ~ki, (mo >= tt) & (mo < tc) & ~ko
+    f = lambda m: float(m.mean())  # noqa: E731
+    return {"t_cao": float(tc), "t_thap": float(tt),
+            "quy_tac": "OOS chấp nhận thẳng <= 15%, OOS lọt (chấp nhận + có thể là) <= 50% (trọng số nhóm); "
+                       "tối đa (a)+(b) trong phạm vi; chọn trên CHÍNH dev_ext",
+            "trong_pham_vi": {"n": len(mi), "a_chap_nhan_dung": f(acc_i & dung1), "chap_nhan_sai": f(acc_i & ~dung1),
+                              "b_co_the_la_dung_top3": f(may_i & trong3), "co_the_la_khong_co_trong_top3": f(may_i & ~trong3),
+                              "c_tu_choi": f(~acc_i & ~may_i), "a_cong_b": f(acc_i & dung1) + f(may_i & trong3)},
+            "ngoai_pham_vi": {"n": len(mo), "chap_nhan": float(wo[acc_o].sum()), "co_the_la": float(wo[may_o].sum()),
+                              "tu_choi": float(wo[~acc_o & ~may_o].sum()),
+                              "khong_trong_so": {"chap_nhan": int(acc_o.sum()), "co_the_la": int(may_o.sum()),
+                                                 "tu_choi": int((~acc_o & ~may_o).sum())}}}
+
+
 def theo_dang_anh(rows_in, correct):
     """Độ chính xác lớp 27 mít / 28 sầu riêng tách theo dang_anh (nguyen_qua / mui) trong external_metadata.csv."""
     out = {}
@@ -72,6 +138,29 @@ def theo_dang_anh(rows_in, correct):
                                  "ci95_bootstrap": bootstrap_ci(c)}
         thieu = sum(1 for r in rows_in if r["class_id"] == cid and r.get("dang_anh") not in ("nguyen_qua", "mui"))
         assert thieu == 0, f"lớp {cid}: {thieu} ảnh chưa có dang_anh"
+    return out
+
+
+def tu_choi_val_B(run_dir, va, lv, yv, clean, T, khac):
+    """B2: AUROC val_B_sạch vs OOS_B (như compare_eval, trọng số theo tên) có áp quy tắc khac; T = T val_sạch."""
+    with OOS.open(encoding="utf-8-sig") as f:
+        oos = [r for r in csv.DictReader(f) if r["split_oos"] == "oos_val"]
+    z = np.load(run_dir / "cache/oos_val.npz", allow_pickle=False)
+    assert (z["ids"] == np.array([r["image_id"] for r in oos])).all(), "đệm oos_val.npz không khớp"
+    lo = z["logits"].astype(np.float64)
+    vs, os_ = split_val(va, 42), split_oos(oos, 42)
+    mB = clean & np.array([vs[r["image_id"]] == "B" for r in va])
+    oB = np.array([os_[r["image_id"]] == "B" for r in oos])
+    w = oos_weights([r["ten_chuan"] for r, b in zip(oos, oB) if b])
+    sv, so = scores(lv, T), scores(lo, T)
+    out = {}
+    for k in ("msp", "energy", "margin"):
+        a = ap_quy_tac_khac(np.r_[sv[k][mB], so[k][oB]], np.r_[lv[mB], lo[oB]], khac)
+        out[k] = {"auroc": auroc(a[:mB.sum()], a[mB.sum():], w),
+                  "auroc_khong_quy_tac": auroc(sv[k][mB], so[k][oB], w)}
+    out["ti_le_top1_khac_oos_B"] = float((w * (lo[oB].argmax(1) == khac)).sum() / w.sum())
+    out["ti_le_top1_khac_val_B_sach"] = float((lv[mB].argmax(1) == khac).mean())
+    out["ghi_chu"] = "de_danh (train lớp khac) cùng nguồn với oos_val -> số này lạc quan"
     return out
 
 
@@ -106,6 +195,7 @@ def main(argv=None):
     classes = ck["classes"]
     K = len(classes)
     lab = {c[0]: i for i, c in enumerate(classes)}
+    khac = lab.get(KHAC[0])  # Phần B2: chỉ số lớp 'khac' (None với mô hình 30 lớp)
 
     # 1. T trên toàn bộ val_sạch (từ đệm logits val).
     va = load_split_rows()["val"]
@@ -143,6 +233,8 @@ def main(argv=None):
     res["hieu_chinh_dev_ext"] = cal
 
     s = scores(lo, T)
+    s_raw = s
+    s = {k: ap_quy_tac_khac(v, lo, khac) for k, v in s.items()}
     names = [r["tu_khoa"] for r in rows if r["class_id"] == "oos"]
     gan = np.array([r["muc_gan"] == "gan" for r in rows if r["class_id"] == "oos"])
     w = weights_by(names)
@@ -154,6 +246,15 @@ def main(argv=None):
         for g, m in (("gan", gan), ("xa", ~gan)):
             rej[k][f"auroc_{g}"] = auroc(si, so[m], weights_by([n for n, b in zip(names, m) if b])) if m.any() else None
     res["tu_choi"] = rej
+    if khac is not None:
+        res["quy_tac_khac"] = "từ chối nếu top-1 = khac HOẶC điểm < ngưỡng (áp cho tu_choi, nguong, ba_muc)"
+        res["ti_le_top1_khac"] = {"dev_trong_pham_vi": float((lo[ins].argmax(1) == khac).mean()),
+                                  "dev_ngoai_pham_vi_trong_so": float((w * (lo[~ins].argmax(1) == khac)).sum() / w.sum())}
+        res["tu_choi_khong_quy_tac_khac"] = {k: {"auroc": auroc(s_raw[k][ins], s_raw[k][~ins], w)}
+                                             for k in ("msp", "energy", "margin")}
+        res["tu_choi_val_B_quy_tac_khac"] = tu_choi_val_B(run_dir, va, lv, yv, clean, T, khac)
+    p_all = softmax(lo / T)
+    res["ba_muc"] = ba_muc(p_all[ins], yi, p_all[~ins], w, khac)
     res["diem_tot_nhat"] = max(rej, key=lambda k: rej[k]["auroc"])
     res["nguong"] = {k: pick_thresholds(s[k][ins], correct, s[k][~ins], w) for k in ("msp", "energy", "margin")}
 
@@ -173,6 +274,8 @@ def main(argv=None):
         wr = csv.writer(f)
         wr.writerow(["class_id", "ten_viet", "n", "dung", "top1", "ci95_thap", "ci95_cao"])
         for i, (cid, nm, _) in enumerate(classes):
+            if cid == KHAC[0]:
+                continue
             n = int(cm[i].sum())
             ci = bootstrap_ci(correct[yi == i]) if n else None
             wr.writerow([cid, nm, n, int(cm[i, i]), f"{cm[i, i] / n:.4f}" if n else "",

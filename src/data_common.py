@@ -90,8 +90,35 @@ def subsample(rows, n, seed):
     return random.Random(seed).sample(rows, n)
 
 
-def build_transforms(img_size, mean, std, train):
+KHAC = ("khac", "khác", "")  # Phần B2: lớp 31 (ngoài phạm vi), nhãn = vị trí cuối
+
+
+def load_khac_rows(path):
+    """Dòng train lớp 'khac': ảnh OOS de_danh trong danh sách path (khac_pool.py), lấy duong_dan từ out_of_scope.csv."""
+    p = Path(path)
+    p = p if p.is_absolute() else ROOT / p
+    with p.open(encoding="utf-8-sig") as f:
+        ids = {r["image_id"] for r in csv.DictReader(f)}
+    with OOS.open(encoding="utf-8-sig") as f:
+        rows = [{**r, "class_id": KHAC[0]} for r in csv.DictReader(f) if r["image_id"] in ids]
+    assert len(rows) == len(ids), "khac_csv có image_id không có trong out_of_scope.csv"
+    assert all(r["split_oos"] == "de_danh" and r["trang_thai"] == "ok" for r in rows), "lớp khac chỉ dùng de_danh"
+    return sorted(rows, key=lambda r: r["image_id"])
+
+
+def build_transforms(img_size, mean, std, train, aug="co_ban"):
+    """aug=co_ban: như baseline. aug=manh (Phần B1): RandomResizedCrop scale (0.25, 1), ColorJitter 0.4/0.4/0.4/0.05,
+    RandAugment(num_ops=2, magnitude=9), GaussianBlur (kernel 23, sigma 0.1–2) p=0.2, RandomErasing p=0.25."""
     from torchvision import transforms as T
+    if train and aug == "manh":
+        return T.Compose([
+            T.RandomResizedCrop(img_size, scale=(0.25, 1.0), interpolation=T.InterpolationMode.BICUBIC),
+            T.RandomHorizontalFlip(),
+            T.RandAugment(num_ops=2, magnitude=9),
+            T.ColorJitter(brightness=0.4, contrast=0.4, saturation=0.4, hue=0.05),
+            T.RandomApply([T.GaussianBlur(kernel_size=23, sigma=(0.1, 2.0))], p=0.2),
+            T.ToTensor(), T.Normalize(mean, std),
+            T.RandomErasing(p=0.25)])
     if train:
         return T.Compose([
             T.RandomResizedCrop(img_size, scale=(0.6, 1.0), interpolation=T.InterpolationMode.BICUBIC),
