@@ -62,7 +62,7 @@ def nguon_anh():
     return [v["prefix"].split("/")[-1].replace("__", "/") for k, v in roots.items() if not k.startswith("_")]
 
 
-def push(run):
+def push(run, acc="NvidiaTeslaT4"):
     nb = json.loads(NB.read_text(encoding="utf-8"))
     c0 = "".join(nb["cells"][0]["source"])
     assert 'RUN_NAME = "cmp-effl0"' in c0
@@ -70,7 +70,7 @@ def push(run):
     meta = {
         "id": f"{owner()}/{slug(run)}", "title": slug(run), "code_file": "compare_b.ipynb", "language": "python",
         "kernel_type": "notebook", "is_private": "true", "enable_gpu": "true", "enable_internet": "true",
-        "machine_shape": "NvidiaTeslaT4",
+        "machine_shape": acc,
         "dataset_sources": [f"{owner()}/datn-code"] + nguon_anh(),
         "competition_sources": [], "kernel_sources": [], "model_sources": [],
     }
@@ -79,7 +79,7 @@ def push(run):
         (d / "compare_b.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
         (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
         print("nguồn dữ liệu:", [an(x) for x in meta["dataset_sources"]])
-        rc, _ = kaggle("kernels", "push", "-p", str(d), "--accelerator", "NvidiaTeslaT4")
+        rc, _ = kaggle("kernels", "push", "-p", str(d), "--accelerator", acc)
     finally:
         shutil.rmtree(d, ignore_errors=True)
     return rc
@@ -134,6 +134,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lenh", choices=["push", "status", "output", "code", "code_files"])
     ap.add_argument("run", nargs="?", choices=RUNS)
+    ap.add_argument("--accelerator", default="NvidiaTeslaT4",
+                    help="NvidiaTeslaT4 (= T4 ×2 theo docs kaggle-cli) | NvidiaTeslaP100 (docstring kagglesdk 2.2.4)")
     ap.add_argument("-m", "--message", default="cập nhật mã", help="ghi chú phiên bản (lệnh code)")
     ap.add_argument("--lan", type=int, default=1, help="lần chạy (thư mục tải về v<lan>)")
     a = ap.parse_args(argv)
@@ -144,7 +146,7 @@ def main(argv=None):
     if a.run is None:
         ap.error("cần tên run")
     if a.lenh == "push":
-        sys.exit(push(a.run))
+        sys.exit(push(a.run, a.accelerator))
     if a.lenh == "status":
         sys.exit(status(a.run)[0])
     sys.exit(output(a.run, a.lan))
