@@ -82,7 +82,7 @@ void main() {
       result: const Decision(
         [Candidate('8', 'bắp cải', 0.999), Candidate('1', 'cà chua', 1e-4), Candidate('2', 'cà rốt', 1e-5)],
         0.999,
-        true,
+        Muc.nhan,
       ),
     );
     await pumpShell(t, AppShell(services: s, picker: picker));

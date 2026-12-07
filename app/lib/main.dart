@@ -81,17 +81,18 @@ class _AppState extends State<App> {
   // Màn khởi động: logo được nạp sẵn, hiện ít nhất 1 giây kể từ khi logo đã giải mã (không nháy trắng);
   // APP_READY vẫn đo lúc model + CSDL nạp xong.
   final Completer<void> _logoSan = Completer<void>();
-  late final Future<Services> _services = Future.wait<Object?>([
-    loadServices().then((s) {
-      debugPrint('APP_READY ${_khoiDong.elapsedMilliseconds}');
-      return s;
-    }),
-    _logoSan.future.then((_) => Future<void>.delayed(const Duration(seconds: 1))),
-  ]).then((r) {
-    final s = r.first! as Services;
-    if (mounted) setState(() => _avatars = s.avatars);
-    return s;
-  });
+  late final Future<Services> _services =
+      Future.wait<Object?>([
+        loadServices().then((s) {
+          debugPrint('APP_READY ${_khoiDong.elapsedMilliseconds}');
+          return s;
+        }),
+        _logoSan.future.then((_) => Future<void>.delayed(const Duration(seconds: 1))),
+      ]).then((r) {
+        final s = r.first! as Services;
+        if (mounted) setState(() => _avatars = s.avatars);
+        return s;
+      });
   AvatarIndex _avatars = AvatarIndex.rong;
 
   @override

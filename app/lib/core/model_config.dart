@@ -34,6 +34,8 @@ class ModelConfig {
     required this.preprocess,
     required this.temperature,
     required this.threshold,
+    required this.tCao,
+    required this.tThap,
     required this.classOrder,
     required this.labels,
   });
@@ -45,7 +47,13 @@ class ModelConfig {
   final String? tepMoHinh;
   final PreprocessSpec preprocess;
   final double temperature;
+
+  /// Ngưỡng 2 mức can_bang: chỉ để tham khảo, app không dùng để quyết định.
   final double threshold;
+
+  /// Chế độ 3 mức (che_do_3_muc, chép từ data_meta/thresholds.json): dùng để quyết định.
+  final double tCao;
+  final double tThap;
 
   /// Chỉ số đầu ra i -> class_id.
   final List<String> classOrder;
@@ -92,6 +100,7 @@ class ModelConfig {
     final order = need<List<dynamic>>('thu_tu_lop');
     final soLop = need<int>('so_lop');
     final nguong = need<Map<String, dynamic>>('nguong_lam_viec_tam');
+    final baMuc = need<Map<String, dynamic>>('che_do_3_muc');
     final mean = need<List<dynamic>>('mean');
     final std = need<List<dynamic>>('std');
 
@@ -122,6 +131,10 @@ class ModelConfig {
     final thr = nguong?['gia_tri'];
     if (thr is! double || thr <= 0 || thr >= 1) {
       err.add('nguong_lam_viec_tam.gia_tri: cần số thực trong (0, 1)');
+    }
+    final tCao = baMuc?['t_cao'], tThap = baMuc?['t_thap'];
+    if (tCao is! double || tThap is! double || !(0 < tThap && tThap <= tCao && tCao < 1)) {
+      err.add('che_do_3_muc: cần 0 < t_thap <= t_cao < 1');
     }
 
     final labels = parseLabels(labelsCsv);
@@ -156,6 +169,8 @@ class ModelConfig {
       ),
       temperature: t!,
       threshold: thr as double,
+      tCao: tCao as double,
+      tThap: tThap as double,
       classOrder: ids!,
       labels: labels,
     );

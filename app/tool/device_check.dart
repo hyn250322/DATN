@@ -125,6 +125,8 @@ Future<void> main() async {
       logits[ten] = (await clf.logits(t)).toList();
     }
     out['logits'] = logits;
+    // Chế độ 3 mức đúng như app: decide() với T, t_cao, t_thap trong config.
+    out['muc'] = {for (final e in logits.entries) e.key: decide(e.value, cfg).muc.name};
     out['tien_xu_ly_ms'] = tienXuLy;
 
     // Độ trễ: đúng đường app dùng (Classifier.logits qua IsolateInterpreter), không gồm tiền xử lý.
@@ -178,12 +180,12 @@ Future<void> main() async {
     const d1 = Decision(
       [Candidate('8', 'bắp cải', 0.9999), Candidate('22', 'thanh long', 1e-5), Candidate('10', 'súp lơ trắng', 1e-6)],
       0.9999,
-      true,
+      Muc.nhan,
     );
     const d2 = Decision(
       [Candidate('2', 'cà rốt', 0.243), Candidate('18', 'chuối', 0.125), Candidate('20', 'xoài', 0.121)],
       0.243,
-      false,
+      Muc.tuChoi,
     );
     await h.add(bytes: anh, tenTep: 'val_0.jpg', decision: d1, phienBanModel: cfg.version);
     await h.add(bytes: anh, tenTep: 'b.png', decision: d2, phienBanModel: cfg.version);

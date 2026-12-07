@@ -77,7 +77,7 @@ Uint8List jpegWithGps() {
 const dec = Decision(
   [Candidate('8', 'bắp cải', 0.99), Candidate('9', 'súp lơ xanh', 0.005), Candidate('1', 'cà chua', 0.001)],
   0.99,
-  false,
+  Muc.tuChoi,
 );
 
 void main() {

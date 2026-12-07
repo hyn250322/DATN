@@ -6,6 +6,7 @@ import '../classify/decision.dart';
 import '../main.dart';
 import '../ui/widgets.dart';
 import 'chat_screen.dart';
+import 'co_the_la_screen.dart';
 import 'compare_screen.dart';
 import 'detail_screen.dart';
 import 'ranking_screen.dart';
@@ -37,7 +38,8 @@ Future<void> moChiTiet(
   ),
 );
 
-/// Mở kết quả nhận diện: chấp nhận -> thẻ loại top-1; từ chối -> màn "chưa chắc".
+/// Mở kết quả nhận diện theo chế độ 3 mức: nhận -> thẻ loại top-1; có thể là -> màn chọn trong top-3;
+/// từ chối -> màn "chưa chắc".
 Future<void> moKetQua(
   BuildContext context,
   Services s,
@@ -60,6 +62,22 @@ Future<void> moKetQua(
       lichSuId: lichSuId,
       phienBanModel: phienBanModel,
       extra: extra,
+    );
+  }
+  if (d.muc == Muc.coTheLa) {
+    return Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CoTheLaScreen(
+          services: s,
+          anh: anh,
+          decision: d,
+          lichSuId: lichSuId,
+          phienBanModel: phienBanModel,
+          extra: extra,
+          onChupLai: onChupLai,
+          onTimTheoTen: onTimTheoTen,
+        ),
+      ),
     );
   }
   return Navigator.of(context).push(

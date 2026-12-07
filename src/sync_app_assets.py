@@ -17,6 +17,25 @@ def sha256(path):
     return h.hexdigest()
 
 
+def kiem_nguong(cfg, thresholds_path):
+    """T và t_cao/t_thap app dùng (model_config.json) phải đúng bằng data_meta/thresholds.json (nguồn chốt). Có
+    che_do_3_muc trong thresholds thì config phải có. Lệch thì SystemExit, không chép gì."""
+    p = Path(thresholds_path)
+    if not p.exists():
+        return
+    th = json.loads(p.read_text(encoding="utf-8"))
+    lech = []
+    if cfg.get("nhiet_do_T") != th.get("temperature"):
+        lech.append(f"nhiet_do_T {cfg.get('nhiet_do_T')} != temperature {th.get('temperature')}")
+    if "che_do_3_muc" in th:
+        for k in ("t_cao", "t_thap"):
+            a, b = (cfg.get("che_do_3_muc") or {}).get(k), th["che_do_3_muc"].get(k)
+            if a != b:
+                lech.append(f"che_do_3_muc.{k} {a} != {b}")
+    if lech:
+        raise SystemExit("model_config.json lệch thresholds.json: " + "; ".join(lech))
+
+
 def sync(root=ROOT, allow_missing_model=False):
     """Trả về danh sách tệp đã chép. Thiếu model hoặc sai sha thì SystemExit, không chép gì."""
     root = Path(root)
@@ -32,6 +51,7 @@ def sync(root=ROOT, allow_missing_model=False):
             raise SystemExit(f"sha256 của {tep} là {got}, config ghi {cfg.get('tep_sha256')}")
     elif not allow_missing_model:
         raise SystemExit("model_config.json chưa có tep_mo_hinh: chưa giải nén ket_qua_export.zip?")
+    kiem_nguong(cfg, root / "data_meta/thresholds.json")
     model_dir.mkdir(parents=True, exist_ok=True)
     db_dir.mkdir(parents=True, exist_ok=True)
     pairs = [(root / "model/model_config.json", model_dir), (root / "model/labels.csv", model_dir),

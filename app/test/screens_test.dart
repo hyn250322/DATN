@@ -152,7 +152,7 @@ void main() {
         decision: const Decision(
           [Candidate('19', 'cam', 0.41), Candidate('25', 'ổi', 0.23), Candidate('20', 'xoài', 0.12)],
           0.41,
-          false,
+          Muc.tuChoi,
         ),
         onChupLai: () => chupLai++,
         onTimTheoTen: () => tim++,
@@ -262,14 +262,14 @@ void main() {
         now: () => now,
         intake: store,
         history: [
-          e(3, DateTime(2026, 11, 12, 9, 42), const Decision(top3, 0.997, true)),
+          e(3, DateTime(2026, 11, 12, 9, 42), const Decision(top3, 0.997, Muc.nhan)),
           e(
             2,
             DateTime(2026, 11, 12, 9, 37),
             const Decision(
               [Candidate('19', 'cam', 0.41), Candidate('25', 'ổi', 0.2), Candidate('20', 'xoài', 0.1)],
               0.41,
-              false,
+              Muc.tuChoi,
             ),
           ),
           // tên cũ đã lưu -> hiện tên hiện tại trong labels.csv
@@ -283,7 +283,7 @@ void main() {
                 Candidate('1', 'cà chua', 0.0001),
               ],
               0.999,
-              true,
+              Muc.nhan,
             ),
           ),
         ],

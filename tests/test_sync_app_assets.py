@@ -51,3 +51,37 @@ def test_config_names_missing_file(tmp_path):
     shutil.move(tmp_path / "model/m.tflite", tmp_path / "x")
     with pytest.raises(SystemExit, match="thiếu"):
         sync(tmp_path)
+
+
+def _them_nguong(tmp_path, cfg_extra, th):
+    p = tmp_path / "model/model_config.json"
+    cfg = json.loads(p.read_text(encoding="utf-8"))
+    p.write_text(json.dumps({**cfg, **cfg_extra}), encoding="utf-8")
+    (tmp_path / "data_meta/thresholds.json").write_text(json.dumps(th), encoding="utf-8")
+
+
+TH = {"temperature": 0.5753902475650094, "che_do_3_muc": {"t_cao": 0.9909754256877116, "t_thap": 0.7278133294702177}}
+
+
+def test_nguong_khop_thresholds_thi_chep(tmp_path):
+    make(tmp_path)
+    _them_nguong(tmp_path, {"nhiet_do_T": TH["temperature"], "che_do_3_muc": dict(TH["che_do_3_muc"])}, TH)
+    assert "app/assets/model/model_config.json" in sync(tmp_path)
+
+
+@pytest.mark.parametrize("cfg_extra, msg", [
+    ({"nhiet_do_T": 0.58, "che_do_3_muc": TH["che_do_3_muc"]}, "nhiet_do_T"),
+    ({"nhiet_do_T": TH["temperature"], "che_do_3_muc": {"t_cao": 0.99, "t_thap": TH["che_do_3_muc"]["t_thap"]}}, "t_cao"),
+    ({"nhiet_do_T": TH["temperature"]}, "t_thap"),
+])
+def test_nguong_lech_thresholds_thi_tu_choi(tmp_path, cfg_extra, msg):
+    make(tmp_path)
+    _them_nguong(tmp_path, cfg_extra, TH)
+    with pytest.raises(SystemExit, match=msg):
+        sync(tmp_path)
+    assert not (tmp_path / "app").exists()
+
+
+def test_config_that_khop_thresholds_that():
+    from sync_app_assets import kiem_nguong
+    kiem_nguong(json.loads((ROOT / "model/model_config.json").read_text(encoding="utf-8")), ROOT / "data_meta/thresholds.json")

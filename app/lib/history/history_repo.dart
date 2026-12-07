@@ -13,6 +13,7 @@ abstract class HistoryTable {
 
   /// Mới nhất trước.
   Future<List<Map<String, Object?>>> all();
+  Future<void> update(int id, Map<String, Object?> values);
   Future<void> delete(int id);
   Future<void> clear();
 }
@@ -25,6 +26,7 @@ class HistoryEntry {
     required this.anhNho,
     required this.decision,
     required this.phienBanModel,
+    this.luaChon,
   });
   final int id;
   final DateTime thoiGian;
@@ -34,7 +36,13 @@ class HistoryEntry {
   final File anhNho;
   final Decision decision;
   final String phienBanModel;
+
+  /// Lựa chọn ở màn "Có thể là…": class_id, hoặc kKhongPhaiLoaiNao; null = chưa chọn / không ở mức đó.
+  final String? luaChon;
 }
+
+/// Giá trị cột lua_chon khi người dùng bấm "Không phải loại nào".
+const String kKhongPhaiLoaiNao = 'khong_phai';
 
 /// Cạnh dài nhất của ảnh thu nhỏ (px).
 const int kCanhAnhNho = 256;
@@ -102,6 +110,7 @@ class HistoryRepo {
       ]),
       'msp': decision.msp,
       'chap_nhan': decision.accepted ? 1 : 0,
+      'muc': decision.muc.name,
       'phien_ban_model': phienBanModel,
     };
     final id = await _table.insert(row);
@@ -119,10 +128,14 @@ class HistoryRepo {
           Candidate(c['class_id'] as String, c['ten'] as String, (c['p'] as num).toDouble()),
       ],
       (r['msp'] as num).toDouble(),
-      r['chap_nhan'] == 1,
+      mucTuChuoi(r['muc'] as String?, chapNhan: r['chap_nhan'] == 1),
     ),
     phienBanModel: r['phien_ban_model'] as String,
+    luaChon: r['lua_chon'] as String?,
   );
+
+  /// Ghi lựa chọn ở màn "Có thể là…" (class_id hoặc kKhongPhaiLoaiNao). Chọn lại thì ghi đè.
+  Future<void> ghiLuaChon(int id, String luaChon) => _table.update(id, {'lua_chon': luaChon});
 
   Future<List<HistoryEntry>> list() async => [for (final r in await _table.all()) _entry(r)];
 

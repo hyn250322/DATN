@@ -62,7 +62,8 @@ Trễ CPU máy tính 1 luồng (trung vị): PyTorch 54.2 ms, .tflite 25.0 ms (c
 ## 6. Ứng dụng
 
 - Runtime trong app: `flutter_litert` 3.9.4 (app/pubspec.lock).
-- **Chưa đồng bộ** `.tflite` + `model_config.json` của B1 vào `app/assets/model/`: APK hiện tại vẫn chạy model tạm baseline-mnv3 (config 0.1.0-tam) và chưa có chế độ 3 mức. Việc này làm sau khi duyệt freeze.
+- ~~Chưa đồng bộ~~ → **Đã đồng bộ 2026-12-08 (app 1.0.0)** bằng `src/sync_app_assets.py`: `app/assets/model/` có `b1-aug-manh_fp32.tflite` (SHA-256 `a39ffd59…`), `model_config.json` (`43bb60b5…`), `labels.csv` (`069e45f7…`), đúng bảng mục 1. Trước khi chép, script kiểm `nhiet_do_T`, `che_do_3_muc.t_cao/t_thap` của config bằng đúng `data_meta/thresholds.json` (lệch thì dừng). App quyết định theo chế độ 3 mức (`lib/classify/decision.dart`); `can_bang` không còn dùng.
+- Kiểm tra (2026-12-08): logic 3 mức của Dart khớp Python trên logits của toàn bộ 233 ảnh dev_ext (test `app/test/decision_test.dart`, fixture `src/xuat_fixture_ba_muc.py`); trên điện thoại Xiaomi 2406APNFAG, 12 ảnh dev_ext (4 mỗi mức) chạy tiền xử lý Dart + LiteRT trong app trùng mức 12/12 và top-1 12/12 với Python (`docs/device_check_report.md`). Không dùng test_ext.
 
 ## 7. Giới hạn
 

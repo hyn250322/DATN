@@ -245,7 +245,7 @@ class CollectRepo {
           Candidate(c['class_id'] as String, c['ten'] as String, (c['p'] as num).toDouble()),
       ],
       (r['msp'] as num).toDouble(),
-      r['chap_nhan'] == 1,
+      r['chap_nhan'] == 1 ? Muc.nhan : Muc.tuChoi, // bộ thu thập chỉ lưu chap_nhan
     ),
     modelVersion: r['phien_ban_model'] as String,
     classId: r['class_id'] as String?,

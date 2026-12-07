@@ -58,7 +58,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Decision _relabel(Decision d) => Decision(
     [for (final c in d.top3) Candidate(c.classId, s.config.labels[c.classId] ?? c.name, c.confidence)],
     d.msp,
-    d.accepted,
+    d.muc,
   );
 
   Future<bool> _confirm(String msg) async =>
@@ -73,6 +73,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ),
       ) ??
       false;
+
+  /// Từ chối, hoặc "có thể là" mà chưa chọn / chọn "Không phải loại nào".
+  bool _chuaNhanRa(HistoryEntry e) =>
+      e.decision.muc == Muc.tuChoi ||
+      (e.decision.muc == Muc.coTheLa && (e.luaChon == null || e.luaChon == kKhongPhaiLoaiNao));
 
   Future<void> _open(HistoryEntry e) async {
     final bytes = await e.anhGoc.exists() ? await e.anhGoc.readAsBytes() : null;
@@ -106,7 +111,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget _muc(HistoryEntry e) {
     final d = _relabel(e.decision);
     final g = _gam[e.id];
-    final phu = d.accepted
+    // Mức "có thể là" mà người dùng đã chọn một loại: hiện loại đó (lựa chọn của người dùng, không phải kết luận của model).
+    final chon = d.muc == Muc.coTheLa ? d.top3.where((c) => c.classId == e.luaChon).firstOrNull : null;
+    final tieuDe = switch (d.muc) {
+      Muc.nhan => hoaDau(d.top3.first.name),
+      Muc.coTheLa when chon != null => '${hoaDau(chon.name)} (bạn chọn)',
+      Muc.coTheLa when e.luaChon == kKhongPhaiLoaiNao => 'Không phải loại nào',
+      Muc.coTheLa => 'Có thể là ${d.top3.first.name}?',
+      Muc.tuChoi => 'Chưa nhận ra',
+    };
+    final phu = d.accepted || chon != null
         ? '${gioPhut(e.thoiGian)}${g == null ? '' : ' · đã thêm ${so1(g)} g'}'
         : '${gioPhut(e.thoiGian)} · gần nhất: ${d.top3.first.name} ${phanTram(d.top3.first.confidence)}';
     return Padding(
@@ -163,12 +177,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(d.accepted ? hoaDau(d.top3.first.name) : 'Chưa nhận ra', style: Chu.ten),
+                        Text(tieuDe, style: Chu.ten),
                         Text(phu, style: Chu.phu),
                       ],
                     ),
                   ),
-                  if (d.accepted) Pill(phanTram(d.msp)) else const Pill('Từ chối', bg: Mau.hongNen, fg: Mau.nauDam),
+                  switch (d.muc) {
+                    Muc.nhan => Pill(phanTram(d.msp)),
+                    Muc.coTheLa => const Pill('Có thể là', bg: Mau.nhan, fg: Mau.chu),
+                    Muc.tuChoi => const Pill('Từ chối', bg: Mau.hongNen, fg: Mau.nauDam),
+                  },
                 ],
               ),
             ),
@@ -238,7 +256,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             children: [
               _so('${homNay.length}', 'lần chụp hôm nay'),
               _so('${so1(_gamHomNay)} g', 'rau quả đã thêm'),
-              _so('${homNay.where((e) => !e.decision.accepted).length}', 'lần chưa nhận ra'),
+              _so('${homNay.where(_chuaNhanRa).length}', 'lần chưa nhận ra'),
             ],
           ),
         ),

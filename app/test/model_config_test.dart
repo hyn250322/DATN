@@ -19,6 +19,10 @@ void main() {
     final m = jsonDecode(raw) as Map<String, dynamic>;
     expect(c.temperature, m['nhiet_do_T']);
     expect(c.threshold, m['nguong_lam_viec_tam']['gia_tri']);
+    expect(c.tCao, m['che_do_3_muc']['t_cao']);
+    expect(c.tThap, m['che_do_3_muc']['t_thap']);
+    expect(c.version, '1.0.0');
+    expect(c.tepMoHinh, 'b1-aug-manh_fp32.tflite');
     expect(c.classOrder, m['thu_tu_lop']);
     expect(c.labels.length, 30);
     expect(c.labels['1'], 'cà chua');
@@ -39,6 +43,10 @@ void main() {
     'class_id lạ': (m) => m['thu_tu_lop'][0] = '99',
     'so_lop sai': (m) => m['so_lop'] = 29,
     'tệp có đường dẫn': (m) => m['tep_mo_hinh'] = '../x.tflite',
+    'thiếu che_do_3_muc': (m) => m.remove('che_do_3_muc'),
+    't_thap > t_cao': (m) => m['che_do_3_muc']['t_thap'] = 0.999,
+    't_cao = 1': (m) => m['che_do_3_muc']['t_cao'] = 1.0,
+    't_thap thiếu': (m) => (m['che_do_3_muc'] as Map).remove('t_thap'),
   };
   bad.forEach((name, f) {
     test('từ chối: $name', () {

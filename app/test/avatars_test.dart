@@ -99,7 +99,7 @@ void main() {
           const Decision(
             [Candidate('19', 'cam', 0.41), Candidate('25', 'ổi', 0.2), Candidate('20', 'xoài', 0.1)],
             0.41,
-            false,
+            Muc.tuChoi,
           ),
         ),
         e(
@@ -111,7 +111,7 @@ void main() {
               Candidate('10', 'súp lơ trắng', 1e-5),
             ],
             0.999,
-            true,
+            Muc.nhan,
           ),
         ),
       ],

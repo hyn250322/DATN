@@ -98,6 +98,12 @@ class MemoryHistoryTable implements HistoryTable {
   @override
   Future<List<Map<String, Object?>>> all() async => rows.reversed.toList();
   @override
+  Future<void> update(int id, Map<String, Object?> values) async {
+    final i = rows.indexWhere((r) => r['id'] == id);
+    rows[i] = {...rows[i], ...values};
+  }
+
+  @override
   Future<void> delete(int id) async => rows.removeWhere((r) => r['id'] == id);
   @override
   Future<void> clear() async => rows.clear();
@@ -149,6 +155,11 @@ class FakeHistory extends HistoryRepo {
   Future<void> delete(HistoryEntry e) async => items.removeWhere((x) => x.id == e.id);
   @override
   Future<void> clear() async => items.clear();
+
+  /// Lựa chọn ở màn "Có thể là…" (id lịch sử -> class_id / kKhongPhaiLoaiNao).
+  final luaChon = <int, String>{};
+  @override
+  Future<void> ghiLuaChon(int id, String v) async => luaChon[id] = v;
 }
 
 Services fakeServices({

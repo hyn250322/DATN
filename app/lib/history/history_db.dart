@@ -10,7 +10,7 @@ import '../intake/intake_repo.dart';
 import 'history_repo.dart';
 
 /// CSDL ghi được của app (khác nutrition.sqlite chỉ đọc). Tăng kAppDbVersion khi thêm bảng.
-const int kAppDbVersion = 5;
+const int kAppDbVersion = 6;
 
 Future<void> _createV1(Database db) => db.execute('''
 CREATE TABLE lich_su (
@@ -65,6 +65,13 @@ Future<void> _createV4(Database db) async {
 /// v5: đánh dấu loại ảnh hỏng khỏi bộ thu thập (không xóa).
 Future<void> _createV5(Database db) => db.execute('ALTER TABLE thu_thap ADD COLUMN loai_bo TEXT');
 
+/// v6 (1.0.0): chế độ 3 mức. muc = nhan | coTheLa | tuChoi (dòng cũ: NULL, suy từ chap_nhan);
+/// lua_chon = class_id người dùng chọn ở màn "Có thể là…", hoặc kKhongPhaiLoaiNao; NULL = chưa chọn.
+Future<void> _createV6(Database db) async {
+  await db.execute('ALTER TABLE lich_su ADD COLUMN muc TEXT');
+  await db.execute('ALTER TABLE lich_su ADD COLUMN lua_chon TEXT');
+}
+
 Future<Database> openAppDb(String path) => openDatabase(
   path,
   version: kAppDbVersion,
@@ -74,12 +81,14 @@ Future<Database> openAppDb(String path) => openDatabase(
     await _createV3(db);
     await _createV4(db);
     await _createV5(db);
+    await _createV6(db);
   },
   onUpgrade: (db, oldVersion, newVersion) async {
     if (oldVersion < 2) await _createV2(db);
     if (oldVersion < 3) await _createV3(db);
     if (oldVersion < 4) await _createV4(db);
     if (oldVersion < 5) await _createV5(db);
+    if (oldVersion < 6) await _createV6(db);
   },
 );
 
@@ -92,6 +101,10 @@ class SqfliteHistoryTable implements HistoryTable {
 
   @override
   Future<List<Map<String, Object?>>> all() => _db.query('lich_su', orderBy: 'id DESC');
+
+  @override
+  Future<void> update(int id, Map<String, Object?> values) =>
+      _db.update('lich_su', values, where: 'id = ?', whereArgs: [id]);
 
   @override
   Future<void> delete(int id) => _db.delete('lich_su', where: 'id = ?', whereArgs: [id]);

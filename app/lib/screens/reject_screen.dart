@@ -8,7 +8,8 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'routes.dart';
 
-/// Kết quả bị từ chối (MSP < ngưỡng): không đưa ra kết luận, chỉ cho xem các gợi ý gần nhất.
+/// Kết quả bị từ chối (MSP < t_thap): không đưa ra kết luận, chỉ cho xem các gợi ý gần nhất.
+/// anGoiY: người dùng đã bấm "Không phải loại nào" ở màn "Có thể là…" -> không lặp lại danh sách gợi ý.
 class RejectScreen extends StatelessWidget {
   const RejectScreen({
     super.key,
@@ -20,6 +21,7 @@ class RejectScreen extends StatelessWidget {
     this.extra,
     this.onChupLai,
     this.onTimTheoTen,
+    this.anGoiY = false,
   });
   final Services services;
   final Uint8List? anh;
@@ -28,6 +30,7 @@ class RejectScreen extends StatelessWidget {
   final String? phienBanModel;
   final Widget? extra;
   final VoidCallback? onChupLai, onTimTheoTen;
+  final bool anGoiY;
 
   @override
   Widget build(BuildContext context) {
@@ -126,52 +129,54 @@ class RejectScreen extends StatelessWidget {
                     key: const Key('giai_thich_tu_choi'),
                     style: const TextStyle(fontSize: 16, color: Mau.chuPhu),
                   ),
-                  const SizedBox(height: 16),
-                  The(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Có thể là', style: Chu.dam),
-                        for (final c in decision.top3)
-                          InkWell(
-                            onTap: () => moChiTiet(
-                              context,
-                              services,
-                              c.classId,
-                              anh: anh,
-                              nhanTinCay: 'Gợi ý · ${phanTram(c.confidence)}',
-                              lichSuId: lichSuId,
-                              phienBanModel: phienBanModel,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 14),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          hoaDau(c.name),
-                                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  if (!anGoiY) ...[
+                    const SizedBox(height: 16),
+                    The(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Gợi ý gần nhất (độ tin cậy thấp)', key: Key('goi_y_tu_choi'), style: Chu.dam),
+                          for (final c in decision.top3)
+                            InkWell(
+                              onTap: () => moChiTiet(
+                                context,
+                                services,
+                                c.classId,
+                                anh: anh,
+                                nhanTinCay: 'Gợi ý · ${phanTram(c.confidence)}',
+                                lichSuId: lichSuId,
+                                phienBanModel: phienBanModel,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 14),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            hoaDau(c.name),
+                                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                                          ),
                                         ),
-                                      ),
-                                      Text(phanTram(c.confidence), style: Chu.phu.copyWith(fontSize: 16)),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Thanh(
-                                    tiLe: maxP <= 0 ? 0 : c.confidence,
-                                    mau: Mau.doTuoi,
-                                    nen: const Color(0xFFF3E4DF),
-                                    cao: 12,
-                                  ),
-                                ],
+                                        Text(phanTram(c.confidence), style: Chu.phu.copyWith(fontSize: 16)),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Thanh(
+                                      tiLe: maxP <= 0 ? 0 : c.confidence,
+                                      mau: Mau.doTuoi,
+                                      nen: const Color(0xFFF3E4DF),
+                                      cao: 12,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 16),
                   const The(
                     color: Mau.nhan,

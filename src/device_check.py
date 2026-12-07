@@ -2,8 +2,9 @@
 
 Bước:
   prepare  sinh đầu vào vào runs/<run>/device_check/input/: 2 tensor chuẩn (toàn 0, ngẫu nhiên seed 42), 1 ảnh PNG tổng hợp
-           (vừa ảnh vừa tensor Python), 5 ảnh val_sạch (seed 42; ảnh gốc + tensor Python). Logits tham chiếu từ best.pt
-           (PyTorch). Câu SQL và kết quả tham chiếu từ app/assets/db/nutrition.sqlite. Không dùng test.
+           (vừa ảnh vừa tensor Python), n ảnh val_sạch (seed 42; ảnh gốc + tensor Python), và --n_dev_ext ảnh dev_ext mỗi
+           mức 3 mức (chọn theo mức Python trên cache logits, seed 42). Logits tham chiếu từ best.pt (PyTorch). Câu SQL và
+           kết quả tham chiếu từ app/assets/db/nutrition.sqlite. Không dùng test_ext.
   device   build APK debug của app/tool/device_check.dart, cài, đẩy đầu vào (adb push + run-as cp vào files/ của app),
            chạy, chờ logcat, kéo kết quả về (run-as cat). run-as chỉ dùng được với APK debug.
   compare  so và ghi docs/device_check_report.md + runs/<run>/device_check/result.json.
@@ -30,6 +31,7 @@ from data_common import resolve_path  # noqa: E402
 from infer_common import load_model, resolve_roots  # noqa: E402
 from model_contract import ROOT, build_preprocess, load_config  # noqa: E402
 from verify_export import pick_rows  # noqa: E402
+from eval_dev_ext import EXT_ROOTS, dev_rows  # noqa: E402
 
 PKG = "com.datn.rau_cu_qua"
 TMP = "/data/local/tmp/device_check"  # adb push vào đây
@@ -95,7 +97,28 @@ def sql_ref():
     return out, tim, the, xh, kcal
 
 
-def prepare(work, seed, n_val):
+def muc3(logits, T, t_cao, t_thap):
+    z = np.asarray(logits, np.float64) / T
+    e = np.exp(z - z.max())
+    m = float((e / e.sum()).max())
+    return "nhan" if m >= t_cao else ("coTheLa" if m >= t_thap else "tuChoi")
+
+
+def chon_dev_ext(cfg, seed, n_moi_muc):
+    """n ảnh dev_ext cho mỗi mức (theo mức Python trên cache logits của model chốt), seed cố định."""
+    z = np.load(ROOT / "runs" / cfg["nguon_run"] / "cache/dev_ext.npz")
+    T, c3 = cfg["nhiet_do_T"], cfg["che_do_3_muc"]
+    muc = {str(i): muc3(lg, T, c3["t_cao"], c3["t_thap"]) for i, lg in zip(z["ids"], z["logits"])}
+    rows = {r["image_id"]: r for r in dev_rows()}
+    rng = np.random.default_rng(seed)
+    out = []
+    for m in ("nhan", "coTheLa", "tuChoi"):
+        ids = sorted(i for i, v in muc.items() if v == m)
+        out += [rows[i] for i in rng.choice(ids, size=min(n_moi_muc, len(ids)), replace=False)]
+    return out
+
+
+def prepare(work, seed, n_val, n_dev_ext=0):
     cfg = load_config()
     inp = work / "input"
     shutil.rmtree(inp, ignore_errors=True)
@@ -125,6 +148,12 @@ def prepare(work, seed, n_val):
         ten = f"val_{i}"
         shutil.copyfile(src, inp / f"{ten}{src.suffix.lower()}")
         anh.append((ten, f"{ten}{src.suffix.lower()}", {"image_id": r["image_id"], "class_id": r["class_id"], "y": lab[r["class_id"]]}))
+    for i, r in enumerate(chon_dev_ext(cfg, seed, n_dev_ext) if n_dev_ext else []):
+        src = Path(resolve_path(r, EXT_ROOTS))
+        ten = f"dev_{i}"
+        shutil.copyfile(src, inp / f"{ten}{src.suffix.lower()}")
+        anh.append((ten, f"{ten}{src.suffix.lower()}", {"image_id": r["image_id"], "class_id": r["class_id"],
+                                                         "y": lab.get(r["class_id"], -1)}))
     for ten, tep, meta in anh:
         with Image.open(inp / tep) as im:
             f = ImageOps.exif_transpose(im)
@@ -192,6 +221,7 @@ def stats(x):
 def compare(work):
     cfg = load_config()
     T, thr = cfg["nhiet_do_T"], cfg["nguong_lam_viec_tam"]["gia_tri"]
+    c3 = cfg["che_do_3_muc"]
     ref = json.loads((work / "ref.json").read_text(encoding="utf-8"))
     dev = json.loads((work / "output/device_result.json").read_text(encoding="utf-8"))
     info = json.loads((work / "output/thiet_bi.json").read_text(encoding="utf-8"))
@@ -213,7 +243,9 @@ def compare(work):
         pa, pd = sm(a), sm(d)
         row = {"ten": ten, "loai": names[ten]["loai"], "lech_logit_max": float(np.abs(a - d).max()),
                "top1_py": int(a.argmax()), "top1_may": int(d.argmax()), "msp_py": float(pa.max()), "msp_may": float(pd.max()),
-               "quyet_dinh_trung": bool((pa.max() >= thr) == (pd.max() >= thr))}
+               "quyet_dinh_trung": bool((pa.max() >= thr) == (pd.max() >= thr)),
+               "muc_py": muc3(a, T, c3["t_cao"], c3["t_thap"]), "muc_may": muc3(d, T, c3["t_cao"], c3["t_thap"]),
+               "muc_app": (dev.get("muc") or {}).get(ten)}
         if names[ten]["loai"] == "anh":
             py_t = np.fromfile(work / f"input/{ten}_py.bin", "<f4")
             dv_t = np.fromfile(work / f"output/dev_{ten}.bin", "<f4")
@@ -253,7 +285,22 @@ def compare(work):
          f"`app/tool/device_check.dart`), model `{dev.get('tep_mo_hinh') or cfg['tep_mo_hinh']}`, LiteRT 4 luồng như app. "
          "Tham chiếu Python: `best.pt` chạy PyTorch CPU (không phải LiteRT). Không dùng ảnh test.", "",
          f"## Nạp model", "", f"Classifier.load (kiểm tra kiểu và shape vào/ra theo config): thành công, {dev['nap_model_ms']:.1f} ms.", ""]
-    v_img = [r for r in a_rows if "image_id" in r]
+    d_img = [r for r in a_rows if r["ten"].startswith("dev_")]
+    if d_img:
+        L += [f"## {len(d_img)} ảnh dev_ext: chế độ 3 mức trong app so với Python (không dùng test_ext)", "",
+              f"Ngưỡng từ config (chép từ thresholds.json): t_cao {c3['t_cao']}, t_thap {c3['t_thap']}, T {T}. "
+              "muc_app = decide() của app trên logits máy; muc_py = cùng công thức trên logits PyTorch (tensor Python).", "",
+              "| Mục | image_id | nhãn (chỉ số 0–29; -1 = ngoài phạm vi) | top-1 Python / máy | MSP Python / máy | mức Python | mức app | trùng |",
+              "|---|---|---|---|---|---|---|---|"]
+        L += [f"| {r['ten']} | {r['image_id']} | {r['nhan_dung']} | {r['top1_py']} / {r['top1_may']} | {r['msp_py']:.6f} / "
+              f"{r['msp_may']:.6f} | {r['muc_py']} | {r['muc_app']} | {'có' if r['muc_py'] == r['muc_app'] else 'KHÔNG'} |"
+              for r in d_img]
+        L += ["", f"Trùng mức 3 mức: **{sum(r['muc_py'] == r['muc_app'] for r in d_img)}/{len(d_img)}**; trùng top-1: "
+              f"{sum(r['top1_py'] == r['top1_may'] for r in d_img)}/{len(d_img)}; lệch MSP lớn nhất "
+              f"{max(abs(r['msp_py'] - r['msp_may']) for r in d_img):.2e}.", ""]
+        res["dev_ext_3_muc"] = {"n": len(d_img), "trung_muc": sum(r["muc_py"] == r["muc_app"] for r in d_img)}
+        (work / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    v_img = [r for r in a_rows if "image_id" in r and r["ten"].startswith("val_")]
     v_ten = [r for r in t_rows if r["ten"].startswith("val_")]
     if v_img:
         jpg = [r for r in v_img if r["lech_tensor_max"] > 0]
@@ -328,12 +375,13 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--n_val", type=int, default=50, help="số ảnh val_sạch so trên máy")
+    ap.add_argument("--n_dev_ext", type=int, default=0, help="số ảnh dev_ext mỗi mức 3 mức (0 = không dùng)")
     args = ap.parse_args(argv)
     torch.set_num_threads(2)
     work = ROOT / "runs" / load_config()["nguon_run"] / "device_check"
     work.mkdir(parents=True, exist_ok=True)
     if args.buoc in (None, "prepare"):
-        prepare(work, args.seed, args.n_val)
+        prepare(work, args.seed, args.n_val, args.n_dev_ext)
     if args.buoc in (None, "device"):
         device(work, args.timeout)
     if args.buoc in (None, "compare"):
