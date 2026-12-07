@@ -124,7 +124,7 @@ def main(argv=None):
     any_dev = next(v["dev"] for v in R.values() if v["dev"])
 
     L = ["# So sánh mô hình (Phần B / Việc 7)", "",
-         "Sinh bởi `src/model_comparison_b.py`. **Không dùng test_ext, không dùng ảnh test tự chụp, không dùng de_danh của OOS.**",
+         "Sinh bởi `src/model_comparison_b.py`. **Không dùng test_ext, không dùng ảnh test tự chụp; de_danh của OOS không dùng để đánh giá (chỉ dùng làm ảnh train lớp \"khac\" của B2).**",
          "Hai nhóm số: (1) val_sạch + OOS_val công khai (cùng nguồn với train); (2) **dev_ext** — ảnh công khai bên ngoài đã",
          "duyệt (Wikimedia / iNaturalist), khác nguồn với train: "
          f"{any_dev['n']['dev_trong_pham_vi']} ảnh của 30 lớp + {any_dev['n']['dev_ngoai_pham_vi']} ảnh ngoài phạm vi "
