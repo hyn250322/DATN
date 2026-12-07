@@ -66,3 +66,4 @@ docs/GIAOVIEC*.md
 !app/assets/avatars/**
 !app/android/app/src/main/res/**/*.png
 !docs/figures/*.png
+!app/assets/branding/**

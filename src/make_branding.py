@@ -1,11 +1,11 @@
 """NutriLens: tạo foreground adaptive icon từ app/assets/branding/icon.png (KHÔNG sửa ảnh gốc).
 
-icon.png thu còn --scale (mặc định 0,70) cạnh canvas, đặt giữa canvas 1024×1024 nền trong suốt
+icon.png thu còn --scale (mặc định 0,62; người dùng chọn 2026-12-08) cạnh canvas, đặt giữa canvas 1024×1024 nền trong suốt
 -> app/assets/branding/icon_foreground.png. flutter_launcher_icons dùng tệp này với adaptive_icon_foreground_inset: 0
 (mặc định plugin thêm 16% nữa). Kiểm tra mặt nạ tròn: lớp adaptive 108 dp, mặt nạ tròn bán kính 36 dp (1/3 cạnh),
 vùng an toàn bán kính 33 dp; in khoảng cách xa nhất của pixel cam (khung quét) tới tâm.
 Cũng ghi logo_720.png (đóng gói trong app) và res/drawable-xxhdpi/splash_logo.png (600 px) từ logo.png.
-Chạy: python -I src/make_branding.py [--scale 0.70]
+Chạy: python -I src/make_branding.py [--scale 0.62]
 """
 import argparse
 import sys
@@ -35,7 +35,7 @@ def kiem_tra_cam(fg):
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--scale", type=float, default=0.70)
+    ap.add_argument("--scale", type=float, default=0.62)
     a = ap.parse_args(argv)
     icon = Image.open(SRC).convert("RGBA")
     n = 1024

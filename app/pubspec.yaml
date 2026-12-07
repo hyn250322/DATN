@@ -120,7 +120,7 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 # NutriLens (2026-12-07): sinh icon launcher bằng `dart run flutter_launcher_icons`.
-# Foreground adaptive = icon.png thu 70% trên nền trong suốt (src/make_branding.py); inset 0 vì đã thu sẵn.
+# Foreground adaptive = icon.png thu 62% trên nền trong suốt (src/make_branding.py); inset 0 vì đã thu sẵn.
 flutter_launcher_icons:
   android: true
   ios: false
