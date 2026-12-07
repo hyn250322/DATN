@@ -8,6 +8,12 @@ Quy tắc 5 CLAUDE.md: chỉ chạy MỘT lần cho mỗi bản mô hình chốt
 Đầu ra: <run_dir>/test/ (metrics.json, per_class.csv, predictions.csv, test_report.md).
 
 Chạy: python -I src/eval_test.py --run_dir runs/<run> --threshold_name can_bang --confirm-final
+
+--tap test_ext (Phần C, người dùng yêu cầu 2026-12-08): ảnh ngoài công khai split_ext = test_ext (external_split.csv).
+  Một lần cho mỗi (checkpoint sha256, tập): log ghi TRƯỚC khi đọc ảnh. T, t_cao, t_thap lấy nguyên từ thresholds.json.
+  Logits lưu ngay sau suy luận -> <run_dir>/test_ext/logits.npz, rồi mới phân tích (src/phan_tich_test.py) và ghi
+  docs/test_result.md. --tu_logits: CHỈ tính lại báo cáo từ logits.npz đã lưu, không đọc ảnh nào.
+  python -I src/eval_test.py --run_dir runs/b1-aug-manh --tap test_ext --confirm-final
 """
 import argparse
 import csv
@@ -29,7 +35,7 @@ from infer_common import load_model, pick_device  # noqa: E402
 from metrics_common import cls_metrics, confusable_md, confusable_summary, confusion, scores, softmax  # noqa: E402
 
 TEST_RUNS = ROOT / "data_meta/test_runs.csv"
-RUN_FIELDS = ["thoi_gian", "run", "checkpoint", "checkpoint_sha256", "nguong", "n_trong", "n_oos", "trang_thai"]
+RUN_FIELDS = ["thoi_gian", "run", "checkpoint", "checkpoint_sha256", "nguong", "n_trong", "n_oos", "trang_thai", "tap"]
 
 
 def file_sha256(p):
@@ -50,7 +56,7 @@ def read_runs(path):
 def write_runs(path, rows):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with Path(path).open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=RUN_FIELDS)
+        w = csv.DictWriter(f, fieldnames=RUN_FIELDS, restval="")
         w.writeheader()
         w.writerows(rows)
 
@@ -75,13 +81,20 @@ def main(argv=None):
     ap.add_argument("--run_dir", required=True)
     ap.add_argument("--checkpoint", default="best.pt")
     ap.add_argument("--thresholds", default=str(ROOT / "data_meta/thresholds.json"))
-    ap.add_argument("--threshold_name", required=True, help="khóa trong thresholds.json['nguong'] đã CHỐT")
+    ap.add_argument("--threshold_name", help="khóa trong thresholds.json['nguong'] đã CHỐT (bắt buộc với --tap own_test)")
+    ap.add_argument("--tap", default="own_test", choices=["own_test", "test_ext"])
+    ap.add_argument("--tu_logits", action="store_true", help="test_ext: chỉ tính lại báo cáo từ logits.npz đã lưu")
+    ap.add_argument("--report", default=str(ROOT / "docs/test_result.md"))
     ap.add_argument("--meta", default=None, help="mặc định data_meta/own_metadata.csv")
     ap.add_argument("--test_runs", default=str(TEST_RUNS))
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--confirm-final", dest="confirm_final", action="store_true",
                     help="xác nhận đây là lần chạy test DUY NHẤT cho bản mô hình đã chốt")
     args = ap.parse_args(argv)
+    if args.tap == "test_ext":
+        return run_test_ext(args)
+    if not args.threshold_name:
+        ap.error("--tap own_test cần --threshold_name")
     if not args.confirm_final:
         raise SystemExit("từ chối: cần --confirm-final (tập test chỉ chạy một lần cho mô hình chốt). Không đọc ảnh nào.")
 
@@ -89,7 +102,7 @@ def main(argv=None):
     ck_path = run_dir / args.checkpoint
     sha = file_sha256(ck_path)
     log = read_runs(args.test_runs)
-    prev = [r for r in log if r["checkpoint_sha256"] == sha]
+    prev = [r for r in log if r["checkpoint_sha256"] == sha and (r.get("tap") or "own_test") == "own_test"]
     if prev:
         raise SystemExit(f"từ chối: checkpoint này đã chạy test ({prev[0]['thoi_gian']}, {prev[0]['trang_thai']}). "
                          f"Quy tắc 5: chỉ chạy một lần. Xem {args.test_runs}.")
@@ -107,7 +120,7 @@ def main(argv=None):
         rout = [r for r in rows if r["class_id"] == "oos"]
         entry = {"thoi_gian": datetime.datetime.now().isoformat(timespec="seconds"), "run": run_dir.name,
                  "checkpoint": args.checkpoint, "checkpoint_sha256": sha, "nguong": f"{args.threshold_name}={t_rej}",
-                 "n_trong": len(rin), "n_oos": len(rout), "trang_thai": "bat_dau"}
+                 "n_trong": len(rin), "n_oos": len(rout), "trang_thai": "bat_dau", "tap": "own_test"}
         write_runs(args.test_runs, log + [entry])  # ghi TRƯỚC khi đọc ảnh
 
         device = pick_device(args.device)
@@ -174,6 +187,104 @@ def main(argv=None):
     write_runs(args.test_runs, log + [entry])
     print("\n".join(R))
     return m
+
+
+EXT_SPLIT = ROOT / "data_meta/external_split.csv"
+EXT_META = ROOT / "data_meta/external_metadata.csv"
+ROW_KEYS = ("image_id", "class_id", "tu_khoa", "nguon", "muc_gan", "dang_anh")
+
+
+def test_ext_rows():
+    with EXT_SPLIT.open(encoding="utf-8-sig") as f:
+        sp = {r["image_id"]: r["split_ext"] for r in csv.DictReader(f)}
+    with EXT_META.open(encoding="utf-8-sig") as f:
+        rows = [{**r, "bo_nguon": "EXT"} for r in csv.DictReader(f) if sp.get(r["image_id"]) == "test_ext"]
+    assert rows and all(sp[r["image_id"]] == "test_ext" and r["trang_thai"] != "loai" for r in rows)
+    return sorted(rows, key=lambda r: r["image_id"])
+
+
+@torch.no_grad()
+def ext_logits(model, cfg, rows, device, batch_size=32):
+    from data_common import resolve_path
+    from eval_dev_ext import EXT_ROOTS
+    dc = cfg["data_config"]
+    ds = ImageRows([resolve_path(r, EXT_ROOTS) for r in rows], [0] * len(rows),
+                   build_transforms(cfg["img_size"], dc["mean"], dc["std"], train=False))
+    dl = torch.utils.data.DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=0)
+    parts = []
+    for k, (x, _, _) in enumerate(dl, 1):
+        parts.append(model(x.to(device)).float().cpu().numpy())
+        print(f"suy luận {k}/{len(dl)} batch", flush=True)
+    return np.concatenate(parts)
+
+
+def run_test_ext(args):
+    import phan_tich_test as pt
+    from eval_dev_ext import dev_rows
+    run_dir = Path(args.run_dir)
+    out = run_dir / "test_ext"
+    ck_path = run_dir / args.checkpoint
+    sha = file_sha256(ck_path)
+    th = json.loads(Path(args.thresholds).read_text(encoding="utf-8"))
+    T, t_cao, t_thap = float(th["temperature"]), float(th["che_do_3_muc"]["t_cao"]), float(th["che_do_3_muc"]["t_thap"])
+    log = read_runs(args.test_runs)
+    prev = [r for r in log if r["checkpoint_sha256"] == sha and r.get("tap") == "test_ext"]
+    if args.tu_logits:
+        if not prev or not (out / "logits.npz").exists():
+            raise SystemExit("chưa có lần chạy test_ext / logits.npz cho checkpoint này")
+        entry = prev[0]
+        z = np.load(out / "logits.npz", allow_pickle=False)
+        assert str(z["checkpoint_sha256"]) == sha
+        with (out / "rows.csv").open(encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        assert [r["image_id"] for r in rows] == [str(i) for i in z["ids"]]
+        lo = z["logits"]
+    else:
+        if not args.confirm_final:
+            raise SystemExit("từ chối: cần --confirm-final (test_ext chỉ chạy một lần cho mô hình chốt). Không đọc ảnh nào.")
+        if prev:
+            raise SystemExit(f"từ chối: checkpoint này đã chạy test_ext ({prev[0]['thoi_gian']}, {prev[0]['trang_thai']}). "
+                             f"Dùng --tu_logits để tính lại từ logits đã lưu.")
+        rows = [{k: r.get(k, "") for k in ROW_KEYS} | {"bo_nguon": "EXT", "duong_dan": r["duong_dan"]} for r in test_ext_rows()]
+        entry = {"thoi_gian": datetime.datetime.now().isoformat(timespec="seconds"), "run": run_dir.name,
+                 "checkpoint": args.checkpoint, "checkpoint_sha256": sha,
+                 "nguong": f"T={T};t_cao={t_cao};t_thap={t_thap}", "n_trong": sum(r["class_id"] != "oos" for r in rows),
+                 "n_oos": sum(r["class_id"] == "oos" for r in rows), "trang_thai": "bat_dau", "tap": "test_ext"}
+        write_runs(args.test_runs, log + [entry])  # ghi TRƯỚC khi đọc ảnh
+        device = pick_device(args.device)
+        model, cfg, _ = load_model(run_dir, args.checkpoint, device)
+        lo = ext_logits(model, cfg, rows, device)
+        out.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(out / "logits.npz", ids=np.array([r["image_id"] for r in rows]), logits=lo,
+                            checkpoint_sha256=np.array(sha))
+        with (out / "rows.csv").open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(ROW_KEYS), extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+        entry["trang_thai"] = "da_luu_logits"
+        write_runs(args.test_runs, log + [entry])
+        print(f"đã lưu {out / 'logits.npz'} ({lo.shape})", flush=True)
+    ck = torch.load(ck_path, map_location="cpu", weights_only=False)
+    classes = ck["classes"]
+    res = pt.phan_tich(rows, lo, classes, T, t_cao, t_thap, out, "test_ext")
+    # cùng mã, cùng ngưỡng trên dev_ext (đệm logits) và val_sạch (đệm logits) để so sánh
+    dr = dev_rows()
+    zd = np.load(run_dir / "cache/dev_ext.npz", allow_pickle=False)
+    assert list(zd["ids"]) == [r["image_id"] for r in dr]
+    dres = pt.phan_tich(dr, zd["logits"], classes, T, t_cao, t_thap, out / "so_sanh_dev_ext", "dev_ext")
+    vres = pt.so_sanh_val_sach(run_dir, classes, T, t_cao, t_thap)
+    (out / "so_sanh.json").write_text(json.dumps({"dev_ext": dres, "val_sach": vres}, ensure_ascii=False, indent=1),
+                                      encoding="utf-8")
+    cm_md = (out / "confusable.md").read_text(encoding="utf-8").splitlines()
+    meta = {"run": run_dir.name, "thoi_gian": entry["thoi_gian"], "sha": sha, "logits_sha": file_sha256(out / "logits.npz")}
+    Path(args.report).write_text("\n".join(pt.bao_cao_md(res, dres, vres, meta, cm_md)) + "\n", encoding="utf-8")
+    if not args.tu_logits:
+        entry["trang_thai"] = "xong"
+        write_runs(args.test_runs, log + [entry])
+    print(json.dumps({"top1": res["phan_loai"]["top1"], "top1_ci95": res["phan_loai"]["top1_ci95"],
+                      "auroc_msp": res["tu_choi"]["msp"]["auroc"], "ba_muc": res["ba_muc"]}, ensure_ascii=False))
+    print("ghi", args.report)
+    return res
 
 
 if __name__ == "__main__":

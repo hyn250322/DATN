@@ -1,0 +1,2 @@
+﻿thoi_gian,run,checkpoint,checkpoint_sha256,nguong,n_trong,n_oos,trang_thai,tap
+2026-12-08T00:11:06,b1-aug-manh,best.pt,ce1e066f4a06f516689c5377940adadd3a733db6bd71105ed0fe794bd8b73c8e,T=0.5753902475650094;t_cao=0.9909754256877116;t_thap=0.7278133294702177,397,91,xong,test_ext
