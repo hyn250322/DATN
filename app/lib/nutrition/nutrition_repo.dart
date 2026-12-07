@@ -45,9 +45,17 @@ class ChatThongTin {
     required this.bieuHienThieu,
     required this.nguonUrl,
     required this.ngayTruyCap,
+    this.hienThieu = true,
+    this.lienKetThieu,
   });
   final String vaiTro;
   final String bieuHienThieu;
+
+  /// false: ẩn mục "Biểu hiện khi thiếu" (nguồn không nêu; người dùng duyệt 2026-12-08: chất bột đường, chất xơ).
+  final bool hienThieu;
+
+  /// Mã chất mà mục "Biểu hiện khi thiếu" trỏ sang (beta_caroten -> vit_a_rae); null = hiện chữ bình thường.
+  final String? lienKetThieu;
 
   /// Các URL nguồn (cột nguon_url, ngăn bởi " | ").
   final List<String> nguonUrl;
@@ -321,7 +329,8 @@ class NutritionRepo {
   /// Vai trò / biểu hiện thiếu của chất; null khi chưa có (nội dung chờ người dùng duyệt).
   Future<ChatThongTin?> thongTinChat(String ma) async {
     final r = await _query(
-      'SELECT vai_tro, bieu_hien_thieu, nguon_url, ngay_truy_cap FROM chat_thong_tin WHERE ma = ?',
+      'SELECT vai_tro, bieu_hien_thieu, nguon_url, ngay_truy_cap, hien_thieu, lien_ket_thieu FROM chat_thong_tin '
+      'WHERE ma = ?',
       [ma],
     );
     if (r.isEmpty) return null;
@@ -330,6 +339,8 @@ class NutritionRepo {
       bieuHienThieu: r.first['bieu_hien_thieu'] as String,
       nguonUrl: (r.first['nguon_url'] as String).split('|').map((x) => x.trim()).where((x) => x.isNotEmpty).toList(),
       ngayTruyCap: r.first['ngay_truy_cap'] as String,
+      hienThieu: (r.first['hien_thieu'] as int? ?? 1) == 1,
+      lienKetThieu: r.first['lien_ket_thieu'] as String?,
     );
   }
 

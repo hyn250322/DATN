@@ -7629,5 +7629,195 @@
 "ly_do": "Khoai lang là củ giàu tinh bột, không tính vào mức 400 g rau và trái cây của WHO."
 }
 ],
-"chat_thong_tin": []
+"chat_thong_tin": [
+{
+"ma": "nang_luong",
+"vai_tro": "Chất dinh dưỡng trong thực phẩm được cơ thể dùng để tăng trưởng, duy trì và tạo năng lượng. Chất bột đường, chất béo và chất đạm đều có thể dùng làm nguồn năng lượng: chất béo cho 9 kcal/g, chất đạm và chất bột đường cho 4 kcal/g.",
+"bieu_hien_thieu": "Thiếu năng lượng và chất đạm kéo dài gây suy dinh dưỡng thiếu năng lượng – đạm. Thiếu năng lượng – đạm vừa: thờ ơ, dễ cáu; người yếu, giảm khả năng làm việc; suy giảm nhận thức. Hao mòn mỡ và cơ; da mỏng, khô, kém đàn hồi, nhợt, lạnh; tóc khô, dễ rụng, thưa; vết thương lâu lành. Khi kéo dài và nặng có thể ảnh hưởng tim, gan, thận.",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition | https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "chat_dam",
+"vai_tro": "Chất đạm (protein) cần cho việc duy trì, thay thế, hoạt động và tăng trưởng của mô. Một số protein là enzym, tạo nên một số hormone và đóng vai trò quan trọng trong việc giữ cân bằng dịch.",
+"bieu_hien_thieu": "Thiếu năng lượng – đạm vừa: thờ ơ, dễ cáu; người yếu, giảm khả năng làm việc; suy giảm nhận thức. Hao mòn mỡ và cơ; da mỏng, khô, kém đàn hồi, nhợt, lạnh; tóc khô, dễ rụng, thưa; vết thương lâu lành. Ở trẻ em, thể kwashiorkor có phù ở tay chân và quanh mắt do giảm albumin máu. Khi kéo dài và nặng có thể ảnh hưởng tim, gan, thận.",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition | https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "chat_beo",
+"vai_tro": "Chất béo cần cho sự tăng trưởng của mô và sản xuất hormone. Các acid béo thiết yếu (acid linoleic, acid linolenic) cần để tạo các eicosanoid (lipid có hoạt tính sinh học).",
+"bieu_hien_thieu": "Thiếu acid béo thiết yếu hiếm gặp, thường xảy ra nhất ở trẻ nhũ nhi ăn chế độ thiếu các acid béo này. Biểu hiện gồm viêm da bong vảy, rụng tóc, giảm tiểu cầu và, ở trẻ em, khuyết tật trí tuệ.",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition | https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/essential-fatty-acid-deficiency",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "chat_bot_duong",
+"vai_tro": "Chất bột đường được phân giải thành glucose và các đường đơn khác. Chất bột đường làm tăng đường huyết, cung cấp năng lượng.",
+"bieu_hien_thieu": "",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 0,
+"lien_ket_thieu": null
+},
+{
+"ma": "chat_xo",
+"vai_tro": "Chất xơ không hòa tan làm tăng nhu động ruột, giúp phòng táo bón và làm tăng khối lượng phân. Chất xơ hòa tan làm giảm mức tăng đường huyết và insulin sau ăn, và có thể làm giảm cholesterol.",
+"bieu_hien_thieu": "",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 0,
+"lien_ket_thieu": null
+},
+{
+"ma": "vit_a_rae",
+"vai_tro": "Vitamin A cần để tạo rhodopsin (sắc tố cảm nhận ánh sáng ở võng mạc), giữ toàn vẹn biểu mô, ổn định lysosome và tổng hợp glycoprotein.",
+"bieu_hien_thieu": "Quáng gà, dày sừng quanh nang lông, khô mắt, nhuyễn giác mạc; tăng bệnh tật và tử vong ở trẻ nhỏ. Thiếu các vitamin tan trong chất béo thường cần hơn 1 năm mới xuất hiện vì cơ thể dự trữ chúng với lượng khá lớn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "beta_caroten",
+"vai_tro": "Beta-caroten và các carotenoid tiền vitamin A khác, có trong rau lá xanh, rau màu vàng, cà rốt và quả có màu đậm hoặc sáng, được chuyển thành vitamin A.",
+"bieu_hien_thieu": "Xem mục Vitamin A",
+"nguon_url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-deficiency",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": "vit_a_rae"
+},
+{
+"ma": "vit_b6",
+"vai_tro": "Vitamin B6 tham gia nhiều khâu chuyển hóa nitơ (như chuyển amin, tổng hợp porphyrin và heme, chuyển tryptophan thành niacin), tổng hợp acid nucleic, và chuyển hóa acid béo, lipid, acid amin.",
+"bieu_hien_thieu": "Co giật, thiếu máu, bệnh lý thần kinh, viêm da tiết bã. Thiếu các vitamin tan trong nước (trừ vitamin B12) có thể xuất hiện sau vài tuần đến vài tháng ăn uống thiếu thốn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "folat",
+"vai_tro": "Folat cần cho sự trưởng thành của hồng cầu, tổng hợp purin, pyrimidin và methionin, và sự phát triển hệ thần kinh của thai nhi.",
+"bieu_hien_thieu": "Thiếu máu hồng cầu to, dị tật ống thần kinh ở thai nhi, lú lẫn. Thiếu các vitamin tan trong nước (trừ vitamin B12) có thể xuất hiện sau vài tuần đến vài tháng ăn uống thiếu thốn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "vit_c",
+"vai_tro": "Vitamin C cần cho việc tạo collagen, sức khỏe của xương và mạch máu, tạo carnitine, hormone và acid amin, và quá trình lành vết thương.",
+"bieu_hien_thieu": "Bệnh scorbut (xuất huyết, răng lung lay, viêm lợi, tổn thương xương). Thiếu các vitamin tan trong nước (trừ vitamin B12) có thể xuất hiện sau vài tuần đến vài tháng ăn uống thiếu thốn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "vit_e",
+"vai_tro": "Vitamin E là chất chống oxy hóa trong tế bào, giúp loại bỏ gốc tự do trong màng sinh học.",
+"bieu_hien_thieu": "Vỡ hồng cầu (tan máu), tổn thương thần kinh. Thiếu các vitamin tan trong chất béo thường cần hơn 1 năm mới xuất hiện vì cơ thể dự trữ chúng với lượng khá lớn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "vit_k",
+"vai_tro": "Vitamin K cần để tạo prothrombin, các yếu tố đông máu khác và protein của xương.",
+"bieu_hien_thieu": "Chảy máu do thiếu prothrombin và các yếu tố đông máu khác; giảm mật độ xương. Thiếu các vitamin tan trong chất béo thường cần hơn 1 năm mới xuất hiện vì cơ thể dự trữ chúng với lượng khá lớn.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/sources-functions-and-effects-of-vitamins | https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/overview-of-vitamins",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "kali",
+"vai_tro": "Kali cần cho hoạt động bình thường của tế bào, dây thần kinh và cơ. Kali tham gia co cơ, dẫn truyền thần kinh, cân bằng acid–base trong tế bào và cân bằng nước.",
+"bieu_hien_thieu": "Nồng độ kali máu quá thấp (hạ kali máu) có thể gây hậu quả nghiêm trọng, như nhịp tim bất thường. Kali máu thấp thường do nôn, tiêu chảy, rối loạn tuyến thượng thận hoặc dùng thuốc lợi tiểu.",
+"nguon_url": "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-potassium-s-role-in-the-body | https://www.msdmanuals.com/professional/multimedia/table/macrominerals | https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypokalemia-low-level-of-potassium-in-the-blood",
+"ngay_truy_cap": "2026-12-08",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "magie",
+"vai_tro": "Magie cần cho sự hình thành xương, răng và cho hoạt động bình thường của thần kinh và cơ. Nhiều enzym trong cơ thể cần magie để hoạt động bình thường.",
+"bieu_hien_thieu": "Hạ magie máu có thể gây buồn nôn, nôn, buồn ngủ, yếu, thay đổi tính cách, co thắt cơ, run và chán ăn. Khi nặng, hạ magie máu có thể gây co giật, nhất là ở trẻ em. Magie máu thường thấp do ăn uống quá ít (thường gặp nhất là do nhịn đói) hoặc do ruột không hấp thu chất dinh dưỡng bình thường.",
+"nguon_url": "https://www.msdmanuals.com/home/kidney-disorders/electrolyte-balance/overview-of-magnesium-s-role-in-the-body | https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypomagnesemia-low-level-of-magnesium-in-the-blood",
+"ngay_truy_cap": "2026-12-08",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "sat",
+"vai_tro": "Sắt cần để tạo hemoglobin và myoglobin, và là thành phần của các enzym cytochrome và protein sắt–lưu huỳnh.",
+"bieu_hien_thieu": "Thiếu máu, thèm ăn những thứ không phải thực phẩm (pica), viêm lưỡi, nứt khóe miệng. Theo nguồn, thiếu vi khoáng ít khi tự xảy ra ở người lớn ăn uống bình thường, trừ iod, sắt và kẽm.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/trace-minerals | https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/overview-of-minerals",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "canxi",
+"vai_tro": "Canxi cần cho sự hình thành xương và răng, co cơ, hoạt động bình thường của nhiều enzym, đông máu và nhịp tim bình thường. Khoảng 99% lượng canxi của cơ thể nằm trong xương.",
+"bieu_hien_thieu": "Nếu ăn không đủ canxi, cơ thể huy động quá nhiều canxi từ xương, làm xương yếu đi.",
+"nguon_url": "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-calciums-role-in-the-body",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "kem",
+"vai_tro": "Kẽm là thành phần của enzym, cần cho sự toàn vẹn của da, quá trình lành vết thương và tăng trưởng.",
+"bieu_hien_thieu": "Chậm tăng trưởng và chậm dậy thì, suy sinh dục, giảm vị giác. Theo nguồn, thiếu vi khoáng ít khi tự xảy ra ở người lớn ăn uống bình thường, trừ iod, sắt và kẽm.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/trace-minerals | https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/overview-of-minerals",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "mangan",
+"vai_tro": "Mangan cần cho cấu trúc xương khỏe mạnh và là thành phần của một số enzym đặc hiệu.",
+"bieu_hien_thieu": "Biểu hiện thiếu mangan chưa được xác định rõ ở người. Thiếu vi khoáng (trừ iod, sắt và kẽm) ít khi tự xảy ra ở người lớn ăn uống bình thường; trẻ nhũ nhi dễ bị hơn vì lớn nhanh và lượng ăn thay đổi.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/trace-minerals | https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/overview-of-minerals",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "dong",
+"vai_tro": "Đồng là thành phần của enzym, tham gia tạo máu và tạo xương.",
+"bieu_hien_thieu": "Thiếu máu ở trẻ em suy dinh dưỡng. Thiếu vi khoáng (trừ iod, sắt và kẽm) ít khi tự xảy ra ở người lớn ăn uống bình thường; trẻ nhũ nhi dễ bị hơn vì lớn nhanh và lượng ăn thay đổi.",
+"nguon_url": "https://www.msdmanuals.com/professional/multimedia/table/trace-minerals | https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/overview-of-minerals",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "natri",
+"vai_tro": "Natri giúp cơ thể giữ cân bằng dịch ở mức bình thường. Natri đóng vai trò chính trong hoạt động bình thường của thần kinh và cơ.",
+"bieu_hien_thieu": "Nồng độ natri máu thấp (hạ natri máu) thường gặp hơn ở người cao tuổi và thường do cơ thể giữ quá nhiều nước, như trong suy tim hoặc bệnh gan; một số thuốc lợi tiểu cũng có thể gây ra.",
+"nguon_url": "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-sodium-s-role-in-the-body",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+},
+{
+"ma": "nuoc",
+"vai_tro": "Nước chiếm khoảng một nửa đến hai phần ba cân nặng của một người trung bình. Lượng nước đưa vào phải cân bằng với lượng nước mất đi; cân bằng nước và cân bằng điện giải liên quan chặt chẽ với nhau.",
+"bieu_hien_thieu": "Mất nước nhẹ đến vừa: khát, giảm đổ mồ hôi, da giảm đàn hồi, giảm lượng nước tiểu, khô miệng. Khi mất nước nặng, cảm giác khát có thể giảm và huyết áp có thể tụt, gây choáng váng hoặc ngất, nhất là khi đứng dậy; lú lẫn là một trong những dấu hiệu rõ nhất cho thấy mất nước đã nặng.",
+"nguon_url": "https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/water-balance/about-body-water | https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/water-balance/dehydration",
+"ngay_truy_cap": "2026-12-06",
+"hien_thieu": 1,
+"lien_ket_thieu": null
+}
+]
 }

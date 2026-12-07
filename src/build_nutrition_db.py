@@ -63,7 +63,8 @@ CREATE TABLE khuyen_nghi_loai_tru (ma TEXT NOT NULL REFERENCES khuyen_nghi_tham_
                   ly_do TEXT NOT NULL, PRIMARY KEY (ma, class_id));
 CREATE TABLE thong_tin (khoa TEXT PRIMARY KEY, gia_tri TEXT);
 CREATE TABLE chat_thong_tin (ma TEXT PRIMARY KEY REFERENCES chat(ma), vai_tro TEXT NOT NULL, bieu_hien_thieu TEXT NOT NULL,
-                  nguon_url TEXT NOT NULL, ngay_truy_cap TEXT NOT NULL);
+                  nguon_url TEXT NOT NULL, ngay_truy_cap TEXT NOT NULL, hien_thieu INTEGER NOT NULL DEFAULT 1,
+                  lien_ket_thieu TEXT REFERENCES chat(ma));
 """
 # Số và tổ chức theo CLAUDE.md / yêu cầu người dùng; URL do người dùng dán từ tài liệu [1] của đề cương; chưa có -> để trống.
 # Nguồn mốc 400 g (người dùng cung cấp 06/12/2026): WHO, Carbohydrate intake for adults and children: WHO guideline, 2023.
@@ -161,6 +162,24 @@ def check_raw(rows, class_ids):
     return ok, bad
 
 
+def kiem_thong_tin(tt):
+    """nutrient_info.csv: hien_thieu 0/1; hien_thieu = 1 thì có bieu_hien_thieu; lien_ket_thieu (nếu có) là mã chất khác;
+    không câu "Nguồn không nêu…" nào được hiện (người dùng duyệt 2026-12-08)."""
+    loi = []
+    for r in tt:
+        h = (r.get("hien_thieu") or "1").strip()
+        if h not in ("0", "1"):
+            loi.append(f"{r['ma']}: hien_thieu {h!r} không phải 0/1")
+        elif h == "1" and not r["bieu_hien_thieu"].strip():
+            loi.append(f"{r['ma']}: hien_thieu = 1 nhưng bieu_hien_thieu trống")
+        lk = (r.get("lien_ket_thieu") or "").strip()
+        if lk and (lk not in MA or lk == r["ma"]):
+            loi.append(f"{r['ma']}: lien_ket_thieu {lk!r} không phải mã chất khác")
+        if h == "1" and any(x in r["bieu_hien_thieu"] for x in ("Nguồn không nêu", "Nguồn đã dùng không")):
+            loi.append(f"{r['ma']}: còn câu 'Nguồn không nêu…' trong phần hiện")
+    return loi
+
+
 def the_dinh_duong(conn, class_id):
     """Dữ liệu thẻ dinh dưỡng của một lớp theo thứ tự bảng `chat`. Lớp chưa có số liệu -> co_du_lieu False, chat []."""
     row = conn.execute("SELECT ten_viet, ma_so_vdd, co_du_lieu FROM lop WHERE class_id = ?", (class_id,)).fetchone()
@@ -183,8 +202,8 @@ def main(argv=None):
     ap.add_argument("--report", default=str(REPORT))
     ap.add_argument("--thay_the", default=str(THAY_THE), help="'' = không áp dụng data_meta/nutrition_thay_the.csv")
     ap.add_argument("--thay_the_log", default=str(LOG_THAY_THE), help="'' = không ghi log thay thế")
-    ap.add_argument("--thong_tin", default=None,
-                    help="data_meta/nutrient_info.csv ĐÃ được người dùng duyệt; không truyền thì bảng chat_thong_tin để trống")
+    ap.add_argument("--thong_tin", default=str(ROOT / "data_meta/nutrient_info.csv"),
+                    help="nutrient_info.csv (người dùng duyệt 2026-12-08); '' = để trống bảng chat_thong_tin")
     args = ap.parse_args(argv)
     fields, old_rows = read_rows(args.source)
     missing_cols = [c for c in COLUMNS if c not in fields]
@@ -249,8 +268,12 @@ def main(argv=None):
         lech = {r["ma"] for r in tt} ^ set(MA)
         if lech:
             raise SystemExit(f"{args.thong_tin}: mã chất không khớp bảng chat: {sorted(lech)}")
-        conn.executemany("INSERT INTO chat_thong_tin VALUES (?, ?, ?, ?, ?)",
-                         [(r["ma"], r["vai_tro"], r["bieu_hien_thieu"], r["nguon_url"], r["ngay_truy_cap"]) for r in tt])
+        loi = kiem_thong_tin(tt)
+        if loi:
+            raise SystemExit(f"{args.thong_tin}: " + "; ".join(loi))
+        conn.executemany("INSERT INTO chat_thong_tin VALUES (?, ?, ?, ?, ?, ?, ?)",
+                         [(r["ma"], r["vai_tro"], r["bieu_hien_thieu"], r["nguon_url"], r["ngay_truy_cap"],
+                           int(r.get("hien_thieu") or 1), r.get("lien_ket_thieu") or None) for r in tt])
     sha = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else "" for p in (args.source, args.raw)}
     conn.executemany("INSERT INTO thong_tin VALUES (?, ?)",
                      [("nguon_csv_sha256", sha[args.source]), ("nguon_raw_sha256", sha[args.raw]),

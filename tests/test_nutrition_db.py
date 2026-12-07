@@ -34,7 +34,7 @@ def run(tmp_path, rows, raw_txt=None):
         parse_main(["--raw_dir", str(d), "--out", str(raw)])
     db = tmp_path / "n.sqlite"
     res = main(["--source", str(src), "--raw", str(raw), "--out_csv", str(tmp_path / "n.csv"), "--out_db", str(db),
-                "--report", str(tmp_path / "r.md"), "--thay_the", ""])
+                "--report", str(tmp_path / "r.md"), "--thay_the", "", "--thong_tin", ""])
     return res, sqlite3.connect(db), (tmp_path / "r.md").read_text(encoding="utf-8")
 
 

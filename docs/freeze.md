@@ -1,6 +1,6 @@
 # Freeze mô hình chốt
 
-Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT**. Chưa chạy eval_test.py, chưa đọc test_ext. Sau khi duyệt, test_ext chỉ chạy **một lần** cho đúng bản này (quy tắc 5).
+Trạng thái: **ĐÃ DUYỆT** (người dùng, 2026-12-08). test_ext đã chạy **một lần** cho đúng bản này lúc 2026-12-08T00:11:06 (quy tắc 5; log `data_meta/test_runs.csv`, kết quả `docs/test_result.md`). Bản v1 không chỉnh gì thêm. Xem mục 8.
 
 ## 1. Định danh
 
@@ -69,3 +69,9 @@ Trễ CPU máy tính 1 luồng (trung vị): PyTorch 54.2 ms, .tflite 25.0 ms (c
 
 - T, t_cao, t_thap chọn trên dev_ext (182 ảnh trong phạm vi, 51 ảnh ngoài phạm vi / 19 nhóm), và dev_ext cũng dùng để chọn giữa baseline / B1 / B2 → mọi số dev_ext ở đây lạc quan. Số không thiên lệch: test_ext (Phần C), chạy một lần.
 - Theo docs/model_comparison.md mục 9: AUROC từ chối trên dev_ext của B1 = 0.731 (msp); khoảng một nửa ảnh ngoài phạm vi vẫn lọt vào "chấp nhận" hoặc "có thể là".
+
+## 8. Sau kiểm thử
+
+- Kết quả test_ext của v1 đã chốt (top-1 0,746); không chỉnh gì thêm cho model v1 (người dùng, 2026-12-08).
+- **Mở xem ảnh test_ext để phân tích lỗi: 2026-12-08 01:34:31 +0700** (`src/contact_sheet_loi.py`, người dùng cho phép). Chỉ đọc `predictions.csv` + `logits.npz` đã lưu, không chạy lại model. Kết quả: `runs/b1-aug-manh/test_ext/loi/` (28 contact sheet + `danh_sach.csv`).
+- Từ thời điểm trên, test_ext không còn là tập kiểm thử chưa nhìn thấy: **không dùng ảnh test_ext cho train hay chọn ngưỡng**, và **mọi mô hình sau v1 phải đánh giá trên một tập test mới** (không dùng test_ext để báo kết quả cuối).

@@ -1,6 +1,8 @@
-# Thông tin chất dinh dưỡng – bản chờ người dùng duyệt
+# Thông tin chất dinh dưỡng – bản đã duyệt
 
-Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô bảng nguồn ghi bên cạnh (không thêm ý). NIH ODS chặn truy cập tự động (Cloudflare yêu cầu JavaScript, HTTP 403) nên toàn bộ dùng MSD Manual (người dùng cho phép). Câu có "(not stated)" nghĩa là nguồn không nêu.
+**Người dùng duyệt 2026-12-08** (bản dịch OK) kèm 6 điểm sửa, đã áp dụng: (1) cột `hien_thieu` — chất bột đường, chất xơ ẩn mục "Biểu hiện khi thiếu" trong app; beta-caroten hiện "Xem mục Vitamin A" (cột `lien_ket_thieu` = `vit_a_rae`); không câu "Nguồn không nêu…" nào hiện trong app; (2) magie: thêm biểu hiện từ trang MSD Hypomagnesemia (Home); (3) kali: thay câu "Nguồn không nêu…" bằng câu nguyên nhân thường gặp từ trang MSD Hypokalemia (Home); natri: bỏ câu "Nguồn không nêu…"; (4) mangan: "Questionable" → "chưa được xác định rõ ở người"; (5) năng lượng, chất đạm: câu "Khi nặng…" rút thành "Khi kéo dài và nặng có thể ảnh hưởng tim, gan, thận"; (6) canxi: câu 99% đánh dấu là diễn giải. Hai trang Hypomagnesemia / Hypokalemia truy cập 2026-12-08 (Full Review Jun 2025).
+
+Truy cập 2026-12-06 (trừ hai trang trên). Mỗi câu tiếng Việt là bản dịch của câu/ô bảng nguồn ghi bên cạnh (không thêm ý). NIH ODS chặn truy cập tự động (Cloudflare yêu cầu JavaScript, HTTP 403) nên toàn bộ dùng MSD Manual (người dùng cho phép). Câu có "(not stated)" nghĩa là nguồn không nêu.
 
 ## Năng lượng (`nang_luong`)
 
@@ -19,7 +21,7 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
   _Nguồn:_ "Apathy and irritability are common. The patient is weak, and work capacity decreases. Cognition and sometimes consciousness are impaired." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
 - Hao mòn mỡ và cơ; da mỏng, khô, kém đàn hồi, nhợt, lạnh; tóc khô, dễ rụng, thưa; vết thương lâu lành.  
   _Nguồn:_ "Wasting of fat and muscle is common in all forms of PEU. / The skin becomes thin, dry, inelastic, pale, and cold. / The hair is dry and falls out easily, becoming sparse. / Wound healing is impaired." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
-- Khi nặng: tim nhỏ lại và cung lượng tim giảm, mạch chậm, huyết áp giảm, thân nhiệt giảm; có thể phù, thiếu máu, vàng da, chấm xuất huyết; có thể suy gan, thận hoặc tim.  
+- Khi kéo dài và nặng có thể ảnh hưởng tim, gan, thận. _(rút gọn theo yêu cầu người dùng 2026-12-08, cùng câu nguồn)_  
   _Nguồn:_ "With acute or chronic severe PEU, heart size and cardiac output decrease; pulse slows and blood pressure falls. / Body temperature falls... / Edema, anemia, jaundice, and petechiae can develop. / Liver, kidney, or heart failure may occur." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
 
 ## Chất đạm (`chat_dam`)
@@ -39,6 +41,8 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
   _Nguồn:_ "Wasting of fat and muscle is common in all forms of PEU. / The skin becomes thin, dry, inelastic, pale, and cold. / The hair is dry and falls out easily, becoming sparse. / Wound healing is impaired." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
 - Ở trẻ em, thể kwashiorkor có phù ở tay chân và quanh mắt do giảm albumin máu.  
   _Nguồn:_ "Kwashiorkor is characterized by peripheral and periorbital edema due to the decrease in serum albumin." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
+- Khi kéo dài và nặng có thể ảnh hưởng tim, gan, thận. _(thêm theo yêu cầu người dùng 2026-12-08, cùng câu nguồn với mục Năng lượng)_  
+  _Nguồn:_ "With acute or chronic severe PEU, heart size and cardiac output decrease; pulse slows and blood pressure falls. / Body temperature falls... / Edema, anemia, jaundice, and petechiae can develop. / Liver, kidney, or heart failure may occur." — [peu](https://www.msdmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu)
 
 ## Chất béo (`chat_beo`)
 
@@ -67,8 +71,7 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 **Biểu hiện khi thiếu**
 
-- Nguồn đã dùng không nêu biểu hiện thiếu riêng của chất bột đường.  
-  _Nguồn:_ "(not stated)" — [nut](https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition)
+- _(Không hiện trong app: `hien_thieu` = 0. Nguồn đã dùng không nêu biểu hiện thiếu riêng của chất bột đường.)_
 
 ## Chất xơ (`chat_xo`)
 
@@ -81,8 +84,7 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 **Biểu hiện khi thiếu**
 
-- Nguồn đã dùng không mô tả biểu hiện thiếu chất xơ.  
-  _Nguồn:_ "(not stated)" — [nut](https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition)
+- _(Không hiện trong app: `hien_thieu` = 0. Nguồn đã dùng không mô tả biểu hiện thiếu chất xơ.)_
 
 ## Vitamin A (RAE) (`vit_a_rae`)
 
@@ -107,8 +109,7 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 **Biểu hiện khi thiếu**
 
-- Nguồn không nêu biểu hiện thiếu riêng của beta-caroten; xem mục Vitamin A.  
-  _Nguồn:_ "(not stated)" — [vad](https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-deficiency)
+- Xem mục Vitamin A. _(liên kết sang `vit_a_rae`, cột `lien_ket_thieu`; không phải câu dịch)_
 
 ## Vitamin B6 (`vit_b6`)
 
@@ -193,8 +194,8 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 - Nồng độ kali máu quá thấp (hạ kali máu) có thể gây hậu quả nghiêm trọng, như nhịp tim bất thường.  
   _Nguồn:_ "(hypokalemia) can have serious consequences, such as an abnormal heart rhythm" — [k](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-potassium-s-role-in-the-body)
-- Nguồn không nêu ăn thiếu kali là nguyên nhân thường gặp; kali mất khỏi cơ thể chủ yếu qua nước tiểu.  
-  _Nguồn:_ "lost primarily in urine (cause from low intake: not stated)" — [k](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-potassium-s-role-in-the-body)
+- Kali máu thấp thường do nôn, tiêu chảy, rối loạn tuyến thượng thận hoặc dùng thuốc lợi tiểu.  
+  _Nguồn:_ "A low potassium level has many causes but usually results from vomiting, diarrhea, adrenal gland disorders, or use of diuretics." — [hk](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypokalemia-low-level-of-potassium-in-the-blood)
 
 ## Magie (`magie`)
 
@@ -207,8 +208,12 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 **Biểu hiện khi thiếu**
 
-- Nguồn đã dùng không nêu biểu hiện thiếu magie.  
-  _Nguồn:_ "(not stated on the overview page; links to a separate hypomagnesemia page)" — [mg](https://www.msdmanuals.com/home/kidney-disorders/electrolyte-balance/overview-of-magnesium-s-role-in-the-body)
+- Hạ magie máu có thể gây buồn nôn, nôn, buồn ngủ, yếu, thay đổi tính cách, co thắt cơ, run và chán ăn.  
+  _Nguồn:_ "Hypomagnesemia may cause nausea, vomiting, sleepiness, weakness, personality changes, muscle spasms, tremors, and loss of appetite." — [hm](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypomagnesemia-low-level-of-magnesium-in-the-blood)
+- Khi nặng, hạ magie máu có thể gây co giật, nhất là ở trẻ em.  
+  _Nguồn:_ "If severe, hypomagnesemia can cause seizures, especially in children." — [hm](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypomagnesemia-low-level-of-magnesium-in-the-blood)
+- Magie máu thường thấp do ăn uống quá ít (thường gặp nhất là do nhịn đói) hoặc do ruột không hấp thu chất dinh dưỡng bình thường.  
+  _Nguồn:_ "Usually, the magnesium level becomes low because people consume less (most often, because of starvation) or because the intestine cannot absorb nutrients normally" — [hm](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypomagnesemia-low-level-of-magnesium-in-the-blood)
 
 ## Sắt (`sat`)
 
@@ -230,8 +235,8 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 - Canxi cần cho sự hình thành xương và răng, co cơ, hoạt động bình thường của nhiều enzym, đông máu và nhịp tim bình thường.  
   _Nguồn:_ "Calcium is essential for the following: formation of bone and teeth; muscle contraction; normal functioning of many enzymes; blood clotting; normal heart rhythm" — [ca](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-calciums-role-in-the-body)
-- Khoảng 99% lượng canxi của cơ thể nằm trong xương.  
-  _Nguồn:_ "about 99% of body calcium is stored in bone (paraphrase on page)" — [ca](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-calciums-role-in-the-body)
+- Khoảng 99% lượng canxi của cơ thể nằm trong xương. **[DIỄN GIẢI — paraphrase, không phải câu nguyên văn của nguồn]**  
+  _Nguồn (diễn giải):_ "about 99% of body calcium is stored in bone (paraphrase on page)" — [ca](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-calciums-role-in-the-body)
 
 **Biểu hiện khi thiếu**
 
@@ -261,8 +266,8 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 **Biểu hiện khi thiếu**
 
-- Nguồn ghi biểu hiện thiếu mangan là “chưa chắc chắn”.  
-  _Nguồn:_ "Questionable" — [tra](https://www.msdmanuals.com/professional/multimedia/table/trace-minerals)
+- Biểu hiện thiếu mangan chưa được xác định rõ ở người.  
+  _Nguồn:_ "Questionable" (ô "Deficiency" của mangan trong bảng) — [tra](https://www.msdmanuals.com/professional/multimedia/table/trace-minerals)
 - Thiếu vi khoáng (trừ iod, sắt và kẽm) ít khi tự xảy ra ở người lớn ăn uống bình thường; trẻ nhũ nhi dễ bị hơn vì lớn nhanh và lượng ăn thay đổi.  
   _Nguồn:_ "Trace mineral deficiencies (except for iodine, iron, and zinc) do not often develop spontaneously in adults on ordinary diets; infants are more vulnerable because their growth is rapid and intake varies." — [mov](https://www.msdmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/overview-of-minerals)
 
@@ -293,8 +298,6 @@ Truy cập 2026-12-06. Mỗi câu tiếng Việt là bản dịch của câu/ô 
 
 - Nồng độ natri máu thấp (hạ natri máu) thường gặp hơn ở người cao tuổi và thường do cơ thể giữ quá nhiều nước, như trong suy tim hoặc bệnh gan; một số thuốc lợi tiểu cũng có thể gây ra.  
   _Nguồn:_ "A low sodium level in blood (hyponatremia) is more common among older adults. Hyponatremia usually results when the body retains too much fluid, as occurs in heart failure or liver disease. / ...certain types of diuretics..." — [na](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-sodium-s-role-in-the-body)
-- Nguồn không nêu ăn thiếu natri là nguyên nhân, và không liệt kê biểu hiện.  
-  _Nguồn:_ "(not stated)" — [na](https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-sodium-s-role-in-the-body)
 
 ## Nước (`nuoc`)
 

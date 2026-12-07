@@ -90,17 +90,42 @@ class _ChatScreenState extends State<ChatScreen> {
                   if (tt != null) ...[
                     The(child: _muc('Vai trò', tt.vaiTro, key: const Key('vai_tro'))),
                     const SizedBox(height: 14),
-                    The(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _muc('Biểu hiện khi thiếu', tt.bieuHienThieu, key: const Key('bieu_hien_thieu')),
-                          const SizedBox(height: 10),
-                          const Text(kLuuYBieuHienThieu, key: Key('luu_y_thieu'), style: Chu.nho),
-                        ],
+                    if (tt.hienThieu && tt.lienKetThieu != null) ...[
+                      The(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Biểu hiện khi thiếu', style: Chu.dam),
+                            const SizedBox(height: 6),
+                            InkWell(
+                              key: const Key('lien_ket_thieu'),
+                              onTap: () => moChat(context, s, tt.lienKetThieu!),
+                              child: Text(
+                                tt.bieuHienThieu,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Mau.xanh,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 14),
+                      const SizedBox(height: 14),
+                    ] else if (tt.hienThieu) ...[
+                      The(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _muc('Biểu hiện khi thiếu', tt.bieuHienThieu, key: const Key('bieu_hien_thieu')),
+                            const SizedBox(height: 10),
+                            const Text(kLuuYBieuHienThieu, key: Key('luu_y_thieu'), style: Chu.nho),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                    ],
                   ],
                   The(
                     child: Column(
