@@ -1,0 +1,142 @@
+Tên: Nhãn, tươi
+Mã số: 5035
+Năng lượng: 52 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,9	
+g
+2
+Chất bột đường
+12	
+g
+3
+Chất xơ
+1	
+g
+4
+Vit C
+58	
+mg
+5
+Canxi
+21	
+mg
+6
+Sắt
+0,4	
+mg
+7
+Natri
+25,5	
+mg
+8
+Kali
+257,1	
+mg
+9
+Kẽm
+0,2	
+mg
+10
+Nước
+86,3	
+g
+11
+Threonine
+34	
+mg
+12
+Isoleucine
+26	
+mg
+13
+Leucine
+54	
+mg
+14
+Lysine
+46	
+mg
+15
+Methionine
+13	
+mg
+16
+Phenylalanine
+30	
+mg
+17
+Tyrosine
+25	
+mg
+18
+Valine
+58	
+mg
+19
+Arginine
+35	
+mg
+20
+Histidine
+12	
+mg
+21
+Alanine
+157	
+mg
+22
+Axit Aspartic
+126	
+mg
+23
+Axit Glutamic
+209	
+mg
+24
+Glycine
+42	
+mg
+25
+Proline
+42	
+mg
+26
+Serine
+48	
+mg
+27
+Ash
+0,8	
+g
+28
+Magie
+10	
+mg
+29
+Photpho
+12	
+mg
+30
+Đồng
+0,1	
+mg
+31
+Mangan
+0,1	
+mg
+32
+Vitamin B1 (Thiamin)
+0,0	
+mg
+33
+Vitamin B2 (Riboflavin)
+0,1	
+mg
+34
+Vitamin B3 (Niacin)
+0,3	
+mg

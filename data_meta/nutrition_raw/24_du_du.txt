@@ -1,0 +1,242 @@
+Tên: Đu đủ chín, tươi
+Mã số: 5017
+Năng lượng: 38 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1	
+g
+2
+Chất béo (Fat)
+0,1	
+g
+3
+Chất bột đường
+8,1	
+g
+4
+Chất xơ
+0,6	
+g
+5
+Vit A-RAE
+55,7	
+mcg
+6
+ß-carotene
+265	
+mcg
+7
+Vit C
+54	
+mg
+8
+Canxi
+40	
+mg
+9
+Sắt
+2,6	
+mg
+10
+Natri
+4,3	
+mg
+11
+Kali
+220,5	
+mg
+12
+Kẽm
+0,1	
+mg
+13
+Nước
+90,1	
+g
+14
+Tryptophan
+8	
+mg
+15
+Threonine
+11	
+mg
+16
+Isoleucine
+8	
+mg
+17
+Leucine
+16	
+mg
+18
+Lysine
+25	
+mg
+19
+Methionine
+2	
+mg
+20
+Phenylalanine
+9	
+mg
+21
+Tyrosine
+5	
+mg
+22
+Valine
+10	
+mg
+23
+Arginine
+10	
+mg
+24
+Histidine
+5	
+mg
+25
+Alanine
+14	
+mg
+26
+Axit Aspartic
+49	
+mg
+27
+Axit Glutamic
+33	
+mg
+28
+Glycine
+18	
+mg
+29
+Proline
+10	
+mg
+30
+Serine
+15	
+mg
+31
+Axit béo bão hòa tổng số
+0,0	
+g
+32
+C16:0
+0,0	
+g
+33
+C18:0
+0	
+g
+34
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+35
+C16:1 c
+0,0	
+g
+36
+C18:1 c
+0,0	
+g
+37
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+38
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+39
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+40
+Sugars, total
+5,9	
+g
+41
+Ash
+0,6	
+g
+42
+Magie
+8	
+mg
+43
+Photpho
+32	
+mg
+44
+Đồng
+0,0	
+mg
+45
+Mangan
+0,8	
+mg
+46
+Selen
+0,6	
+mcg
+47
+Lycopene
+9,5	
+mcg
+48
+Lutein + zeaxanthin
+4	
+mcg
+49
+Carotene, alpha
+48	
+mcg
+50
+Cryptoxanthin, beta
+761	
+mcg
+51
+Vit E
+0,7	
+mg
+52
+Vitamin B1 (Thiamin)
+0,0	
+mg
+53
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+54
+Vitamin B3 (Niacin)
+0,4	
+mg
+55
+Vitamin B5 (axit pantothenic)
+0,2	
+mg
+56
+Vit B6
+0,0	
+mg
+57
+Folate tổng số
+38	
+mcg
+58
+Folate, food
+38	
+mcg
+59
+Vit K (phylloquinone)
+2,6	
+mcg

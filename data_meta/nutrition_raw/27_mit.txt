@@ -1,0 +1,142 @@
+Tên: Mít dai, tươi
+Mã số: 5028
+Năng lượng: 54 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,6	
+g
+2
+Chất béo (Fat)
+0,1	
+g
+3
+Chất bột đường
+12,4	
+g
+4
+Chất xơ
+1,2	
+g
+5
+Vit A-RAE
+15	
+mcg
+6
+ß-carotene
+180	
+mcg
+7
+Vit C
+5	
+mg
+8
+Canxi
+21	
+mg
+9
+Sắt
+0,4	
+mg
+10
+Natri
+2,5	
+mg
+11
+Kali
+367,5	
+mg
+12
+Kẽm
+0,6	
+mg
+13
+Nước
+85,4	
+g
+14
+Axit béo bão hòa tổng số
+0,0	
+g
+15
+C16:0
+0,0	
+g
+16
+C18:0
+0,0	
+g
+17
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+18
+C16:1 c
+0	
+g
+19
+C18:1 c
+0,0	
+g
+20
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+21
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+22
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+23
+Ash
+1,4	
+g
+24
+Magie
+37	
+mg
+25
+Photpho
+28	
+mg
+26
+Đồng
+0,1	
+mg
+27
+Mangan
+0,1	
+mg
+28
+Selen
+0,6	
+mcg
+29
+Vitamin B1 (Thiamin)
+0,0	
+mg
+30
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+31
+Vitamin B3 (Niacin)
+0,7	
+mg
+32
+Vit B6
+0,1	
+mg
+33
+Folate tổng số
+14	
+mcg
+34
+Folate, food
+14	
+mcg

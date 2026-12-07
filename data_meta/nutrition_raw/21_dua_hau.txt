@@ -1,0 +1,234 @@
+Tên: Dưa hấu, tươi
+Mã số: 5011
+Năng lượng: 18 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,2	
+g
+2
+Chất béo (Fat)
+0,2	
+g
+3
+Chất bột đường
+2,8	
+g
+4
+Chất xơ
+0,5	
+g
+5
+Vit A-RAE
+36,8	
+mcg
+6
+ß-carotene
+403	
+mcg
+7
+Vit C
+7	
+mg
+8
+Canxi
+8	
+mg
+9
+Sắt
+1	
+mg
+10
+Natri
+4,5	
+mg
+11
+Kali
+187,2	
+mg
+12
+Kẽm
+0,1	
+mg
+13
+Nước
+95,5	
+g
+14
+Tryptophan
+7	
+mg
+15
+Threonine
+28	
+mg
+16
+Isoleucine
+20	
+mg
+17
+Leucine
+18	
+mg
+18
+Lysine
+64	
+mg
+19
+Methionine
+6	
+mg
+20
+Cystine
+2	
+mg
+21
+Phenylalanine
+16	
+mg
+22
+Tyrosine
+12	
+mg
+23
+Valine
+16	
+mg
+24
+Arginine
+60	
+mg
+25
+Histidine
+6	
+mg
+26
+Alanine
+17	
+mg
+27
+Axit Aspartic
+40	
+mg
+28
+Axit Glutamic
+65	
+mg
+29
+Glycine
+10	
+mg
+30
+Proline
+25	
+mg
+31
+Serine
+16	
+mg
+32
+Axit béo bão hòa tổng số
+0,0	
+g
+33
+C16:0
+0,0	
+g
+34
+C18:0
+0,0	
+g
+35
+Axit béo không bão hòa đơn tổng số
+0,0	
+g
+36
+C18:1 c
+0,0	
+g
+37
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+38
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+39
+Sugars, total
+6,2	
+g
+40
+Ash
+0,3	
+g
+41
+Magie
+15	
+mg
+42
+Photpho
+13	
+mg
+43
+Đồng
+0,0	
+mg
+44
+Mangan
+0,0	
+mg
+45
+Selen
+0,4	
+mcg
+46
+Lycopene
+2.001	
+mcg
+47
+Lutein + zeaxanthin
+28	
+mcg
+48
+Cryptoxanthin, beta
+78	
+mcg
+49
+Vit E
+0,0	
+mg
+50
+Vitamin B1 (Thiamin)
+0,0	
+mg
+51
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+52
+Vitamin B3 (Niacin)
+0,2	
+mg
+53
+Vitamin B5 (axit pantothenic)
+0,2	
+mg
+54
+Vit B6
+0,0	
+mg
+55
+Folate tổng số
+3	
+mcg
+56
+Folate, food
+3	
+mcg
+57
+Vit K (phylloquinone)
+0,1	
+mcg

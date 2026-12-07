@@ -3,3 +3,228 @@ Mã số: 5055
 Năng lượng: 69 Kcal
 Ngày truy cập: 2026-11-14
 
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,6	
+g
+2
+Chất béo (Fat)
+0,3	
+g
+3
+Chất bột đường
+15,9	
+g
+4
+Vit A-RAE
+38,2	
+mcg
+5
+ß-carotene
+445	
+mcg
+6
+Vit C
+30	
+mg
+7
+Canxi
+10	
+mg
+8
+Sắt
+0,4	
+mg
+9
+Natri
+2,1	
+mg
+10
+Kali
+114,1	
+mg
+11
+Kẽm
+0,5	
+mg
+12
+Nước
+82,6	
+g
+13
+Tryptophan
+8	
+mg
+14
+Threonine
+19	
+mg
+15
+Isoleucine
+18	
+mg
+16
+Leucine
+31	
+mg
+17
+Lysine
+41	
+mg
+18
+Methionine
+5	
+mg
+19
+Phenylalanine
+17	
+mg
+20
+Tyrosine
+10	
+mg
+21
+Valine
+26	
+mg
+22
+Arginine
+19	
+mg
+23
+Histidine
+12	
+mg
+24
+Alanine
+51	
+mg
+25
+Axit Aspartic
+42	
+mg
+26
+Axit Glutamic
+60	
+mg
+27
+Glycine
+21	
+mg
+28
+Proline
+18	
+mg
+29
+Serine
+22	
+mg
+30
+Axit béo bão hòa tổng số
+0,0	
+g
+31
+C16:0
+0,0	
+g
+32
+C18:0
+0	
+g
+33
+Axit béo không bão hòa đơn tổng số
+0,1	
+g
+34
+C16:1 c
+0,0	
+g
+35
+C18:1 c
+0,0	
+g
+36
+Axit béo không bão hòa đa tổng số
+0,0	
+g
+37
+C 18:2, cis, n-6 (Linoleic Acid)
+0,0	
+g
+38
+C 18:3, cis, n-3 (Alpha-Linolenic Acid)
+0,0	
+g
+39
+Sugars, total
+14,8	
+g
+40
+Ash
+0,6	
+g
+41
+Magie
+9	
+mg
+42
+Photpho
+13	
+mg
+43
+Đồng
+0,1	
+mg
+44
+Mangan
+0,2	
+mg
+45
+Selen
+0,6	
+mcg
+46
+Carotene, alpha
+17	
+mcg
+47
+Cryptoxanthin, beta
+11	
+mcg
+48
+Vit E
+1,1	
+mg
+49
+Vitamin B1 (Thiamin)
+0,0	
+mg
+50
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+51
+Vitamin B3 (Niacin)
+0,3	
+mg
+52
+Vitamin B5 (axit pantothenic)
+0,1	
+mg
+53
+Vit B6
+0,1	
+mg
+54
+Folate tổng số
+14	
+mcg
+55
+Folate, food
+14	
+mcg
+56
+Vit K (phylloquinone)
+4,2	
+mcg

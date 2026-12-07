@@ -1,0 +1,50 @@
+Tên: Chôm chôm, tươi
+Mã số: 5004
+Năng lượng: 77 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+1,5	
+g
+2
+Chất bột đường
+17,7	
+g
+3
+Chất xơ
+1,3	
+g
+4
+Canxi
+27,8	
+mg
+5
+Sắt
+0,5	
+mg
+6
+Natri
+94	
+mg
+7
+Kali
+69	
+mg
+8
+Nước
+80,3	
+g
+9
+Ash
+0,5	
+g
+10
+Magie
+25	
+mg
+11
+Photpho
+15	
+mg

@@ -1,0 +1,90 @@
+Tên: Dứa ta, tươi
+Mã số: 5014
+Năng lượng: 32 Kcal
+Ngày truy cập: 2026-11-14
+
+STT	Thành phần dinh dưỡng (Nutrients)	Hàm lượng (Value)	Đơn vị (Unit)
+1
+Chất đạm
+0,8	
+g
+2
+Chất bột đường
+7,3	
+g
+3
+Chất xơ
+0,8	
+g
+4
+Vit A-RAE
+3,3	
+mcg
+5
+ß-carotene
+40	
+mcg
+6
+Vit C
+24	
+mg
+7
+Canxi
+15	
+mg
+8
+Sắt
+0,5	
+mg
+9
+Natri
+24,2	
+mg
+10
+Kali
+156,9	
+mg
+11
+Kẽm
+0,2	
+mg
+12
+Nước
+91,5	
+g
+13
+Ash
+0,4	
+g
+14
+Magie
+22	
+mg
+15
+Photpho
+17	
+mg
+16
+Đồng
+0,3	
+mg
+17
+Mangan
+0,1	
+mg
+18
+Selen
+0,5	
+mcg
+19
+Vitamin B1 (Thiamin)
+0,0	
+mg
+20
+Vitamin B2 (Riboflavin)
+0,0	
+mg
+21
+Vitamin B3 (Niacin)
+0,2	
+mg
