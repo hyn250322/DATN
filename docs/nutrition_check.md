@@ -197,6 +197,10 @@ Thành phần NULL không cộng (ghi ra). **Nhận xét từ số đo:** tổng
 | Magie (mg) | 15 (27) | 16 | khoai lang | 201 | 13.4× | đã thay (mục 5) |
 | Mangan (mg) | 0,2 (21) | 7 | bí đỏ | 16 | 80.0× | đã thay (mục 5) |
 
+Người dùng soát (2026-12-08): 2 giá trị đánh dấu "đã thay" xem mục 5; các giá trị còn lại giữ nguyên, hợp lý.
+
+- Rau muống (17): folat 194 mcg và vitamin K 482,9 mcg trùng khớp số liệu cải bó xôi (spinach) của USDA, nhiều khả năng nguồn mượn số liệu; độ lớn hợp lý với rau lá nên giữ nguyên.
+
 ## 4. Đối chiếu 10 lớp đợt 1 (data_meta/nutrition_source.csv, chép tay 2026-10-26) với tệp txt mới
 
 So số (bản cũ viết dấu chấm thập phân), mã số, tên trên trang. Ô trống bản cũ = "không có dòng này trên trang".

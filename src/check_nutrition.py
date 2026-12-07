@@ -35,6 +35,12 @@ TEN_CU = {"Năng lượng": "nang_luong", "Chất đạm": "chat_dam", "Chất b
 NGUONG_KCAL = 0.20
 NGUONG_TONG = 100.5  # 100 g + 0,5 g cho làm tròn từng thành phần
 BOI_TRUNG_VI = 10
+# Kết luận soát mục 3c (người dùng, nguyên văn ý): không sửa số.
+SOAT_3C_NGAY = "2026-12-08"
+SOAT_3C_GHI_CHU = [
+    "Rau muống (17): folat 194 mcg và vitamin K 482,9 mcg trùng khớp số liệu cải bó xôi (spinach) của USDA, nhiều khả năng "
+    "nguồn mượn số liệu; độ lớn hợp lý với rau lá nên giữ nguyên.",
+]
 
 
 def khong_dau(s):
@@ -182,6 +188,8 @@ def main(argv=None):
                          f"{cls.get(c)} | {fmt(x)} | {x / med:.1f}× | {'đã thay (mục 5)' if (c, m) in da_thay else ''} |")
     if not n_le:
         L.append("| — | | | | | không có | |")
+    L += ["", f"Người dùng soát ({SOAT_3C_NGAY}): 2 giá trị đánh dấu \"đã thay\" xem mục 5; các giá trị còn lại giữ nguyên, "
+          "hợp lý.", ""] + [f"- {x}" for x in SOAT_3C_GHI_CHU]
 
     # 4. Đối chiếu đợt 1
     with BATCH1.open(encoding="utf-8-sig") as f:
