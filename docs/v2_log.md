@@ -208,3 +208,21 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   Báo cáo docs/export_report_v2.md, docs/export_report_v2_dev_ext.md.
 - Viết docs/freeze_v2.md. Báo cáo test (src/phan_tich_test.bao_cao_md) tổng quát cho test_v2 + ghi chú; kiểm hồi quy:
   dựng lại báo cáo test_ext v1 từ JSON đã lưu khớp 173/173 dòng docs/test_result.md. pytest 130 passed.
+
+## 7. test_v2 (một lần mỗi model) và v2 trên test_ext (2026-12-09)
+
+- `eval_test.py --tap test_v2 --confirm-final`: v1 03:03:26 (thresholds.json), v2 03:04:21 (thresholds_v2.json); test_v2
+  kiểm khóa SHA-256 trước khi mở ảnh; log data_meta/test_runs.csv trạng thái `xong`. Chạy SAU khi đã áp quy tắc bước 5.
+- test_v2 (402 trong / 69 ngoài phạm vi, 19 nhóm): top-1 v1 0,8408 / v2 0,8781; (a)+(b) 81,6% / 80,6%;
+  OOS lọt 57,9% / 31,1%; AUROC msp 0,796 / 0,856.
+- Theo cặp (src/v2_so_sanh_dev.py --tap test_v2): top-1 +3,7 điểm [+0,5; +7,2]; (a)+(b) −1,0 [−4,7; +2,7];
+  OOS lọt −26,8 [−38,4; −14,7] (bootstrap nhóm). Không đổi lựa chọn (test_v2 không dùng để chọn).
+- v2 trên test_ext (03:06:01, `--ghi_chu "test_ext đã bị nhiễm sau khi xem ảnh lỗi, chỉ tham khảo."`): top-1 0,8338
+  (v1 chính thức 0,7456), (a)+(b) 72,3% (v1 74,1%), OOS lọt 31,1% (v1 45,9%). Báo cáo docs/test_ext_result_v2.md.
+
+## 8. Báo cáo, app
+
+- docs/test_v2_result.md (tổng hợp v1 vs v2, theo cặp, theo lớp, cặp dễ nhầm, mít/sầu riêng theo dạng);
+  docs/test_v2_result_v1.md, docs/test_v2_result_v2.md (báo cáo từng model).
+- Model chọn ở bước 5 là v1 → không tích hợp v2, không build APK 1.1.0; app giữ bản hiện tại 1.0.1 (model v1,
+  APK đã build trước đó).
