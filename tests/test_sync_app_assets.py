@@ -8,19 +8,21 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from sync_app_assets import sha256, sync  # noqa: E402
+from sync_app_assets import APP_MODEL_DIR, APP_THRESHOLDS, sha256, sync  # noqa: E402
+
+M = APP_MODEL_DIR
 
 
 def make(tmp_path, tep="m.tflite", sha=None):
-    (tmp_path / "model").mkdir()
+    (tmp_path / M).mkdir()
     (tmp_path / "data_meta").mkdir()
-    (tmp_path / "model/labels.csv").write_text("class_id,ten_viet\n", encoding="utf-8")
+    (tmp_path / M / "labels.csv").write_text("class_id,ten_viet\n", encoding="utf-8")
     (tmp_path / "data_meta/nutrition.sqlite").write_bytes(b"db")
     cfg = {}
     if tep:
-        (tmp_path / "model" / tep).write_bytes(b"model")
-        cfg = {"tep_mo_hinh": tep, "tep_sha256": sha or sha256(tmp_path / "model" / tep)}
-    (tmp_path / "model/model_config.json").write_text(json.dumps(cfg), encoding="utf-8")
+        (tmp_path / M / tep).write_bytes(b"model")
+        cfg = {"tep_mo_hinh": tep, "tep_sha256": sha or sha256(tmp_path / M / tep)}
+    (tmp_path / M / "model_config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
 
 def test_copies_model_and_removes_old_one(tmp_path):
@@ -48,16 +50,16 @@ def test_missing_model_needs_flag(tmp_path):
 
 def test_config_names_missing_file(tmp_path):
     make(tmp_path)
-    shutil.move(tmp_path / "model/m.tflite", tmp_path / "x")
+    shutil.move(tmp_path / M / "m.tflite", tmp_path / "x")
     with pytest.raises(SystemExit, match="thiếu"):
         sync(tmp_path)
 
 
 def _them_nguong(tmp_path, cfg_extra, th):
-    p = tmp_path / "model/model_config.json"
+    p = tmp_path / M / "model_config.json"
     cfg = json.loads(p.read_text(encoding="utf-8"))
     p.write_text(json.dumps({**cfg, **cfg_extra}), encoding="utf-8")
-    (tmp_path / "data_meta/thresholds.json").write_text(json.dumps(th), encoding="utf-8")
+    (tmp_path / APP_THRESHOLDS).write_text(json.dumps(th), encoding="utf-8")
 
 
 TH = {"temperature": 0.5753902475650094, "che_do_3_muc": {"t_cao": 0.9909754256877116, "t_thap": 0.7278133294702177}}
@@ -84,4 +86,16 @@ def test_nguong_lech_thresholds_thi_tu_choi(tmp_path, cfg_extra, msg):
 
 def test_config_that_khop_thresholds_that():
     from sync_app_assets import kiem_nguong
+    # v1 (docs/freeze.md) và model đang dùng trong app (APP_MODEL_DIR / APP_THRESHOLDS)
     kiem_nguong(json.loads((ROOT / "model/model_config.json").read_text(encoding="utf-8")), ROOT / "data_meta/thresholds.json")
+    kiem_nguong(json.loads((ROOT / M / "model_config.json").read_text(encoding="utf-8")), ROOT / APP_THRESHOLDS)
+
+
+def test_assets_app_dung_model_chon():
+    """app/assets/model phải đúng bản trong APP_MODEL_DIR (config, nhãn, .tflite cùng sha256)."""
+    cfg = json.loads((ROOT / M / "model_config.json").read_text(encoding="utf-8"))
+    a = ROOT / "app/assets/model"
+    assert sha256(a / "model_config.json") == sha256(ROOT / M / "model_config.json")
+    assert sha256(a / "labels.csv") == sha256(ROOT / M / "labels.csv")
+    assert sha256(a / cfg["tep_mo_hinh"]) == cfg["tep_sha256"]
+    assert [p.name for p in a.glob("*.tflite")] == [cfg["tep_mo_hinh"]]

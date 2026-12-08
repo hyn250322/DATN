@@ -7,6 +7,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Model dùng trong app. 2026-12-09: v2 (docs/freeze_v2.md mục 8, quyết định của người dùng sau khi xem test_v2).
+# v1: APP_MODEL_DIR = "model", APP_THRESHOLDS = "data_meta/thresholds.json" (docs/freeze.md).
+APP_MODEL_DIR = "model_v2"
+APP_THRESHOLDS = "data_meta/thresholds_v2.json"
 
 
 def sha256(path):
@@ -18,7 +22,7 @@ def sha256(path):
 
 
 def kiem_nguong(cfg, thresholds_path):
-    """T và t_cao/t_thap app dùng (model_config.json) phải đúng bằng data_meta/thresholds.json (nguồn chốt). Có
+    """T và t_cao/t_thap app dùng (model_config.json) phải đúng bằng tệp ngưỡng chốt của model (APP_THRESHOLDS). Có
     che_do_3_muc trong thresholds thì config phải có. Lệch thì SystemExit, không chép gì."""
     p = Path(thresholds_path)
     if not p.exists():
@@ -33,17 +37,18 @@ def kiem_nguong(cfg, thresholds_path):
             if a != b:
                 lech.append(f"che_do_3_muc.{k} {a} != {b}")
     if lech:
-        raise SystemExit("model_config.json lệch thresholds.json: " + "; ".join(lech))
+        raise SystemExit(f"model_config.json lệch {p.name}: " + "; ".join(lech))
 
 
-def sync(root=ROOT, allow_missing_model=False):
+def sync(root=ROOT, allow_missing_model=False, src_dir=APP_MODEL_DIR, thresholds=APP_THRESHOLDS):
     """Trả về danh sách tệp đã chép. Thiếu model hoặc sai sha thì SystemExit, không chép gì."""
     root = Path(root)
     model_dir, db_dir = root / "app/assets/model", root / "app/assets/db"
-    cfg = json.loads((root / "model/model_config.json").read_text(encoding="utf-8"))
+    src_d = root / src_dir
+    cfg = json.loads((src_d / "model_config.json").read_text(encoding="utf-8"))
     tep = cfg.get("tep_mo_hinh")
     if tep:
-        src = root / "model" / tep
+        src = src_d / tep
         if not src.exists():
             raise SystemExit(f"thiếu {src}")
         got = sha256(src)
@@ -51,13 +56,13 @@ def sync(root=ROOT, allow_missing_model=False):
             raise SystemExit(f"sha256 của {tep} là {got}, config ghi {cfg.get('tep_sha256')}")
     elif not allow_missing_model:
         raise SystemExit("model_config.json chưa có tep_mo_hinh: chưa giải nén ket_qua_export.zip?")
-    kiem_nguong(cfg, root / "data_meta/thresholds.json")
+    kiem_nguong(cfg, root / thresholds)
     model_dir.mkdir(parents=True, exist_ok=True)
     db_dir.mkdir(parents=True, exist_ok=True)
-    pairs = [(root / "model/model_config.json", model_dir), (root / "model/labels.csv", model_dir),
+    pairs = [(src_d / "model_config.json", model_dir), (src_d / "labels.csv", model_dir),
              (root / "data_meta/nutrition.sqlite", db_dir)]
     if tep:
-        pairs.append((root / "model" / tep, model_dir))
+        pairs.append((src_d / tep, model_dir))
         for old in model_dir.glob("*.tflite"):  # chỉ giữ đúng model trong config
             if old.name != tep:
                 old.unlink()

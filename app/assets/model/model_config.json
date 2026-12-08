@@ -1,11 +1,11 @@
 {
- "version": "1.0.0",
- "trang_thai": "CHỐT 2026-12-07 (b1-aug-manh)",
- "ghi_chu": "Model chốt (người dùng duyệt B1 2026-12-07; xem docs/freeze.md). T và ngưỡng chọn trên dev_ext (lạc quan; số không thiên lệch có sau test_ext). Chế độ mặc định: che_do_3_muc; nguong_lam_viec_tam (can_bang 2 mức) chỉ để tham khảo. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
- "nguon_run": "b1-aug-manh",
+ "version": "2.0.0",
+ "trang_thai": "CHỐT 2026-12-09 (v2-aug-manh-bo-sung), chọn sau khi xem test_v2",
+ "ghi_chu": "Model v2 dùng trong app 1.1.0 (docs/freeze_v2.md mục 8: quyết định sau khi xem test_v2). T và ngưỡng 3 mức chọn trên dev_ext theo đúng quy tắc v1. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
+ "nguon_run": "v2-aug-manh-bo-sung",
  "kien_truc": "mobilenetv3_large_100.ra_in1k",
  "checkpoint_epoch": 15,
- "checkpoint_sha256": "ce1e066f4a06f516689c5377940adadd3a733db6bd71105ed0fe794bd8b73c8e",
+ "checkpoint_sha256": "d8b926ce39aebc4a978a2e44917b982e45f9ed2e588ace2dd044f7d1660f31b8",
  "img_size": 224,
  "resize_canh_ngan": 256,
  "crop": "center",
@@ -61,23 +61,23 @@
   "29",
   "30"
  ],
- "nhiet_do_T": 0.5753902475650094,
+ "nhiet_do_T": 0.609796371769193,
  "diem_tu_choi": "msp",
  "cach_tinh_diem": "softmax(logits / nhiet_do_T), lấy giá trị lớn nhất; từ chối nếu < nguong_lam_viec_tam.gia_tri",
  "nguong_lam_viec_tam": {
   "ten": "can_bang",
-  "gia_tri": 0.9706864622622904,
-  "nguon": "data_meta/thresholds.json",
-  "pham_vi_do": "runs/b1-aug-manh/dev_ext/summary.json (ba_muc, nguong.msp)"
+  "gia_tri": 0.9805342768825652,
+  "nguon": "data_meta/thresholds_v2.json",
+  "pham_vi_do": "runs/v2-aug-manh-bo-sung/dev_ext/summary.json (ba_muc, nguong.msp)"
  },
  "che_do_3_muc": {
-  "t_cao": 0.9909754256877116,
-  "t_thap": 0.7278133294702177,
+  "t_cao": 0.9927839854064561,
+  "t_thap": 0.8597313822648258,
   "quy_tac_hien_thi": "msp >= t_cao -> chấp nhận (hiện top-1); t_thap <= msp < t_cao -> 'có thể là' (hiện top-3); msp < t_thap -> từ chối",
-  "nguon": "data_meta/thresholds.json"
+  "nguon": "data_meta/thresholds_v2.json"
  },
- "tep_mo_hinh": "b1-aug-manh_fp32.tflite",
- "tep_sha256": "a39ffd5968b0d95ff517a72a273c123f645a5947bcc18951df191571d2eebc95",
+ "tep_mo_hinh": "v2-aug-manh-bo-sung_fp32.tflite",
+ "tep_sha256": "6d473b30de89af8b75ecf17293df9002f6f1e46a9f626523404cb1f89cf79ab1",
  "tep_dinh_dang": "litert",
  "cong_cu_xuat": "litert-torch 0.10.0"
 }

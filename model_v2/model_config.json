@@ -1,7 +1,7 @@
 {
  "version": "2.0.0",
- "trang_thai": "v2 đóng băng 2026-12-09 (v2-aug-manh-bo-sung); KHÔNG dùng trong app: quy tắc bước 5 giữ v1 (docs/v2_log.md)",
- "ghi_chu": "Model v2 (docs/freeze_v2.md). T và ngưỡng 3 mức chọn trên dev_ext theo đúng quy tắc v1 (lạc quan; số không thiên lệch trên test_v2). Mọi thông số tiền xử lý trong app phải đọc từ file này.",
+ "trang_thai": "CHỐT 2026-12-09 (v2-aug-manh-bo-sung), chọn sau khi xem test_v2",
+ "ghi_chu": "Model v2 dùng trong app 1.1.0 (docs/freeze_v2.md mục 8: quyết định sau khi xem test_v2). T và ngưỡng 3 mức chọn trên dev_ext theo đúng quy tắc v1. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
  "nguon_run": "v2-aug-manh-bo-sung",
  "kien_truc": "mobilenetv3_large_100.ra_in1k",
  "checkpoint_epoch": 15,

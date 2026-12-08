@@ -75,3 +75,33 @@ Không tích hợp v2 (quy tắc bước 5 giữ v1). App giữ nguyên bản hi
 - T, t_cao, t_thap chọn trên dev_ext (182 ảnh trong phạm vi, 51 ảnh ngoài phạm vi / 19 nhóm) → số dev_ext lạc quan. Số không thiên lệch: test_v2, chạy một lần (docs/test_v2_result.md).
 - Ràng buộc OOS lọt ≤ 50% đẩy t_thap của v2 lên 0,860 (v1 0,728) nên tỉ lệ từ chối ảnh trong phạm vi cao hơn v1 (24,7% so với 17,6%) dù top-1 cao hơn.
 - Từ chối ảnh ngoài phạm vi vẫn yếu (AUROC msp dev_ext 0,726, v1 0,731).
+
+## 8. Quyết định sau kiểm thử (người dùng, 2026-12-09, SAU KHI đã xem kết quả test_v2)
+
+Nguyên văn quyết định của người dùng:
+
+> Quyết định MỚI (sau khi đã biết kết quả test_v2): dùng v2 cho app. Lý do: quy tắc chọn đặt trước chỉ xét top-1 và (a)+(b) trên dev_ext, bỏ sót tiêu chí từ chối ảnh ngoài phạm vi (v1 lọt 57,9% trên test_v2, vượt trần 50%); v2 hơn v1 có ý nghĩa thống kê về top-1 (+3,7 [+0,5; +7,2]) và ảnh ngoài phạm vi lọt (−26,8 [−38,4; −14,7]), (a)+(b) tương đương.
+
+- Đây là quyết định đưa ra **sau khi đã xem kết quả test_v2**, không theo quy tắc chọn chốt trước (v2_log mục 5).
+  Quy tắc cũ và kết quả áp quy tắc cũ (giữ v1) giữ nguyên trong nhật ký; không sửa số liệu nào.
+- Hệ quả cho báo cáo: vì test_v2 đã góp phần vào việc chọn model cho app, số test_v2 của v2 không còn là ước lượng
+  hoàn toàn độc lập với quá trình chọn (đã chọn giữa 2 model dựa trên test_v2). Ngưỡng T/t_cao/t_thap của v2 vẫn chọn
+  trên dev_ext, không chỉnh theo test_v2.
+- Không chạy thêm đánh giá nào trên test_v2 hoặc test_ext; không train thêm.
+
+### Tích hợp v2 vào app 1.1.0 (2026-12-09)
+
+- `model_v2/model_config.json` sinh lại (make_model_config, cùng checkpoint) chỉ đổi `trang_thai`, `ghi_chu`
+  (bản trước ghi "KHÔNG dùng trong app"); mọi trường số giữ nguyên. SHA-256 mới
+  `26fca4558b295dcdffc116e70d23d9743fd5e4c153ea035d10d65ed29c759e8a` (mục 1 giữ SHA bản trước, `1e400bf7…`).
+- `src/sync_app_assets.py`: APP_MODEL_DIR = model_v2, APP_THRESHOLDS = data_meta/thresholds_v2.json (kiểm T, t_cao,
+  t_thap của config bằng đúng thresholds_v2.json trước khi chép). `app/assets/model/`: `v2-aug-manh-bo-sung_fp32.tflite`
+  (`6d473b30…`), `model_config.json` (`26fca455…`), `labels.csv` (`069e45f7…`). Mục 6 ở trên ("Không tích hợp v2") là
+  trạng thái trước quyết định này.
+- Fixture Dart `app/test/fixtures/ba_muc_dev_ext.json` sinh lại từ logits dev_ext của v2 (src/xuat_fixture_ba_muc.py):
+  logic 3 mức Dart khớp Python 233/233 ảnh (mức, top-3, MSP); đếm mức nhan 76 / coTheLa 86 / tuChoi 71.
+- App: versionName 1.1.0 (versionCode 3); trang Giới thiệu thêm thẻ "Phiên bản" (app 1.1.0, model 2.0.0
+  (v2-aug-manh-bo-sung) + trạng thái). pytest 131 passed; flutter analyze không lỗi; flutter test 141 passed.
+- APK release `app/build/app/outputs/flutter-apk/app-release.apk` (55 243 634 byte, SHA-256 `18e868ab…`), model
+  trong APK đúng SHA-256 trên. Cài qua adb lên Xiaomi (versionName 1.1.0), mở app không lỗi FATAL. Chưa đo lại
+  trên điện thoại như docs/device_check_report.md (v1).

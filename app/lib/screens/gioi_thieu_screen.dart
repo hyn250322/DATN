@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/cai_dat.dart';
+import '../core/model_config.dart';
 import '../main.dart';
 import '../ui/sao_nguon.dart';
 import '../ui/loi_luu_y.dart';
@@ -31,6 +32,13 @@ class NoiDungLuuY extends StatelessWidget {
     ],
   );
 }
+
+/// Phiên bản ứng dụng; phải trùng versionName trong pubspec.yaml (test/gioi_thieu_test.dart kiểm).
+const kPhienBanApp = '1.1.0';
+
+/// Dòng phiên bản trên trang Giới thiệu: app + model (version, nguon_run trong model_config.json).
+String phienBanText(ModelConfig c) =>
+    'Ứng dụng $kPhienBanApp\nModel ${c.version}${c.nguonRun == null ? '' : ' (${c.nguonRun})'}: ${c.trangThai}';
 
 /// Màn "Giới thiệu" (mở từ nút ⓘ ở trang chủ).
 class GioiThieuScreen extends StatelessWidget {
@@ -69,6 +77,23 @@ class GioiThieuScreen extends StatelessWidget {
                 Text(kNguonThayThe, key: Key('nguon_thay_the'), style: TextStyle(fontSize: 15, height: 1.35)),
                 SizedBox(height: 6),
                 Text('Các ô này có dấu *; chạm vào để xem nguồn.', style: TextStyle(fontSize: 13, color: Mau.chuPhu)),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+          child: The(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Phiên bản', key: Key('phien_ban_tieu_de'), style: Chu.dam),
+                const SizedBox(height: 10),
+                Text(
+                  phienBanText(services.config),
+                  key: const Key('phien_ban'),
+                  style: const TextStyle(fontSize: 15, height: 1.35),
+                ),
               ],
             ),
           ),

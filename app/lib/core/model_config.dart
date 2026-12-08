@@ -30,6 +30,7 @@ class ModelConfig {
   ModelConfig._({
     required this.version,
     required this.trangThai,
+    required this.nguonRun,
     required this.tepMoHinh,
     required this.preprocess,
     required this.temperature,
@@ -42,6 +43,9 @@ class ModelConfig {
 
   final String version;
   final String trangThai;
+
+  /// Tên run huấn luyện của model (nguon_run), vd. v2-aug-manh-bo-sung; null nếu config không ghi.
+  final String? nguonRun;
 
   /// Tên tệp model trong assets/model; null khi chưa xuất model.
   final String? tepMoHinh;
@@ -149,6 +153,8 @@ class ModelConfig {
         err.add('thu_tu_lop khác labels.csv');
       }
     }
+    final nguonRun = root['nguon_run'];
+    if (nguonRun != null && nguonRun is! String) err.add('nguon_run: cần chuỗi');
     final tep = root['tep_mo_hinh'];
     if (tep != null && (tep is! String || tep.isEmpty || tep.contains('/') || tep.contains('\\'))) {
       err.add('tep_mo_hinh: cần tên tệp');
@@ -158,6 +164,7 @@ class ModelConfig {
     return ModelConfig._(
       version: version!,
       trangThai: trangThai!,
+      nguonRun: nguonRun as String?,
       tepMoHinh: tep as String?,
       preprocess: PreprocessSpec(
         imgSize: img!,
