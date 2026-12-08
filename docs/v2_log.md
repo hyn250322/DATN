@@ -131,13 +131,57 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   Lớp yếu (trần 150): khoai tây 79, tỏi 89, bí đỏ 114, ớt 150, bầu 27, củ cải trắng 3, sầu riêng 78 — chỉ ớt đạt mục tiêu
   100–150; các lớp còn lại thiếu vì ứng viên phần lớn là ảnh hoa/lá/món nấu. Lớp thường: 0–50 (mục tiêu 30–50).
 
-## 3. Train v2 trên Kaggle (đang làm)
+## 3. Train v2 trên Kaggle
 
 - 2026-12-09 00:16 đẩy phiên bản mới dataset datn-code (train.py --extra_csv, v2_train_extra.csv); ≈ 00:55 tạo dataset
   Private datn-v2-extra (1216 ảnh ok + v2_train_extra.csv; 428 MB; trạng thái ready, có wikimedia/ và inaturalist/).
 - 01:01 push kernel datn-b-v2-aug-manh-bo-sung (cấu hình B1: mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0.1,
   15 epoch, patience 4, seed 42; train = train cũ + ảnh bổ sung; val_sạch như cũ; T4).
 - 01:01–01:24 kernel ở QUEUED > 20 phút → dừng, nhờ người dùng bấm chạy trên web (theo quy tắc prompt).
+
+- 01:36 người dùng bấm chạy trên web → RUNNING; 02:43 COMPLETE (phiên bản 2 của kernel). Tải
+  runs/_kaggle_out/v2-aug-manh-bo-sung/v2/ket_qua_v2-aug-manh-bo-sung.zip, giải nén vào runs/v2-aug-manh-bo-sung/.
+- Log: `train=26072 val=6210 cap=800 ... bo_sung_v2=1216` (đủ 1216 ảnh bổ sung được nạp); n_train mỗi epoch 20084
+  (v1: 19524; cap 800/lớp/epoch nên chỉ lớp dưới cap mới tăng). 15/15 epoch, best = epoch 15 (như v1, có thể chưa
+  hội tụ hẳn). Thời gian kernel 4073 s (≈ 68 phút, T4).
+- val_sạch (n 5007): top-1 0,9784 (v1 0,9780), top-3 0,9936 (v1 0,9940), macro-F1 0,9762 (v1 0,9773).
+  val đầy đủ top-1 0,9826 (v1 0,9823).
+
+## 4. Hiệu chỉnh T, ngưỡng 3 mức, đánh giá dev_ext (2026-12-09)
+
+- `python -I src/eval_dev_ext.py --run_dir runs/v2-aug-manh-bo-sung --device cpu` (OMP_NUM_THREADS=1), cùng mã và quy
+  tắc như v1: T khớp trên toàn val_sạch; t_cao/t_thap theo ba_muc (OOS chấp nhận thẳng ≤ 15%, OOS lọt ≤ 50% trọng số
+  nhóm, tối đa (a)+(b)), chọn trên CHÍNH dev_ext → số lạc quan.
+- v2: T = 0,6098 (v1 0,5754); t_cao = 0,99278 (v1 0,99098); t_thap = 0,85973 (v1 0,72781).
+  Ghi data_meta/thresholds_v2.json (cùng cấu trúc thresholds.json).
+- dev_ext trong phạm vi (n 182):
+
+  | chỉ số | v1 b1-aug-manh | v2 v2-aug-manh-bo-sung |
+  |---|---|---|
+  | top-1 | 0,7967 | 0,8352 |
+  | top-3 | 0,9121 | 0,9286 |
+  | macro-F1 | 0,7758 | 0,8309 |
+  | ECE sau T / NLL sau T | 0,092 / 0,835 | 0,071 / 0,639 |
+  | AUROC msp (OOS) | 0,7310 | 0,7264 |
+  | (a) chấp nhận đúng | 36,8% | 39,0% |
+  | chấp nhận sai | 0,5% | 0,0% |
+  | (b) có thể là, đúng trong top-3 | 41,8% | 35,7% |
+  | có thể là, không trong top-3 | 3,3% | 0,5% |
+  | (c) từ chối | 17,6% | 24,7% |
+  | **(a)+(b)** | **78,57%** | **74,73%** |
+  | OOS chấp nhận / có thể là / từ chối (trọng số nhóm; số ảnh) | 13,6% (6) / 36,4% (22) / 50,0% (23) | 9,2% (5) / 39,0% (20) / 51,8% (26) |
+
+- So theo cặp (src/v2_so_sanh_dev.py, runs/v2-aug-manh-bo-sung/dev_ext/so_cap_v1.json; bootstrap 2000, rng 42; tính
+  lại từ logits khớp summary): top-1 v2 − v1 = +3,8 điểm % [−1,1; +8,8] (chỉ v1 đúng 8, chỉ v2 đúng 15);
+  (a)+(b) v2 − v1 = −3,8 điểm % [−9,9; +2,2] (chỉ v1 đạt 20, chỉ v2 đạt 13). Cả hai CI chứa 0.
+- Vì sao (a)+(b) giảm dù top-1 tăng: ràng buộc OOS lọt ≤ 50% buộc t_thap của v2 lên 0,860 (v1 0,728) → nhiều ảnh
+  trong phạm vi bị từ chối hơn (24,7% so với 17,6%). Đây là hệ quả của quy tắc chọn ngưỡng trên 51 ảnh / 19 nhóm OOS,
+  không chỉnh lại quy tắc.
+- Cặp dễ nhầm (tỉ lệ nhầm trong nhóm, dev_ext): bông cải xanh–súp lơ 0/10 (v1 0/10); bầu–dưa leo 0/13 (v1 1/13);
+  chôm chôm–vải 0/15 (v1 0/15); mít–sầu riêng 1/17 (v1 1/17); nhãn–vải 0/14 (v1 0/14). Bầu vẫn yếu: 2/8 đúng
+  (6/8 đoán ra ngoài nhóm, nhiều nhất bầu → bí đỏ 2). Nhãn 3/6 (nhãn → khoai tây 2).
+- Mít/sầu riêng theo dạng ảnh (v2; v1 trong ngoặc): mít nguyên quả 2/3 (2/3), mít múi 4/5 (5/5), sầu riêng nguyên quả
+  6/6 (5/6), sầu riêng múi 2/3 (1/3).
 
 ## 5. Quy tắc chọn model cho app (CHỐT 2026-12-09 01:40, TRƯỚC khi có bất kỳ số nào của v2 và trước test_v2)
 
@@ -146,3 +190,7 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   (v1: data_meta/thresholds.json — top-1 0,797, (a)+(b) 78,6%; v2: data_meta/thresholds_v2.json, cùng quy tắc chọn).
 - Chọn v2 nếu top-1(v2) ≥ top-1(v1) VÀ (a)+(b)(v2) ≥ (a)+(b)(v1); ngược lại giữ v1. So sánh trên số chưa làm tròn.
 - test_v2 KHÔNG dùng để chọn: chạy một lần cho cả hai model sau khi đã chốt lựa chọn, chỉ để báo cáo.
+- **Kết quả áp quy tắc (2026-12-09 ≈ 03:00):** top-1 v2 0,835165 ≥ v1 0,796703 (đạt) NHƯNG (a)+(b) v2 0,747253 <
+  v1 0,785714 (không đạt) → **giữ v1 cho app**. App không đổi (giữ bản hiện tại 1.0.1; prompt ghi "giữ app 1.0.0",
+  bản 1.0.1 chỉ khác 1.0.0 ở nội dung nutrient_info, cùng model v1). Không tích hợp v2, không build APK 1.1.0.
+- Vẫn làm bước 6 (export + freeze_v2.md) và bước 7 (test_v2 cho cả hai model) như prompt để báo cáo.
