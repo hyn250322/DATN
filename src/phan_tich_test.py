@@ -183,8 +183,11 @@ def _ci(c):
 
 
 def bao_cao_md(t, d, v, meta, cm_md):
-    """t: kết quả test_ext, d: dev_ext (cùng mã, cùng ngưỡng), v: val_sạch (so_sanh_val_sach), meta: thông tin lần chạy."""
+    """t: kết quả tập kiểm thử (test_ext / test_v2), d: dev_ext (cùng mã, cùng ngưỡng), v: val_sạch (so_sanh_val_sach),
+    meta: thông tin lần chạy; khóa tùy chọn tap (mặc định test_ext), tep_nguong, freeze, ghi_chu (dòng in đậm đầu báo cáo,
+    vd. test_ext đã nhiễm)."""
     bt, bd, bv = t["ba_muc"], d["ba_muc"], v["ba_muc"]
+    tap = meta.get("tap", "test_ext")
     L = [f"# Kết quả kiểm thử cuối trên test_ext — {meta['run']}", "",
          f"Chạy **một lần** lúc {meta['thoi_gian']} bằng `src/eval_test.py --tap test_ext --confirm-final` "
          f"(log: data_meta/test_runs.csv). Checkpoint SHA-256 `{meta['sha']}` (như docs/freeze.md). Không chỉnh gì sau lần chạy: "
@@ -192,9 +195,13 @@ def bao_cao_md(t, d, v, meta, cm_md):
          f"Logits lưu tại `runs/{meta['run']}/test_ext/logits.npz` (SHA-256 `{meta['logits_sha'][:16]}…`); mọi số dưới đây "
          "tính lại được từ tệp đó bằng `--tu_logits`, không cần đọc lại ảnh.", "",
          f"test_ext: {t['n']['trong_pham_vi']} ảnh trong phạm vi (30 lớp) + {t['n']['ngoai_pham_vi']} ảnh ngoài phạm vi "
-         f"({t['n']['nhom_ngoai_pham_vi']} nhóm), ảnh công khai Wikimedia / iNaturalist chia theo tác giả, không trùng "
-         "nhóm với dev_ext (data_meta/external_split.csv, SHA-256 b71cb9d6…). **Không phải ảnh tự chụp** (tập test tự chụp "
-         "theo quy tắc 4 là phần riêng). Bootstrap: percentile, 2000 lần lấy lại ảnh, seed 42.", "",
+         f"({t['n']['nhom_ngoai_pham_vi']} nhóm), " + (
+             "ảnh công khai Wikimedia / iNaturalist chia theo tác giả, không trùng nhóm với dev_ext "
+             "(data_meta/external_split.csv, SHA-256 b71cb9d6…)" if tap == "test_ext" else
+             "ảnh công khai Open Images V7 + Openverse/Flickr (CC), tác giả không có trong mọi tập khác, lọc trùng "
+             "pHash/cosine với mọi tập, duyệt tay; khóa docs/test_v2_lock.md (SHA-256 f3bf724a…)")
+         + ". **Không phải ảnh tự chụp** (tập test tự chụp theo quy tắc 4 là phần riêng). Bootstrap: percentile, 2000 lần "
+         "lấy lại ảnh, seed 42.", "",
          "## 1. So sánh test_ext / dev_ext / val_sạch", "",
          "dev_ext đã dùng để chọn mô hình, T và ngưỡng → số dev_ext lạc quan; val_sạch cùng nguồn với train và T khớp trên "
          "chính val_sạch → lạc quan hơn nữa. test_ext là con số không thiên lệch duy nhất.", "",
@@ -248,7 +255,7 @@ def bao_cao_md(t, d, v, meta, cm_md):
         x = t["tu_choi"][k]
         L.append(f"| {k} | {_f(x['auroc'], 4)} | {_f(x['auroc_gan'], 4)} / {_f(x['auroc_xa'], 4)} | {_p(x['fpr_at_tpr95'])} |")
     a, o = bt["trong_pham_vi"], bt["ngoai_pham_vi"]
-    L += ["", "## 4. Chế độ 3 mức trên test_ext (ngưỡng cố định từ thresholds.json)", "",
+    L += ["", f"## 4. Chế độ 3 mức trên test_ext (ngưỡng cố định từ {Path(meta.get('tep_nguong', 'thresholds.json')).name})", "",
           f"Trong phạm vi ({a['n']} ảnh): (a) nhận đúng {_p(a['a_nhan_dung'])} ({a['so_anh']['a']}), (a') nhận sai "
           f"{_p(a['a2_nhan_sai'])} ({a['so_anh']['a2']}), (b) có thể là + đúng trong top-3 {_p(a['b_co_the_la_dung_trong_top3'])} "
           f"({a['so_anh']['b']}), (b') có thể là + không trong top-3 {_p(a['b2_co_the_la_khong_trong_top3'])} ({a['so_anh']['b2']}), "
@@ -259,4 +266,13 @@ def bao_cao_md(t, d, v, meta, cm_md):
           "dev_ext là nhận thẳng ≤ 15%, lọt (nhận + có thể là) ≤ 50%; trên test_ext đây là số đo, không được chỉnh lại.", "",
           "## 5. Tệp", "", f"runs/{meta['run']}/test_ext/: logits.npz, rows.csv, metrics.json, per_class.csv, confusion_matrix.csv, "
           "confusable.md, predictions.csv, so_sanh.json."]
+    if meta.get("tep_nguong"):
+        L = [l.replace("data_meta/thresholds.json", meta["tep_nguong"]) for l in L]
+    if meta.get("freeze"):
+        L = [l.replace("(như docs/freeze.md)", f"(như {meta['freeze']})") for l in L]
+    if meta.get("ghi_chu"):
+        L = [l.replace("test_ext là con số không thiên lệch duy nhất.", meta["ghi_chu"]) for l in L]
+        L[1:1] = ["", f"**{meta['ghi_chu']}**"]
+    if tap != "test_ext":
+        L = [l.replace("test_ext", tap) for l in L]
     return L

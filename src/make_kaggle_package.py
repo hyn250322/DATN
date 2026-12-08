@@ -33,9 +33,11 @@ def main():
     (OUT / "src").mkdir(parents=True)
     (OUT / "data_meta").mkdir()
     (OUT / "model").mkdir()
+    (OUT / "model_v2").mkdir()
     files = [(p, OUT / "src" / p.name) for p in sorted((ROOT / "src").glob("*.py"))]
     files += [(ROOT / "data_meta" / n, OUT / "data_meta" / n) for n in DATA_META]
     files += [(ROOT / "model" / n, OUT / "model" / n) for n in ("model_config.json", "labels.csv")]
+    files += [(ROOT / "model_v2" / n, OUT / "model_v2" / n) for n in ("model_config.json", "labels.csv")]  # v2
     files += [(ROOT / "requirements.txt", OUT / "requirements.txt")]
     for src, dst in files:
         if forbidden(src.relative_to(ROOT)):

@@ -93,6 +93,8 @@ def main(argv=None):
     ap.add_argument("--report", default=str(ROOT / "docs/test_result.md"))
     ap.add_argument("--meta", default=None, help="mặc định data_meta/own_metadata.csv")
     ap.add_argument("--test_runs", default=str(TEST_RUNS))
+    ap.add_argument("--freeze", default="docs/freeze.md", help="tệp freeze của model (v2: docs/freeze_v2.md), ghi vào báo cáo")
+    ap.add_argument("--ghi_chu", default=None, help="dòng ghi chú in đậm đầu báo cáo (vd. test_ext đã nhiễm, chỉ tham khảo)")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--confirm-final", dest="confirm_final", action="store_true",
                     help="xác nhận đây là lần chạy test DUY NHẤT cho bản mô hình đã chốt")
@@ -297,7 +299,9 @@ def run_test_ext(args):
     (out / "so_sanh.json").write_text(json.dumps({"dev_ext": dres, "val_sach": vres}, ensure_ascii=False, indent=1),
                                       encoding="utf-8")
     cm_md = (out / "confusable.md").read_text(encoding="utf-8").splitlines()
-    meta = {"run": run_dir.name, "thoi_gian": entry["thoi_gian"], "sha": sha, "logits_sha": file_sha256(out / "logits.npz")}
+    meta = {"run": run_dir.name, "thoi_gian": entry["thoi_gian"], "sha": sha, "logits_sha": file_sha256(out / "logits.npz"),
+            "tap": tap, "tep_nguong": Path(args.thresholds).resolve().relative_to(ROOT).as_posix(),
+            "freeze": args.freeze, "ghi_chu": args.ghi_chu}
     Path(args.report).write_text("\n".join(pt.bao_cao_md(res, dres, vres, meta, cm_md)) + "\n", encoding="utf-8")
     if not args.tu_logits:
         entry["trang_thai"] = "xong"

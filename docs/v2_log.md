@@ -194,3 +194,17 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   v1 0,785714 (không đạt) → **giữ v1 cho app**. App không đổi (giữ bản hiện tại 1.0.1; prompt ghi "giữ app 1.0.0",
   bản 1.0.1 chỉ khác 1.0.0 ở nội dung nutrient_info, cùng model v1). Không tích hợp v2, không build APK 1.1.0.
 - Vẫn làm bước 6 (export + freeze_v2.md) và bước 7 (test_v2 cho cả hai model) như prompt để báo cáo.
+
+## 6. Export LiteRT v2, verify, freeze_v2.md (2026-12-09)
+
+- Cấu hình riêng `model_v2/` (không đụng `model/` của v1): `src/make_model_config.py` thêm `--thresholds`, `--out_dir`
+  (mặc định như cũ; kiểm hồi quy: sinh lại config v1 vào thư mục nháp → không khác trường nào, labels giống hệt).
+- `kaggle/export_v2.ipynb` (từ export_b1, RUN = v2-aug-manh-bo-sung, CFG_DIR = model_v2), `kaggle_kernel.py push export-v2`
+  (nguồn: datn-code + output kernel v2; không ảnh). Đẩy gói mã mới (có model_v2/) 02:47, kernel 02:50 → COMPLETE.
+  SHA-256 best.pt khớp config; lệch logit lớn nhất 8 tensor ngẫu nhiên 4.29e-06. .tflite 17 052 028 byte, SHA-256 6d473b30….
+- verify_export trên máy (1 luồng): val_sạch 5007 ảnh và dev_ext 233 ảnh trùng top-1 / top-3 / quyết định 3 mức 100%,
+  lệch logit lớn nhất 2.4e-05 / 1.2e-05. Lần chạy val_sạch đầu lỗi vì data_roots trỏ đường dẫn Kaggle (config
+  checkpoint) → chạy lại với `--data_roots data_meta/data_roots.json` (lần nhầm thứ hai: chọn data_roots_kaggle.json).
+  Báo cáo docs/export_report_v2.md, docs/export_report_v2_dev_ext.md.
+- Viết docs/freeze_v2.md. Báo cáo test (src/phan_tich_test.bao_cao_md) tổng quát cho test_v2 + ghi chú; kiểm hồi quy:
+  dựng lại báo cáo test_ext v1 từ JSON đã lưu khớp 173/173 dòng docs/test_result.md. pytest 130 passed.
