@@ -25,7 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NB = ROOT / "kaggle/compare_b.ipynb"
-RUNS = ("cmp-effl0", "cmp-mnv3s", "b1-aug-manh", "b2-aug-manh-khac", "export-b1")
+RUNS = ("cmp-effl0", "cmp-mnv3s", "b1-aug-manh", "b2-aug-manh-khac", "export-b1", "v2-aug-manh-bo-sung", "export-v2")
+V2_DATASET = "datn-v2-extra"  # ảnh train bổ sung v2 (Wikimedia + iNaturalist), Private
 # export-b1: kaggle/export_b1.ipynb, CPU, nguồn = datn-code + output kernel datn-b-b1-aug-manh (best.pt); KHÔNG có ảnh.
 EXPORT_NB = ROOT / "kaggle/export_b1.ipynb"
 _OWNER = None
@@ -91,7 +92,8 @@ def push(run, acc="NvidiaTeslaT4"):
         "id": f"{owner()}/{slug(run)}", "title": slug(run), "code_file": "compare_b.ipynb", "language": "python",
         "kernel_type": "notebook", "is_private": "true", "enable_gpu": "true", "enable_internet": "true",
         "machine_shape": acc,
-        "dataset_sources": [f"{owner()}/datn-code"] + nguon_anh(),
+        "dataset_sources": [f"{owner()}/datn-code"] + nguon_anh()
+        + ([f"{owner()}/{V2_DATASET}"] if run.startswith("v2-") else []),
         "competition_sources": [], "kernel_sources": [], "model_sources": [],
     }
     d = Path(tempfile.mkdtemp(prefix="kpush_"))
@@ -145,6 +147,32 @@ def upload_code(msg):
     return rc
 
 
+def upload_v2(msg, tao=False):
+    """Đẩy dataset Private datn-v2-extra: CHỈ ảnh trang_thai = ok trong data_meta/v2_train_extra.csv (thư mục
+    wikimedia/, inaturalist/), kèm v2_train_extra.csv. Không có ảnh test/dev. Thư mục tạm xóa sau đó."""
+    with (ROOT / "data_meta/v2_train_extra.csv").open(encoding="utf-8-sig") as f:
+        rows = [r for r in csv.DictReader(f) if r["trang_thai"] == "ok"]
+    d = Path(tempfile.mkdtemp(prefix="kv2_"))
+    try:
+        pkg = d / "pkg"
+        for r in rows:
+            assert r["duong_dan"].startswith("data/raw/v2_extra/")
+            dst = pkg / r["duong_dan"][len("data/raw/v2_extra/"):]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / r["duong_dan"], dst)
+        shutil.copy2(ROOT / "data_meta/v2_train_extra.csv", pkg / "v2_train_extra.csv")
+        (pkg / "dataset-metadata.json").write_text(json.dumps({"id": f"{owner()}/{V2_DATASET}", "title": V2_DATASET,
+                                                               "licenses": [{"name": "other"}]}), encoding="utf-8")
+        print(f"{len(rows)} ảnh")
+        if tao:
+            rc, _ = kaggle("datasets", "create", "-p", str(pkg), "-r", "zip")
+        else:
+            rc, _ = kaggle("datasets", "version", "-p", str(pkg), "-m", msg, "-r", "zip")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    return rc
+
+
 def code_files():
     return kaggle("datasets", "files", f"{owner()}/datn-code", "--page-size", "100")
 
@@ -152,7 +180,7 @@ def code_files():
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lenh", choices=["push", "status", "output", "code", "code_files"])
+    ap.add_argument("lenh", choices=["push", "status", "output", "code", "code_files", "v2_tao", "v2_cap_nhat"])
     ap.add_argument("run", nargs="?", choices=RUNS)
     ap.add_argument("--accelerator", default="NvidiaTeslaT4",
                     help="NvidiaTeslaT4 (= T4 ×2 theo docs kaggle-cli) | NvidiaTeslaP100 (docstring kagglesdk 2.2.4)")
@@ -163,6 +191,8 @@ def main(argv=None):
         sys.exit(upload_code(a.message))
     if a.lenh == "code_files":
         sys.exit(code_files()[0])
+    if a.lenh in ("v2_tao", "v2_cap_nhat"):
+        sys.exit(upload_v2(a.message, tao=a.lenh == "v2_tao"))
     if a.run is None:
         ap.error("cần tên run")
     if a.lenh == "push":

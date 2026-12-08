@@ -94,3 +94,39 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   25 ổi 10, 26 chôm chôm 14, 27 mít 14, 29 nhãn 8, 30 vải 6. Chỉ số theo lớp của các lớp này có khoảng tin cậy rất rộng.
 - Giấy phép ảnh giữ: CC BY 2.0 378, CC BY-SA 2.0 62, CC BY-NC 2.0 20, CC0 11. Nguồn: Open Images 223, Openverse/Flickr 248.
   Dạng ảnh: mít 12 nguyên quả + 2 múi; sầu riêng 6 nguyên quả + 9 múi.
+
+## 2. Ảnh train bổ sung
+
+- 2026-12-08 ≈ 12:23 máy tự tắt lần 2 (CLIP 2 luồng + tải Wikimedia); bật lại 15:13. Đệm CLIP theo từng ảnh
+  (runs/v2_data/clip_img.npz) nên không mất phần đã tính; CLIP hạ còn 1 luồng. ≈ 15:25 người dùng yêu cầu tạm dừng để
+  vệ sinh máy, tra keo tản nhiệt. Trạng thái khi dừng: iNaturalist xong (3018 ứng viên); Wikimedia tới lớp 11 (tải tiếp
+  được, bỏ URL đã có); CLIP đã tính một phần. Chạy tiếp: `python -I src/v2_train_fetch.py --nguon wikimedia` và
+  `python -I src/v2_train_filter.py --chi_clip`, sau đó `python -I src/v2_train_filter.py`.
+- 2026-12-08 ≈ 19:48 chạy lại sau khi vệ sinh máy. ≈ 20:25 người dùng đồng ý tăng CLIP lên 2 luồng. Quyết định: KHÔNG
+  chờ Wikimedia tải hết 30 lớp (máy chủ trả 429, ước tính 4–5 giờ); lớp 13–30 đã có 71 ứng viên iNaturalist/lớp (> trần
+  50 ảnh/lớp cho lớp thường). Dùng phần Wikimedia tải được tới khi CLIP xong rồi dừng tải.
+- 2026-12-08 20:36 máy tự tắt lần 3 (≈ 10 phút sau khi CLIP chạy 2 luồng, kể cả sau vệ sinh). Quay về 1 luồng (đã chạy ổn
+  30 phút 19:48–20:20) và DỪNG tải Wikimedia để giảm tải. Wikimedia dừng ở lớp 14 (1483 ứng viên: lớp 1–12 và một phần
+  13–14); lớp 15–30 chỉ có ứng viên iNaturalist.
+- 2026-12-08 ≈ 22:20 CLIP xong cả 4490 ứng viên (1 luồng). Lọc tự động lần đầu: 1596 ok / 4490
+  (pHash/sha gần trùng 16; cosine ≥ 0,95: oos_val 1, external 1, test_v2_ung_vien 7, train/val/de_danh/khac_pool 0;
+  phần lớn bị loại do CLIP: nhãn top là hoa/lá/món nấu/lớp khác hoặc xác suất lớp < 0,30).
+- Claude xem tay mọi ảnh ok theo tiêu chí như test (data_meta/v2_train_review.txt, mỗi dòng "<image_id> <lý do>").
+  Đợt 1 loại 570/1596: chủ yếu ảnh iNaturalist chỉ thấy lá/hoa (khoai tây, cà rốt, tỏi — ngồng hoa, bí đỏ — hoa,
+  cà tím — hoa), quá xa, món đã nấu, tranh vẽ/bản đồ/biểu đồ, nhiều lớp trong phạm vi ngang nhau, súp lơ màu (tím/cam)
+  không phải súp lơ trắng, chuối cảnh quả hồng (Musa velutina), ớt chuông. Rau muống GIỮ ảnh lá/cây (lá là phần ăn).
+- Lỗi phát hiện khi chạy lại: `chot` xáo lại cả lớp khi tập ok đổi → ảnh dư lên thay gần như toàn bộ (332 ảnh mới
+  chưa xem). Sửa: xáo trên tập qua lọc tự động (chưa bỏ ảnh duyệt tay), rồi mới bỏ ảnh loại tay → ảnh loại tay chỉ
+  được thay bằng ảnh kế tiếp trong hàng đợi. Kiểm tra: không ảnh ok cũ nào mất ngoài ảnh loại tay.
+- Đợt 2–6: xem các ảnh được đưa lên thay (279, 26, 9, 3, 1) và xem trước toàn bộ 107 ảnh còn trong hàng chờ "du";
+  loại thêm 115 + 9 + 3 + 1 + 20.
+- Lớp 29 (nhãn) KHÔNG có ảnh bổ sung nào (71 ứng viên iNaturalist đều bị CLIP loại: phần lớn chỉ cây/lá hoặc
+  CLIP đoán lớp khác); lớp 16 (khoai lang) 1 ảnh, lớp 15 (củ cải trắng) 3 ảnh — ảnh iNaturalist của các loài này
+  chủ yếu chụp hoa/lá. Không tìm thêm nguồn (prompt chỉ cho Wikimedia + iNaturalist; Wikimedia đã dừng vì máy).
+  Giữ đúng số thực tế, không nới ngưỡng CLIP.
+- KẾT QUẢ (2026-12-09): 1216 ảnh train bổ sung (iNaturalist 646, Wikimedia 570), 0 thiếu metadata, 0 sha trùng.
+  Giấy phép như external_fetch.py v1: Wikimedia CC0/CC BY/CC BY-SA; iNaturalist CC0/CC BY/CC BY-NC (CC BY-NC 566 ảnh,
+  đồ án phi thương mại). Số ảnh/lớp:
+  1 cà chua 50; 2 cà rốt 50; 3 khoai tây 79; 4 hành tây 35; 5 tỏi 89; 6 dưa leo 30; 7 bí đỏ 114; 8 bắp cải 39; 9 súp lơ xanh 31; 10 súp lơ trắng 25; 11 cà tím 50; 12 ớt 150; 13 khổ qua 17; 14 bầu 27; 15 củ cải trắng 3; 16 khoai lang 1; 17 rau muống 19; 18 chuối 22; 19 cam 16; 20 xoài 33; 21 dưa hấu 23; 22 thanh long 26; 23 dứa 43; 24 đu đủ 30; 25 ổi 39; 26 chôm chôm 39; 27 mít 50; 28 sầu riêng 78; 29 nhãn 0; 30 vải 8.
+  Lớp yếu (trần 150): khoai tây 79, tỏi 89, bí đỏ 114, ớt 150, bầu 27, củ cải trắng 3, sầu riêng 78 — chỉ ớt đạt mục tiêu
+  100–150; các lớp còn lại thiếu vì ứng viên phần lớn là ảnh hoa/lá/món nấu. Lớp thường: 0–50 (mục tiêu 30–50).

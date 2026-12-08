@@ -24,7 +24,8 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # chạy được với python -I
-from data_common import (KHAC, ROOT, ImageRows, build_transforms, epoch_indices, load_classes, load_khac_rows, load_roots,
+from data_common import (KHAC, ROOT, ImageRows, build_transforms, epoch_indices, load_classes, load_extra_rows,
+                         load_khac_rows, load_roots,
                          load_split_rows, resolve_path, subsample)
 
 CONFIG = ROOT / "data_meta/train_config.json"
@@ -44,6 +45,7 @@ def parse_args(argv=None):
     ap.add_argument("--aug", choices=["co_ban", "manh"], help="ghi đè config: co_ban (mặc định) | manh (Phần B1)")
     ap.add_argument("--patience", type=int, help="ghi đè early_stopping_patience")
     ap.add_argument("--khac_csv", help="Phần B2: thêm lớp 31 'khac' từ danh sách OOS (vd. data_meta/khac_train.csv)")
+    ap.add_argument("--extra_csv", help="v2: thêm ảnh train bổ sung (data_meta/v2_train_extra.csv, bo_nguon V2)")
     ap.add_argument("--run_name", required=True)
     ap.add_argument("--runs_dir", default=str(ROOT / "runs"))
     ap.add_argument("--data_roots", help="ghi đè data_roots trong config")
@@ -102,6 +104,9 @@ def main(argv=None):
             cfg[k] = getattr(args, k)
     cfg.setdefault("aug", "co_ban")
     cfg.setdefault("khac_csv", None)
+    cfg.setdefault("extra_csv", None)
+    if args.extra_csv is not None:
+        cfg["extra_csv"] = args.extra_csv
     if args.aug is not None:
         cfg["aug"] = args.aug
     if args.patience is not None:
@@ -135,7 +140,8 @@ def main(argv=None):
     roots_path = Path(cfg["data_roots"])
     roots = load_roots(roots_path if roots_path.is_absolute() else ROOT / roots_path)
     sp = load_split_rows()
-    tr_all = sp["train"] + (load_khac_rows(cfg["khac_csv"]) if cfg["khac_csv"] else [])
+    tr_all = (sp["train"] + (load_khac_rows(cfg["khac_csv"]) if cfg["khac_csv"] else [])
+              + (load_extra_rows(cfg["extra_csv"]) if cfg["extra_csv"] else []))
     tr_rows = subsample(tr_all, args.max_samples, cfg["seed"])
     va_rows = subsample(sp["val"], None if args.max_samples is None else max(1, args.max_samples // 4), cfg["seed"])
     tr_paths = [resolve_path(r, roots) for r in tr_rows]
@@ -169,7 +175,7 @@ def main(argv=None):
         sched.load_state_dict(ck["scheduler"])
         scaler.load_state_dict(ck["scaler"])
         start, best, bad, history = ck["epoch"] + 1, ck["best_top1"], ck["bad_epochs"], ck["history"]
-        for k in ("model", "label_smoothing", "seed", "img_size", "aug", "khac_csv"):
+        for k in ("model", "label_smoothing", "seed", "img_size", "aug", "khac_csv", "extra_csv"):
             if ck["config"].get(k, {"aug": "co_ban"}.get(k)) != cfg[k]:
                 raise SystemExit(f"--resume: {k} = {cfg[k]} khác lần chạy đã lưu ({ck['config'][k]})")
         if ck["config"]["epochs"] != cfg["epochs"]:
@@ -183,7 +189,8 @@ def main(argv=None):
     log(f"model={cfg['model']} params={sum(p.numel() for p in model.parameters())} ls={cfg['label_smoothing']} "
         f"device={device} amp={amp} workers={nw} train={len(tr_rows)} val={len(va_rows)} "
         f"cap={cfg['train_cap_per_class']} img={cfg['img_size']} bs={cfg['batch_size']} aug={cfg['aug']} "
-        f"patience={cfg['early_stopping_patience']} lop={len(classes)} khac={sum(r['class_id'] == KHAC[0] for r in tr_rows)}")
+        f"patience={cfg['early_stopping_patience']} lop={len(classes)} khac={sum(r['class_id'] == KHAC[0] for r in tr_rows)} "
+        f"bo_sung_v2={sum(r['bo_nguon'] == 'V2' for r in tr_rows)}")
 
     for epoch in range(start, cfg["epochs"]):
         t0 = time.time()

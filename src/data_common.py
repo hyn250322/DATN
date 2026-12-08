@@ -106,6 +106,17 @@ def load_khac_rows(path):
     return sorted(rows, key=lambda r: r["image_id"])
 
 
+def load_extra_rows(path):
+    """v2: ảnh TRAIN bổ sung (data_meta/v2_train_extra.csv, trang_thai = ok), bo_nguon = V2 (data/raw/v2_extra)."""
+    p = Path(path)
+    p = p if p.is_absolute() else ROOT / p
+    with p.open(encoding="utf-8-sig") as f:
+        rows = [{**r, "bo_nguon": "V2"} for r in csv.DictReader(f) if r["trang_thai"] == "ok"]
+    assert rows, f"{p}: không có dòng trang_thai = ok"
+    assert all(r["class_id"].isdigit() and 1 <= int(r["class_id"]) <= 30 for r in rows)
+    return sorted(rows, key=lambda r: r["image_id"])
+
+
 def build_transforms(img_size, mean, std, train, aug="co_ban"):
     """aug=co_ban: như baseline. aug=manh (Phần B1): RandomResizedCrop scale (0.25, 1), ColorJitter 0.4/0.4/0.4/0.05,
     RandAugment(num_ops=2, magnitude=9), GaussianBlur (kernel 23, sigma 0.1–2) p=0.2, RandomErasing p=0.25."""

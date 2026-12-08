@@ -14,3 +14,6 @@ matplotlib   # eval_val.py: ảnh ma trận nhầm (cài sẵn 3.10.7)
 # Xuất model: người dùng đồng ý 2026-11-05, CHỈ cài trong phiên Kaggle vì không có bản Windows (docs/export_options.md)
 # litert-torch==0.10.0
 ai-edge-litert==2.4.1  # verify_export.py: chạy .tflite trên máy (val_sạch + dev_ext, không đưa dev_ext lên Kaggle); người dùng đồng ý 2026-12-07; chỉ interpreter, có wheel Windows
+# v2 (2026-12-08): lọc ảnh TRAIN bổ sung bằng CLIP zero-shot (người dùng cho phép). Dùng transformers đã cài sẵn
+# (4.57.3), trọng số openai/clip-vit-large-patch14 (1,71 GB, tải qua huggingface_hub). Không dùng cho test_v2.
+transformers

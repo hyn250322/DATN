@@ -1,0 +1,726 @@
+# Duyệt tay ảnh train bổ sung v2 (Claude xem bảng ảnh đạt lọc tự động, 2026-12-08).
+# Tiêu chí như test: loại sai loài, ớt chuông/loài ngoài phạm vi, tranh vẽ/biểu đồ, món đã nấu, chỉ hoa/lá (trừ rau muống: lá là phần ăn), quá xa, nhiều lớp trong phạm vi ngang nhau.
+# Đợt 1: xem 1596 ảnh ok sau lọc tự động.
+V2I-01-0006 quá xa, không thấy quả
+V2I-01-0008 quá xa, quả rất nhỏ
+V2I-01-0014 chỉ lá
+V2I-01-0016 quá xa
+V2I-01-0021 chỉ hoa/lá
+V2I-01-0047 quá xa
+V2I-01-0051 quá xa
+V2I-01-0057 quá xa
+V2I-01-0064 chỉ lá
+V2I-01-0066 chỉ hoa
+V2I-01-0068 quá xa
+V2I-01-0070 quá xa
+V2W-01-0024 nhiều lớp trong phạm vi (cà chua + ớt)
+V2W-01-0050 nhiều lớp trong phạm vi (sạp chợ cà chua + ớt)
+V2I-02-0005 chỉ lá
+V2I-02-0006 chỉ lá
+V2I-02-0014 không thấy củ
+V2I-02-0018 cây con, chỉ lá
+V2I-02-0022 chỉ lá
+V2I-02-0023 chỉ lá
+V2I-02-0024 chỉ lá
+V2I-02-0028 chỉ lá
+V2I-02-0032 chỉ lá
+V2I-02-0040 chỉ lá
+V2I-02-0042 chỉ lá
+V2I-02-0050 chỉ lá
+V2I-02-0052 chỉ lá
+V2I-02-0060 chỉ lá
+V2W-02-0003 nhiều lớp trong phạm vi (cà rốt + bắp cải)
+V2W-02-0022 nhiều lớp trong phạm vi (sạp bí, cà rốt, hành)
+V2W-02-0042 tủ lạnh nhiều loại, cà rốt nhỏ
+V2W-02-0058 tranh vẽ
+V2I-03-0010 không thấy củ
+V2I-03-0025 chỉ lá
+V2I-03-0041 chỉ lá
+V2I-03-0052 chỉ lá
+V2I-03-0059 chỉ lá
+V2I-03-0071 chỉ lá
+V2I-03-0085 chỉ hoa/lá
+V2I-03-0091 chỉ lá
+V2I-03-0095 chỉ hoa/lá
+V2I-03-0096 chỉ lá
+V2I-03-0104 chỉ lá
+V2I-03-0108 chỉ lá
+V2I-03-0110 chỉ lá
+V2I-03-0117 chỉ lá
+V2I-03-0122 chỉ hoa/lá
+V2I-03-0129 chỉ lá
+V2I-03-0139 chỉ lá
+V2I-03-0148 chỉ hoa/lá
+V2I-03-0154 chỉ lá
+V2I-03-0162 chỉ lá
+V2I-03-0165 chỉ lá
+V2I-03-0173 chỉ hoa/lá
+V2I-03-0181 chỉ lá
+V2I-03-0188 chỉ lá
+V2I-03-0189 chỉ lá
+V2I-03-0198 chỉ lá
+V2W-03-0006 món đã nấu
+V2W-03-0007 món đã nấu (khoai nướng)
+V2W-03-0022 vườn, không thấy củ
+V2W-03-0054 bản đồ, không phải ảnh vật
+V2W-03-0056 quá xa (cảnh chợ)
+V2W-03-0060 không rõ vật (tượng/khối lạ)
+V2W-03-0064 quá xa
+V2W-03-0067 đã chế biến (sợi khoai)
+V2W-03-0068 quá xa, vật rất nhỏ
+V2W-03-0072 món đã nấu
+V2W-03-0079 món đã nấu (luộc)
+V2W-03-0085 bao tải, không thấy củ
+V2W-03-0095 món đã nấu
+V2W-03-0103 quá xa, ảnh đen trắng
+V2W-03-0104 món đã nấu (khoai cắt sợi)
+V2W-03-0119 món đã nấu
+V2W-03-0126 quá xa
+V2W-03-0129 tối, không rõ vật
+V2W-03-0134 quá xa (cánh đồng)
+V2W-03-0135 ảnh poster/màn hình
+V2W-03-0137 tranh vẽ
+V2W-03-0142 quá xa
+V2W-03-0155 không rõ vật
+V2W-03-0165 bao tải, không thấy củ
+V2W-03-0172 biển quảng cáo, không thấy củ
+V2W-03-0185 quá xa (kho)
+V2W-03-0214 tranh vẽ
+V2W-03-0221 bao gói, không rõ vật
+V2I-04-0004 chỉ lá
+V2I-04-0010 chỉ lá
+V2I-04-0015 chỉ lá
+V2I-04-0026 chỉ lá
+V2I-04-0038 quá xa
+V2I-04-0045 chỉ hoa
+V2I-04-0053 chỉ lá
+V2I-04-0059 hành lá, không phải hành tây
+V2W-04-0003 nhiều lớp trong phạm vi (hành tây + ớt)
+V2W-04-0006 quá xa
+V2W-04-0007 chỉ lá
+V2W-04-0013 quá xa
+V2W-04-0021 hành lá/tỏi tây, không phải hành tây
+V2W-04-0034 quá xa
+V2W-04-0043 nhiều lớp trong phạm vi (hành tây + cà rốt)
+V2W-04-0049 hành lá, không phải hành tây
+V2W-04-0052 quá xa
+V2W-04-0058 quá xa
+V2W-04-0065 chỉ lá
+V2I-05-0001 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0005 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0006 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0009 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0016 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0017 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0019 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0020 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0023 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0031 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0033 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0038 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0040 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0045 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0047 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0049 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0052 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0060 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0067 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0073 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0075 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0078 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0079 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0083 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0084 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0087 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0088 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0090 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0092 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0094 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0099 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0106 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0110 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0111 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0118 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0121 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0122 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0123 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0124 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0137 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0140 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0142 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0148 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0149 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0154 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0157 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0159 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0163 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0164 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0167 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0169 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0170 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0175 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0177 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0178 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0179 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0183 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0185 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0186 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0189 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0191 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0195 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0197 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0198 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0202 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0203 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0209 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0211 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0216 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0218 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0219 chỉ ngồng/hoa tỏi, không thấy củ
+V2W-05-0028 quá xa, sạp chợ nhiều loại
+V2W-05-0037 tối/mờ, không rõ vật
+V2W-05-0039 không rõ vật (vật mô phỏng)
+V2W-05-0052 quá xa
+V2W-05-0058 đã chế biến (tỏi băm)
+V2W-05-0062 quá xa
+V2W-05-0075 quá xa
+V2W-05-0076 không rõ vật (tỏi nảy mầm/nấm)
+V2W-05-0083 quá xa
+V2W-05-0084 không rõ vật
+V2W-05-0089 nhiều lớp trong phạm vi (tỏi + bắp cải)
+V2W-05-0093 lẫn loài ngoài phạm vi (gừng) ngang tỏi
+V2W-05-0097 quá xa
+V2W-05-0103 chỉ lá
+V2W-05-0126 bản đồ/biểu đồ
+V2W-05-0141 vật nhỏ giữa nhiều thứ
+V2W-05-0147 vật nhỏ giữa nhiều thứ
+V2W-05-0151 không rõ vật
+V2W-05-0180 quá xa
+V2W-05-0183 quá xa
+V2W-05-0195 quá xa
+V2I-06-0016 chỉ lá
+V2I-06-0040 quá xa
+V2I-06-0059 chỉ lá
+V2I-06-0068 chỉ lá
+V2W-06-0062 nhà kính, không thấy quả
+V2I-07-0005 chỉ lá
+V2I-07-0007 chỉ hoa
+V2I-07-0010 quá xa
+V2I-07-0019 chỉ hoa
+V2I-07-0020 chỉ hoa
+V2I-07-0031 chỉ hoa
+V2I-07-0034 chỉ hoa
+V2I-07-0039 chỉ hoa
+V2I-07-0053 chỉ hoa
+V2I-07-0069 chỉ hoa
+V2I-07-0073 chỉ hoa
+V2I-07-0078 chỉ hoa
+V2I-07-0090 chỉ hoa
+V2I-07-0095 chỉ hoa
+V2I-07-0097 chỉ hoa
+V2I-07-0126 chỉ hoa
+V2I-07-0129 chỉ hoa
+V2I-07-0147 chỉ hoa
+V2I-07-0151 chỉ hoa
+V2I-07-0189 chỉ hoa
+V2I-07-0212 chỉ hoa
+V2I-07-0214 chỉ hoa
+V2I-07-0221 chỉ hoa
+V2I-07-0054 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0094 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0102 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0118 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0135 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0152 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0155 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0158 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0173 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0178 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0182 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0183 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0195 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0209 chỉ lá/quá xa, không thấy quả rõ
+V2I-07-0025 không rõ vật
+V2I-07-0099 quá xa
+V2I-07-0138 quả quá nhỏ
+V2I-07-0200 nụ/quả non quá nhỏ
+V2W-07-0027 tượng làm từ bí, không phải ảnh vật
+V2W-07-0028 chỉ lá
+V2W-07-0038 quá xa
+V2W-07-0040 quá xa
+V2W-07-0046 quá xa
+V2W-07-0058 quá xa
+V2W-07-0059 không rõ vật (ruột rỗng)
+V2W-07-0061 quá xa
+V2W-07-0062 quá xa
+V2W-07-0074 quả dài xanh, dễ là bầu/bí khác, không chắc nhãn
+V2W-07-0102 chỉ lá
+V2W-07-0110 quả sọc giống dưa hấu, không chắc nhãn
+V2W-07-0116 cận cảnh vỏ, không rõ vật
+V2W-07-0130 quả nhỏ dạng bầu, không chắc nhãn
+V2W-07-0139 quá xa
+V2W-07-0142 nhiều thứ, bí không nổi bật
+V2I-08-0001 cây cải dại, không có bắp
+V2I-08-0010 cải xoăn (kale), sai loài
+V2I-08-0012 cải cảnh, sai loài
+V2I-08-0013 chưa cuốn bắp, chỉ lá
+V2I-08-0019 chỉ lá
+V2I-08-0027 cải xoăn, sai loài
+V2I-08-0029 chưa cuốn bắp, chỉ lá
+V2I-08-0035 quá xa
+V2I-08-0038 chỉ lá
+V2I-08-0045 chỉ lá
+V2I-08-0048 chỉ lá (cải xoăn)
+V2I-08-0050 chưa cuốn bắp
+V2I-08-0054 sai loài (cải cầu vồng/cảnh)
+V2I-08-0058 chỉ lá
+V2W-08-0003 chưa cuốn bắp, chỉ lá
+V2W-08-0029 quá xa (cánh đồng)
+V2W-08-0045 không rõ vật
+V2W-08-0053 quá xa
+V2W-08-0060 cải cảnh, sai loài
+V2W-08-0061 quá xa
+V2W-08-0063 chưa cuốn bắp, chỉ lá
+V2W-08-0064 quá xa
+V2W-08-0066 tranh vẽ
+V2W-08-0071 quá xa
+V2W-09-0002 không rõ vật
+V2W-09-0004 quá xa
+V2W-09-0006 quá xa (kệ siêu thị)
+V2W-09-0018 nhiều thứ, vật không nổi bật
+V2W-09-0020 ghép ảnh bao hạt giống
+V2W-09-0027 bản đồ
+V2W-09-0032 đã nở hoa vàng, không rõ
+V2W-09-0033 biểu đồ
+V2W-09-0035 nhiều lớp trong phạm vi (bông cải + cà chua)
+V2W-09-0038 người hóa trang
+V2W-09-0043 chỉ lá
+V2W-09-0044 nhiều lớp trong phạm vi (bông cải + củ cải trắng)
+V2W-09-0049 quá xa
+V2W-09-0052 chỉ lá
+V2W-09-0059 biển giá, vật không nổi bật
+V2W-09-0062 nhiều lớp trong phạm vi (bông cải + cà chua)
+V2W-09-0065 ảnh chụp tranh/màn hình
+V2W-09-0067 nhiều lớp trong phạm vi (bông cải + ớt)
+V2W-10-0008 món đã nấu
+V2W-10-0012 nhiều thứ (atisô, ớt chuông)
+V2W-10-0014 nhiều lớp trong phạm vi (súp lơ trắng + bông cải xanh)
+V2W-10-0024 đã nấu/ngâm nước
+V2W-10-0056 món đã nấu
+V2W-10-0058 đã nấu/ngâm nước
+V2W-10-0060 nhiều lớp trong phạm vi (súp lơ + bắp cải)
+V2W-10-0062 món đã nấu
+V2W-10-0070 nhiều lớp (súp lơ + xà lách)
+V2I-11-0015 quả vàng, có thể loài Solanum khác
+V2I-11-0023 chỉ hoa
+V2I-11-0026 chỉ lá
+V2I-11-0028 chỉ lá
+V2I-11-0029 chỉ hoa
+V2I-11-0038 quá xa
+V2I-11-0041 chỉ hoa
+V2I-11-0042 chỉ hoa
+V2I-11-0045 chỉ hoa
+V2I-11-0053 chỉ hoa
+V2I-11-0056 quá xa
+V2I-11-0058 quá xa, không thấy quả
+V2I-11-0062 quá xa
+V2I-11-0065 chỉ hoa
+V2W-11-0005 quá xa
+V2W-11-0011 tranh vải/tranh vẽ
+V2W-11-0012 nhiều lớp trong phạm vi (cà tím + khoai tây + ớt)
+V2W-10-0002 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0015 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0025 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0028 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0031 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0034 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0036 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0057 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0064 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0065 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-10-0069 súp lơ màu (tím/cam/xanh), không phải súp lơ trắng
+V2W-11-0036 quả quá nhỏ
+V2W-11-0040 quá xa
+V2I-12-0001 chỉ hoa
+V2I-12-0027 chỉ lá
+V2I-12-0031 quá xa
+V2I-12-0045 quả tròn, có thể ớt chuông, không chắc
+V2I-12-0048 chỉ lá
+V2I-12-0051 chỉ hoa, quả khuất
+V2I-12-0054 chỉ hoa
+V2I-12-0059 chỉ lá
+V2I-12-0071 quá xa
+V2I-12-0075 quả dạng chuông, không chắc (ớt chuông)
+V2I-12-0078 ớt chuông
+V2I-12-0083 chỉ lá
+V2I-12-0086 có quả dạng ớt chuông
+V2I-12-0087 quá xa
+V2I-12-0118 quá xa
+V2I-12-0120 chỉ lá
+V2I-12-0121 chỉ hoa
+V2I-12-0129 chỉ lá
+V2I-12-0135 chỉ lá
+V2I-12-0136 quả dạng ớt chuông
+V2I-12-0151 quá xa (cánh đồng)
+V2I-12-0167 chỉ lá
+V2I-12-0168 quá xa
+V2I-12-0185 không rõ quả
+V2I-12-0186 chỉ lá
+V2I-12-0189 chỉ lá
+V2I-12-0192 chỉ lá
+V2I-12-0200 quá xa
+V2W-12-0030 đã chế biến (tương/món)
+V2W-12-0069 đã chế biến (ngâm/món)
+V2W-12-0078 cây con, chỉ lá
+V2W-12-0088 biển chữ, ảnh nhỏ
+V2W-12-0094 đã chế biến
+V2W-12-0100 đã chế biến (nước chấm)
+V2W-12-0117 biển chữ, ảnh nhỏ
+V2W-12-0149 biển chữ, ảnh nhỏ
+V2W-12-0153 quá xa
+V2W-12-0155 chỉ lá
+V2W-12-0215 cây con, chỉ lá
+V2I-13-0007 chỉ hoa/lá
+V2I-13-0061 chỉ hoa/lá
+V2W-13-0006 viên nang thuốc, không phải quả
+V2W-13-0015 tượng điêu khắc
+V2I-14-0008 quá xa
+V2I-14-0012 quá xa
+V2I-14-0025 bầu khô đã khoét làm đồ
+V2I-14-0074 chỉ lá
+V2I-14-0076 quá xa
+V2I-14-0114 chỉ lá
+V2I-14-0116 quá xa
+V2I-14-0120 chỉ lá
+V2I-14-0122 chỉ lá
+V2I-14-0130 bầu khô làm đồ
+V2I-14-0133 quả xanh nhọn, không chắc là bầu
+V2I-14-0149 chỉ hoa
+V2I-14-0151 chỉ hoa/lá
+V2I-14-0185 quá xa
+V2I-14-0188 chỉ hoa/lá
+V2I-14-0216 quá xa
+V2I-15-0024 chỉ hoa
+V2I-15-0205 chỉ hoa
+V2I-16-0042 chỉ lá
+V2I-17-0006 không rõ cây
+V2I-18-0003 không thấy quả
+V2I-18-0011 quá xa
+V2I-18-0013 quá xa
+V2I-18-0019 không thấy quả
+V2I-18-0020 không thấy quả
+V2I-18-0022 không thấy quả
+V2I-18-0023 không rõ vật
+V2I-18-0049 quá xa
+V2I-18-0054 quả quá nhỏ
+V2I-18-0061 không thấy quả
+V2I-18-0065 quá xa
+V2I-18-0070 không thấy quả
+V2I-19-0008 quá xa
+V2I-19-0009 quả nhỏ, không rõ
+V2I-19-0015 quá xa
+V2I-19-0016 quá xa
+V2I-19-0020 quá xa
+V2I-19-0046 quá xa
+V2I-19-0058 quá xa
+V2I-19-0063 quá xa
+V2I-18-0005 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0007 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0024 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0032 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0033 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0034 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0048 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0059 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-18-0060 chuối cảnh quả hồng (Musa velutina), không phải chuối ăn
+V2I-19-0071 tối, quả nhỏ
+V2I-20-0010 không thấy quả
+V2I-20-0013 quả đỏ nhỏ, không chắc là xoài
+V2I-20-0055 chỉ hoa
+V2I-20-0056 chỉ lá
+V2I-21-0008 tối, không rõ quả
+V2I-21-0016 quá xa
+V2I-21-0024 chỉ lá
+V2I-21-0041 chỉ lá
+V2I-21-0053 chỉ lá
+V2I-21-0057 quá xa
+V2I-21-0063 quá xa
+V2I-21-0069 chỉ lá
+V2I-22-0011 tối, quá xa
+V2I-22-0016 không thấy quả
+V2I-22-0017 chỉ hoa
+V2I-22-0023 tối, quả rất nhỏ
+V2I-22-0026 tối, không rõ
+V2I-22-0042 nụ hoa
+V2I-22-0043 không thấy quả
+V2I-22-0049 hoa tàn
+V2I-22-0052 chỉ thân
+V2I-22-0058 chỉ hoa
+V2I-22-0059 chỉ thân
+V2I-22-0064 chỉ hoa
+V2I-22-0071 chỉ thân
+V2I-23-0040 không thấy quả
+V2I-23-0043 không thấy quả
+V2I-23-0045 quá xa
+V2I-23-0050 không thấy quả
+V2I-20-0003 quá xa/không thấy quả rõ
+V2I-20-0006 quá xa/không thấy quả rõ
+V2I-20-0008 quá xa/không thấy quả rõ
+V2I-20-0014 quá xa/không thấy quả rõ
+V2I-20-0019 quá xa/không thấy quả rõ
+V2I-20-0022 quá xa/không thấy quả rõ
+V2I-20-0029 quá xa/không thấy quả rõ
+V2I-20-0030 quá xa/không thấy quả rõ
+V2I-20-0032 quá xa/không thấy quả rõ
+V2I-20-0034 quá xa/không thấy quả rõ
+V2I-20-0035 quá xa/không thấy quả rõ
+V2I-20-0036 quá xa/không thấy quả rõ
+V2I-20-0038 quá xa/không thấy quả rõ
+V2I-20-0039 quá xa/không thấy quả rõ
+V2I-20-0051 quá xa/không thấy quả rõ
+V2I-20-0060 quá xa/không thấy quả rõ
+V2I-20-0061 quá xa/không thấy quả rõ
+V2I-22-0002 quá xa/không thấy quả rõ
+V2I-22-0003 quá xa/không thấy quả rõ
+V2I-22-0007 quá xa/không thấy quả rõ
+V2I-22-0018 quá xa/không thấy quả rõ
+V2I-22-0031 quá xa/không thấy quả rõ
+V2I-25-0005 chỉ hoa
+V2I-25-0008 chỉ hoa
+V2I-25-0059 chỉ hoa
+V2I-26-0054 quả nhẵn đỏ, giống vải, không chắc
+V2I-24-0001 quá xa/không thấy quả rõ
+V2I-24-0004 quá xa/không thấy quả rõ
+V2I-24-0005 quá xa/không thấy quả rõ
+V2I-24-0006 quá xa/không thấy quả rõ
+V2I-24-0009 quá xa/không thấy quả rõ
+V2I-24-0010 quá xa/không thấy quả rõ
+V2I-24-0013 quá xa/không thấy quả rõ
+V2I-24-0020 quá xa/không thấy quả rõ
+V2I-24-0022 quá xa/không thấy quả rõ
+V2I-24-0026 quá xa/không thấy quả rõ
+V2I-24-0027 quá xa/không thấy quả rõ
+V2I-24-0029 quá xa/không thấy quả rõ
+V2I-24-0031 quá xa/không thấy quả rõ
+V2I-24-0032 quá xa/không thấy quả rõ
+V2I-24-0033 quá xa/không thấy quả rõ
+V2I-24-0038 quá xa/không thấy quả rõ
+V2I-24-0041 quá xa/không thấy quả rõ
+V2I-24-0042 quá xa/không thấy quả rõ
+V2I-24-0046 quá xa/không thấy quả rõ
+V2I-24-0047 quá xa/không thấy quả rõ
+V2I-24-0048 quá xa/không thấy quả rõ
+V2I-24-0059 quá xa/không thấy quả rõ
+V2I-24-0067 quá xa/không thấy quả rõ
+V2I-24-0069 quá xa/không thấy quả rõ
+V2I-25-0001 quá xa/không thấy quả rõ
+V2I-25-0007 quá xa/không thấy quả rõ
+V2I-25-0012 quá xa/không thấy quả rõ
+V2I-25-0018 quá xa/không thấy quả rõ
+V2I-25-0021 quá xa/không thấy quả rõ
+V2I-25-0024 quá xa/không thấy quả rõ
+V2I-25-0031 quá xa/không thấy quả rõ
+V2I-25-0033 quá xa/không thấy quả rõ
+V2I-25-0046 quá xa/không thấy quả rõ
+V2I-25-0050 quá xa/không thấy quả rõ
+V2I-25-0051 quá xa/không thấy quả rõ
+V2I-25-0052 quá xa/không thấy quả rõ
+V2I-25-0057 quá xa/không thấy quả rõ
+V2I-25-0061 quá xa/không thấy quả rõ
+V2I-25-0063 quá xa/không thấy quả rõ
+V2I-25-0067 quá xa/không thấy quả rõ
+V2I-26-0003 quá xa/không thấy quả rõ
+V2I-26-0004 quá xa/không thấy quả rõ
+V2I-26-0013 quá xa/không thấy quả rõ
+V2I-26-0014 quá xa/không thấy quả rõ
+V2I-26-0020 quá xa/không thấy quả rõ
+V2I-26-0021 quá xa/không thấy quả rõ
+V2I-26-0026 quá xa/không thấy quả rõ
+V2I-26-0029 quá xa/không thấy quả rõ
+V2I-26-0034 quá xa/không thấy quả rõ
+V2I-26-0035 quá xa/không thấy quả rõ
+V2I-26-0038 quá xa/không thấy quả rõ
+V2I-26-0039 quá xa/không thấy quả rõ
+V2I-26-0055 quá xa/không thấy quả rõ
+V2I-26-0062 quá xa/không thấy quả rõ
+V2I-26-0066 quá xa/không thấy quả rõ
+V2I-27-0006 không rõ là mít
+V2I-28-0067 không rõ vật
+V2I-28-0175 không rõ vật
+V2I-28-0179 không rõ vật
+V2I-28-0194 tối, không rõ
+V2I-28-0196 không rõ vật
+V2I-28-0214 không thấy quả
+V2I-28-0215 không rõ vật
+V2I-26-0068 quá xa/không thấy quả rõ
+V2I-27-0001 quá xa/không thấy quả rõ
+V2I-27-0002 quá xa/không thấy quả rõ
+V2I-27-0012 quá xa/không thấy quả rõ
+V2I-27-0018 quá xa/không thấy quả rõ
+V2I-27-0029 quá xa/không thấy quả rõ
+V2I-27-0038 quá xa/không thấy quả rõ
+V2I-27-0055 quá xa/không thấy quả rõ
+V2I-27-0066 quá xa/không thấy quả rõ
+V2I-28-0005 quá xa/không thấy quả rõ
+V2I-28-0010 quá xa/không thấy quả rõ
+V2I-28-0032 quá xa/không thấy quả rõ
+V2I-28-0054 quá xa/không thấy quả rõ
+V2I-28-0091 quá xa/không thấy quả rõ
+V2I-28-0111 quá xa/không thấy quả rõ
+V2I-28-0142 quá xa/không thấy quả rõ
+V2I-28-0146 quá xa/không thấy quả rõ
+V2I-28-0191 quá xa/không thấy quả rõ
+V2I-30-0049 quá xa/không thấy quả rõ
+# Đợt 2: xem 279 ảnh được đưa lên thay (sau khi sửa chot để thứ tự xáo ổn định).
+V2I-01-0015 chỉ lá
+V2I-01-0022 chỉ hoa
+V2I-01-0023 chỉ lá
+V2I-01-0027 không rõ vật
+V2I-01-0033 quá xa
+V2I-01-0058 quá xa
+V2W-01-0053 quá xa
+V2I-02-0004 chỉ lá
+V2W-02-0062 lẫn loài ngoài phạm vi (gừng) ngang cà rốt
+V2W-04-0011 hành lá, không phải hành tây
+V2W-04-0019 quá xa
+V2W-04-0026 chỉ lá
+V2W-04-0039 ảnh chụp video có chữ
+V2W-05-0051 quá xa
+V2W-05-0061 tối, vật nhỏ
+V2W-05-0064 quá xa
+V2W-05-0069 vật nhỏ giữa nhiều thứ
+V2W-05-0073 không rõ vật
+V2W-05-0090 chỉ lá/hẹ
+V2W-05-0113 quá xa
+V2W-05-0116 quá xa
+V2W-05-0117 tối, không rõ
+V2W-05-0135 chỉ ngồng tỏi
+V2W-05-0149 nhiều lớp trong phạm vi (tỏi + hành)
+V2W-05-0165 quá xa
+V2W-05-0177 hộp sản phẩm, không phải ảnh vật
+V2I-07-0009 chỉ lá
+V2I-07-0112 quả quá nhỏ
+V2I-07-0123 quá xa
+V2I-07-0124 quá xa
+V2I-07-0130 quá xa
+V2I-07-0169 bí dài vàng, giống bí ngòi, không chắc
+V2I-07-0191 quá xa
+V2I-07-0207 quả quá nhỏ
+V2W-07-0031 đèn bí khắc mặt, tối
+V2W-07-0127 chỉ lá
+V2W-07-0133 chỉ lá
+V2W-08-0016 món đã chế biến (salad)
+V2I-05-0011 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0012 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0036 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0062 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0065 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0069 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0071 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0082 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0091 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0095 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0100 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0112 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0135 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0144 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0145 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0153 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0161 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0180 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0182 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0188 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0201 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-05-0213 chỉ ngồng/hoa tỏi, không thấy củ
+V2I-07-0125 chỉ hoa
+V2I-07-0153 chỉ hoa
+V2I-07-0157 chỉ hoa
+V2I-07-0176 chỉ hoa
+V2I-07-0184 chỉ hoa
+V2I-07-0187 chỉ hoa
+V2I-07-0201 chỉ hoa
+V2I-07-0203 chỉ hoa
+V2I-07-0215 chỉ hoa
+V2I-07-0219 chỉ hoa
+V2I-07-0220 chỉ hoa
+V2I-07-0159 chỉ lá
+V2I-07-0171 chỉ lá
+V2I-07-0188 chỉ lá
+V2I-07-0197 chỉ lá
+V2I-07-0213 chỉ lá
+V2W-08-0043 quá xa
+V2W-08-0049 bản đồ
+V2W-08-0054 mặt cắt giống radicchio, không chắc
+V2W-08-0057 không thấy bắp cải (chó, lồng)
+V2W-08-0065 quá xa
+V2I-11-0011 chỉ hoa/lá
+V2I-11-0030 chỉ hoa
+V2I-11-0035 chỉ hoa
+V2I-11-0054 nụ, quả quá nhỏ
+V2I-11-0059 quá xa
+V2I-11-0063 chỉ hoa
+V2W-11-0066 món đã nấu
+V2I-12-0011 chỉ lá
+V2I-12-0022 chỉ hoa
+V2I-12-0024 quá xa
+V2I-12-0032 không rõ quả
+V2I-12-0197 quá xa
+V2W-12-0073 đã chế biến (tương chai)
+V2W-12-0090 đã chế biến (bột ớt)
+V2W-12-0092 chỉ lá
+V2W-12-0192 chỉ lá
+V2W-12-0196 hũ gia vị, không phải ảnh vật
+V2I-20-0046 quả tím sẫm, không chắc là xoài
+V2I-20-0065 quả tròn vàng nhỏ, không chắc là xoài
+V2I-25-0037 chỉ hoa
+V2I-20-0015 quá xa/không thấy quả rõ
+V2I-20-0025 quá xa/không thấy quả rõ
+V2I-20-0040 quá xa/không thấy quả rõ
+V2I-20-0066 quá xa/không thấy quả rõ
+V2I-24-0012 quá xa/không thấy quả rõ
+V2I-24-0024 quá xa/không thấy quả rõ
+V2I-24-0028 quá xa/không thấy quả rõ
+V2I-24-0039 quá xa/không thấy quả rõ
+V2I-24-0044 quá xa/không thấy quả rõ
+V2I-24-0066 quá xa/không thấy quả rõ
+V2I-25-0023 quá xa/không thấy quả rõ
+V2I-25-0025 quá xa/không thấy quả rõ
+V2I-25-0047 quá xa/không thấy quả rõ
+V2I-25-0065 quá xa/không thấy quả rõ
+# Đợt 3: xem 26 ảnh được đưa lên thay.
+V2I-01-0009 quả quá nhỏ
+V2I-01-0043 không thấy quả
+V2I-01-0052 tối, quả rất nhỏ
+V2I-01-0062 tối, không thấy quả
+V2W-02-0019 nhiều lớp trong phạm vi (cà rốt + khoai lang)
+V2W-02-0027 không thấy cà rốt rõ (người, rau lẫn)
+V2W-11-0021 không thấy quả
+V2I-12-0034 chỉ lá
+V2W-12-0107 cây con trong bầu, chỉ lá
+# Đợt 4: xem 9 ảnh được đưa lên thay.
+V2I-01-0038 chỉ hoa/lá
+V2I-01-0054 chỉ hoa
+V2I-12-0007 quá xa, không thấy quả
+# Đợt 5: xem 3 ảnh được đưa lên thay.
+V2I-01-0001 quá xa (cây nhỏ bên tường)
+# Đợt 6: xem trước toàn bộ 107 ảnh còn trong hàng chờ "du" + 1 ảnh vừa lên thay, để khỏi chạy lại nhiều vòng.
+V2I-01-0013 chỉ lá
+V2I-01-0002 quá xa
+V2I-01-0011 chỉ hoa
+V2I-01-0017 cây con, chỉ lá
+V2I-01-0032 chỉ hoa
+V2I-01-0060 chỉ lá
+V2I-01-0065 quá xa
+V2I-01-0067 quá xa
+V2W-01-0057 quá xa
+V2I-12-0039 quá xa
+V2W-12-0004 quá xa
+V2W-12-0005 quả dạng ớt chuông
+V2W-12-0015 quá xa
+V2W-12-0036 tranh/ảnh ghép, có quả bơ
+V2W-12-0041 ớt chuông
+V2W-12-0050 sạp nhiều thứ, ớt không nổi bật
+V2W-12-0105 chỉ lá, quá xa
+V2W-12-0220 quá xa
+V2I-27-0008 quả hỏng, không rõ
+V2I-27-0047 quá xa
