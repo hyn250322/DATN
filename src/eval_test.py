@@ -14,6 +14,12 @@ Chạy: python -I src/eval_test.py --run_dir runs/<run> --threshold_name can_ban
   Logits lưu ngay sau suy luận -> <run_dir>/test_ext/logits.npz, rồi mới phân tích (src/phan_tich_test.py) và ghi
   docs/test_result.md. --tu_logits: CHỈ tính lại báo cáo từ logits.npz đã lưu, không đọc ảnh nào.
   python -I src/eval_test.py --run_dir runs/b1-aug-manh --tap test_ext --confirm-final
+
+--tap test_v2 (v2, người dùng yêu cầu 2026-12-08): ảnh Flickr CC đã khóa trong docs/test_v2_lock.md (src/test_v2_lock.py).
+  Trước khi mở ảnh: kiểm SHA-256 danh sách + từng tệp khớp khóa, và docs/freeze_v2.md phải tồn tại (chỉ chạy sau khi
+  freeze v2). Một lần cho mỗi (checkpoint sha256, tập), log data_meta/test_runs.csv. Ngưỡng của mỗi model lấy từ freeze
+  tương ứng: --thresholds data_meta/thresholds.json (v1) hoặc data_meta/thresholds_v2.json (v2).
+  python -I src/eval_test.py --run_dir runs/<run> --tap test_v2 --thresholds <tệp ngưỡng> --report <md> --confirm-final
 """
 import argparse
 import csv
@@ -82,7 +88,7 @@ def main(argv=None):
     ap.add_argument("--checkpoint", default="best.pt")
     ap.add_argument("--thresholds", default=str(ROOT / "data_meta/thresholds.json"))
     ap.add_argument("--threshold_name", help="khóa trong thresholds.json['nguong'] đã CHỐT (bắt buộc với --tap own_test)")
-    ap.add_argument("--tap", default="own_test", choices=["own_test", "test_ext"])
+    ap.add_argument("--tap", default="own_test", choices=["own_test", "test_ext", "test_v2"])
     ap.add_argument("--tu_logits", action="store_true", help="test_ext: chỉ tính lại báo cáo từ logits.npz đã lưu")
     ap.add_argument("--report", default=str(ROOT / "docs/test_result.md"))
     ap.add_argument("--meta", default=None, help="mặc định data_meta/own_metadata.csv")
@@ -91,7 +97,7 @@ def main(argv=None):
     ap.add_argument("--confirm-final", dest="confirm_final", action="store_true",
                     help="xác nhận đây là lần chạy test DUY NHẤT cho bản mô hình đã chốt")
     args = ap.parse_args(argv)
-    if args.tap == "test_ext":
+    if args.tap in ("test_ext", "test_v2"):
         return run_test_ext(args)
     if not args.threshold_name:
         ap.error("--tap own_test cần --threshold_name")
@@ -203,12 +209,24 @@ def test_ext_rows():
     return sorted(rows, key=lambda r: r["image_id"])
 
 
+TV2_ROOTS = {"TV2": {"prefix": "data/raw/test_v2", "root": "data/raw/test_v2"}}
+
+
+def test_v2_rows():
+    """Chỉ trả dòng khi danh sách + từng tệp khớp docs/test_v2_lock.md và đã có docs/freeze_v2.md."""
+    import test_v2_lock
+    if not (ROOT / "docs/freeze_v2.md").exists():
+        raise SystemExit("từ chối: chưa có docs/freeze_v2.md (test_v2 chỉ chạy sau khi freeze v2). Không đọc ảnh nào.")
+    rows = test_v2_lock.kiem()
+    return [{**r, "tu_khoa": r["khoa"], "bo_nguon": "TV2"} for r in sorted(rows, key=lambda r: r["image_id"])]
+
+
 @torch.no_grad()
 def ext_logits(model, cfg, rows, device, batch_size=32):
     from data_common import resolve_path
     from eval_dev_ext import EXT_ROOTS
     dc = cfg["data_config"]
-    ds = ImageRows([resolve_path(r, EXT_ROOTS) for r in rows], [0] * len(rows),
+    ds = ImageRows([resolve_path(r, {**EXT_ROOTS, **TV2_ROOTS}) for r in rows], [0] * len(rows),
                    build_transforms(cfg["img_size"], dc["mean"], dc["std"], train=False))
     dl = torch.utils.data.DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=0)
     parts = []
@@ -222,16 +240,17 @@ def run_test_ext(args):
     import phan_tich_test as pt
     from eval_dev_ext import dev_rows
     run_dir = Path(args.run_dir)
-    out = run_dir / "test_ext"
+    tap = args.tap
+    out = run_dir / tap
     ck_path = run_dir / args.checkpoint
     sha = file_sha256(ck_path)
     th = json.loads(Path(args.thresholds).read_text(encoding="utf-8"))
     T, t_cao, t_thap = float(th["temperature"]), float(th["che_do_3_muc"]["t_cao"]), float(th["che_do_3_muc"]["t_thap"])
     log = read_runs(args.test_runs)
-    prev = [r for r in log if r["checkpoint_sha256"] == sha and r.get("tap") == "test_ext"]
+    prev = [r for r in log if r["checkpoint_sha256"] == sha and r.get("tap") == tap]
     if args.tu_logits:
         if not prev or not (out / "logits.npz").exists():
-            raise SystemExit("chưa có lần chạy test_ext / logits.npz cho checkpoint này")
+            raise SystemExit(f"chưa có lần chạy {tap} / logits.npz cho checkpoint này")
         entry = prev[0]
         z = np.load(out / "logits.npz", allow_pickle=False)
         assert str(z["checkpoint_sha256"]) == sha
@@ -241,15 +260,17 @@ def run_test_ext(args):
         lo = z["logits"]
     else:
         if not args.confirm_final:
-            raise SystemExit("từ chối: cần --confirm-final (test_ext chỉ chạy một lần cho mô hình chốt). Không đọc ảnh nào.")
+            raise SystemExit(f"từ chối: cần --confirm-final ({tap} chỉ chạy một lần cho mô hình chốt). Không đọc ảnh nào.")
         if prev:
-            raise SystemExit(f"từ chối: checkpoint này đã chạy test_ext ({prev[0]['thoi_gian']}, {prev[0]['trang_thai']}). "
+            raise SystemExit(f"từ chối: checkpoint này đã chạy {tap} ({prev[0]['thoi_gian']}, {prev[0]['trang_thai']}). "
                              f"Dùng --tu_logits để tính lại từ logits đã lưu.")
-        rows = [{k: r.get(k, "") for k in ROW_KEYS} | {"bo_nguon": "EXT", "duong_dan": r["duong_dan"]} for r in test_ext_rows()]
+        src_rows = test_ext_rows() if tap == "test_ext" else test_v2_rows()
+        rows = [{k: r.get(k, "") for k in ROW_KEYS} | {"bo_nguon": r["bo_nguon"], "duong_dan": r["duong_dan"]}
+                for r in src_rows]
         entry = {"thoi_gian": datetime.datetime.now().isoformat(timespec="seconds"), "run": run_dir.name,
                  "checkpoint": args.checkpoint, "checkpoint_sha256": sha,
                  "nguong": f"T={T};t_cao={t_cao};t_thap={t_thap}", "n_trong": sum(r["class_id"] != "oos" for r in rows),
-                 "n_oos": sum(r["class_id"] == "oos" for r in rows), "trang_thai": "bat_dau", "tap": "test_ext"}
+                 "n_oos": sum(r["class_id"] == "oos" for r in rows), "trang_thai": "bat_dau", "tap": tap}
         write_runs(args.test_runs, log + [entry])  # ghi TRƯỚC khi đọc ảnh
         device = pick_device(args.device)
         model, cfg, _ = load_model(run_dir, args.checkpoint, device)
@@ -266,7 +287,7 @@ def run_test_ext(args):
         print(f"đã lưu {out / 'logits.npz'} ({lo.shape})", flush=True)
     ck = torch.load(ck_path, map_location="cpu", weights_only=False)
     classes = ck["classes"]
-    res = pt.phan_tich(rows, lo, classes, T, t_cao, t_thap, out, "test_ext")
+    res = pt.phan_tich(rows, lo, classes, T, t_cao, t_thap, out, tap)
     # cùng mã, cùng ngưỡng trên dev_ext (đệm logits) và val_sạch (đệm logits) để so sánh
     dr = dev_rows()
     zd = np.load(run_dir / "cache/dev_ext.npz", allow_pickle=False)
