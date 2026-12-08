@@ -130,3 +130,11 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
   1 cà chua 50; 2 cà rốt 50; 3 khoai tây 79; 4 hành tây 35; 5 tỏi 89; 6 dưa leo 30; 7 bí đỏ 114; 8 bắp cải 39; 9 súp lơ xanh 31; 10 súp lơ trắng 25; 11 cà tím 50; 12 ớt 150; 13 khổ qua 17; 14 bầu 27; 15 củ cải trắng 3; 16 khoai lang 1; 17 rau muống 19; 18 chuối 22; 19 cam 16; 20 xoài 33; 21 dưa hấu 23; 22 thanh long 26; 23 dứa 43; 24 đu đủ 30; 25 ổi 39; 26 chôm chôm 39; 27 mít 50; 28 sầu riêng 78; 29 nhãn 0; 30 vải 8.
   Lớp yếu (trần 150): khoai tây 79, tỏi 89, bí đỏ 114, ớt 150, bầu 27, củ cải trắng 3, sầu riêng 78 — chỉ ớt đạt mục tiêu
   100–150; các lớp còn lại thiếu vì ứng viên phần lớn là ảnh hoa/lá/món nấu. Lớp thường: 0–50 (mục tiêu 30–50).
+
+## 3. Train v2 trên Kaggle (đang làm)
+
+- 2026-12-09 00:16 đẩy phiên bản mới dataset datn-code (train.py --extra_csv, v2_train_extra.csv); ≈ 00:55 tạo dataset
+  Private datn-v2-extra (1216 ảnh ok + v2_train_extra.csv; 428 MB; trạng thái ready, có wikimedia/ và inaturalist/).
+- 01:01 push kernel datn-b-v2-aug-manh-bo-sung (cấu hình B1: mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0.1,
+  15 epoch, patience 4, seed 42; train = train cũ + ảnh bổ sung; val_sạch như cũ; T4).
+- 01:01–01:24 kernel ở QUEUED > 20 phút → dừng, nhờ người dùng bấm chạy trên web (theo quy tắc prompt).
