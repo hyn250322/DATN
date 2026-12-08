@@ -138,3 +138,11 @@ Bắt đầu 2026-12-08. Không sửa model v1 (runs/b1-aug-manh), docs/freeze.m
 - 01:01 push kernel datn-b-v2-aug-manh-bo-sung (cấu hình B1: mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0.1,
   15 epoch, patience 4, seed 42; train = train cũ + ảnh bổ sung; val_sạch như cũ; T4).
 - 01:01–01:24 kernel ở QUEUED > 20 phút → dừng, nhờ người dùng bấm chạy trên web (theo quy tắc prompt).
+
+## 5. Quy tắc chọn model cho app (CHỐT 2026-12-09 01:40, TRƯỚC khi có bất kỳ số nào của v2 và trước test_v2)
+
+- Số so sánh: trên dev_ext, top-1 (182 ảnh trong phạm vi) và (a)+(b) của chế độ 3 mức (a = chấp nhận đúng,
+  b = "có thể là" có nhãn đúng trong top-3), mỗi model với T và t_cao/t_thap của chính nó
+  (v1: data_meta/thresholds.json — top-1 0,797, (a)+(b) 78,6%; v2: data_meta/thresholds_v2.json, cùng quy tắc chọn).
+- Chọn v2 nếu top-1(v2) ≥ top-1(v1) VÀ (a)+(b)(v2) ≥ (a)+(b)(v1); ngược lại giữ v1. So sánh trên số chưa làm tròn.
+- test_v2 KHÔNG dùng để chọn: chạy một lần cho cả hai model sau khi đã chốt lựa chọn, chỉ để báo cáo.
