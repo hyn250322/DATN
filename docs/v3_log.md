@@ -264,5 +264,6 @@ OOS lọt v2 + 5 điểm; ngược lại giữ v2."
 - versionName 1.2.0 (versionCode 4), kPhienBanApp '1.2.0'; test Dart model_config/giới thiệu đổi sang 3.0.0 /
   v3-aug-manh-bo-sung. pytest 131 passed; dart format không đổi tệp; flutter analyze không lỗi; flutter test 141 passed.
 - APK release `app/build/app/outputs/flutter-apk/app-release.apk` (55 243 614 byte, SHA-256 `5cb92132…`), aapt:
-  versionName 1.2.0, versionCode 4; model trong APK đúng SHA-256 trên. Chưa cài lên điện thoại (adb không thấy thiết
-  bị lúc build); chưa đo lại trên điện thoại.
+  versionName 1.2.0, versionCode 4; model trong APK đúng SHA-256 trên. Lúc build adb không thấy thiết bị; 2026-12-09
+  18:13 (người dùng yêu cầu "cài đi") cài qua adb lên Xiaomi 2406APNFAG: `adb install -r` Success, dumpsys versionName
+  1.2.0 / versionCode 4; mở app chạy (có pid), logcat không có FATAL. Chưa đo lại trên điện thoại.
