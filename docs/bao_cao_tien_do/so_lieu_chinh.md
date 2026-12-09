@@ -65,7 +65,7 @@ Ràng buộc khi chọn ngưỡng trên dev_ext: OOS nhận thẳng ≤ 15%, OOS
 | dev_ext | v1 | 0,797 [0,736; 0,852] | 0,912 | 36,8% | 78,6% | 13,6% | 50,0% | 0,731 | docs/test_result.md, docs/test_v2_result.md |
 | test_ext | v1 | 0,746 [0,705; 0,788] | 0,851 | 37,3% | 74,1% | 4,4% | 45,9% | 0,764 | docs/test_result.md |
 | test_ext (tham khảo) | v2 | 0,834 [0,798; 0,869] | 0,935 | 37,3% | 72,3% | 2,9% | 31,1% | 0,811 | docs/test_ext_result_v2.md |
-| test_v2 | v1 | 0,841 [0,803; 0,876] | | | 81,6% | 9,4% | 57,9% | 0,796 | docs/test_v2_result.md |
+| test_v2 | v1 | 0,841 [0,803; 0,876] | 0,893 | 50,5% | 81,6% | 9,4% | 57,9% | 0,796 | docs/test_v2_result.md |
 | test_v2 | v2 | 0,878 [0,846; 0,908] | 0,960 | 45,0% | 80,6% | 1,3% | 31,1% | 0,856 | docs/test_v2_result.md, docs/v3_log.md §6 |
 | test_v2 | v3 | 0,893 [0,861; 0,923] | 0,963 | 52,2% | 79,9% | 2,6% | 41,8% | 0,823 | docs/test_v2_result_v3.md, runs/v3-aug-manh-bo-sung/test_v2/metrics.json |
 | dev_ext | v3 | 0,852 [0,797; 0,896] | 0,929 | 47,8% | 75,3% | 4,4% | 49,1% | 0,783 | docs/v3_log.md §3 |
@@ -90,7 +90,7 @@ So theo cặp (bootstrap 2000 lần, rng 42):
 | Mít/sầu riêng theo dạng, v3 test_v2 | mít nguyên quả 12/12, mít múi 1/2; sầu riêng nguyên quả 5/6, múi 8/9 | docs/test_v2_result_v3.md §2d |
 | Lớp yếu v1, test_ext (đúng/n) | bầu 2/14, bí đỏ 2/11, củ cải trắng 3/11, khoai tây 5/11, tỏi 5/11, ớt 6/13, sầu riêng 8/18 | docs/test_result.md §2a |
 | Lớp yếu v3, test_v2 (đúng/n) | bầu 1/9, rau muống 4/6, ổi 6/10, khổ qua 11/15 | docs/test_v2_result_v3.md §2a |
-| Phân tích lỗi v1 test_ext (62 ảnh) | A giống/kiểu khác train 22; B bối cảnh/vật che 22; D màu/hình trùng lớp khác 7; C đã cắt/bóc/chế biến 6; E ảnh bất thường 3; F nhãn đáng ngờ 2 | docs/phan_tich_loi_test_ext.csv |
+| Phân tích lỗi v1 test_ext: 58/101 ảnh sai top-1 (7 lớp yếu nhất) + 4 ảnh ngoài phạm vi bị nhận thẳng | 58 ảnh: A giống/kiểu khác train 22; B bối cảnh/vật che 22; C đã cắt/bóc/chế biến 6; D màu/hình trùng lớp khác 3; E ảnh bất thường 3; F nhãn đáng ngờ 2. 4 ảnh ngoài phạm vi: D | docs/phan_tich_loi_test_ext.csv |
 
 ## 8. Chọn model
 

@@ -26,7 +26,7 @@ Máy: Xiaomi đã cài **NutriLens 1.2.1** (model v3). Tên nút và màn lấy 
 | Nhận | EXT-30-0019.jpg | vải | 0,9990 → nhận | Judgefloro, CC0 |
 | Có thể là | EXT-11-0002.jpg | cà tím | 0,9824 → có thể là (top-1 đúng) | Fructibus, CC0 |
 | Có thể là | EXT-16-0004.jpg | khoai lang | 0,9372 → có thể là (top-1 đúng) | Fructibus, CC0 |
-| Từ chối | EXT-OOS-0160.jpg | bàn tay cầm điện thoại | 0,3869 → từ chối | Disabled And Here/Gritchelle Fallesgon, CC BY 4.0 |
+| Từ chối | EXT-OOS-0160.jpg | hai bàn tay cầm đồ chơi bấm | 0,3869 → từ chối | Disabled And Here/Gritchelle Fallesgon, CC BY 4.0 |
 | Từ chối | EXT-OOS-0126.jpg | củ dền | 0,3238 → từ chối | pamsai, CC BY-SA 2.0 |
 | Từ chối | EXT-OOS-0062.jpg | na | 0,5325 → từ chối | Judgefloro, CC0 |
 

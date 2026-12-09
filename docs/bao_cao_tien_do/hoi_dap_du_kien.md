@@ -8,10 +8,20 @@ Mỗi câu trả lời có dẫn tệp nguồn; bảng số đầy đủ ở `so
 
 Val cùng phân bố với train: cùng 5 bộ Kaggle, cùng phông nền và cùng cách chụp. Riêng bộ S4 gần như chụp ở một chợ, trong một phiên. Ngay cả sau khi bỏ 1 203 ảnh val gần trùng train, val_sạch vẫn đạt 0,978. Như vậy val chủ yếu đo khả năng nhận lại cùng bối cảnh chụp (docs/gioi_han_du_lieu.md).
 
-test_ext là ảnh Wikimedia/iNaturalist của các tác giả khác, chụp ngoài đời: v1 đạt top-1 0,746 (docs/test_result.md). Phân tích 62 ảnh lỗi cho thấy phần lớn thuộc 2 nhóm (docs/phan_tich_loi_test_ext.csv):
+test_ext là ảnh Wikimedia/iNaturalist của các tác giả khác, chụp ngoài đời: v1 đạt top-1 0,746 (docs/test_result.md). v1 sai top-1 101/397 ảnh trong phạm vi.
 
-- giống hoặc kiểu quả khác train: 22 ảnh;
-- bối cảnh hoặc vật che: 22 ảnh.
+Em đã xem và phân loại nguyên nhân cho 58/101 ảnh sai đó, là toàn bộ ảnh sai của 7 lớp yếu nhất: khoai tây, tỏi, bí đỏ, ớt, bầu, củ cải trắng, sầu riêng (docs/phan_tich_loi_test_ext.csv):
+
+| Nhóm nguyên nhân | Số ảnh |
+|---|---|
+| A. Giống / kiểu khác train | 22 |
+| B. Bối cảnh / vật che | 22 |
+| C. Đã cắt / bóc / chế biến | 6 |
+| D. Màu / hình trùng lớp khác | 3 |
+| E. Ảnh bất thường | 3 |
+| F. Nhãn đáng ngờ | 2 |
+
+Ngoài ra em xem thêm 4 ảnh ngoài phạm vi bị nhận thẳng; cả 4 đều thuộc nhóm D. 43 ảnh sai của các lớp còn lại chưa phân loại, nên tỉ lệ trên không đại diện cho mọi lỗi.
 
 Hình h3 minh họa khoảng cách này.
 
@@ -44,7 +54,7 @@ Có hai điểm phải nói rõ:
 
 Em chọn v2 **sau khi đã xem test_v2**. Đây là quyết định ngoài quy tắc và được ghi nguyên văn trong docs/v2_log.md §9.
 
-*v2 → v3.* v3 bổ sung ảnh có mục tiêu cho 6 lớp yếu. v3 được chọn đúng theo quy tắc chốt trước trên dev_ext, trước khi chạy test_v2 (docs/v3_log.md §4).
+*v2 → v3.* v3 bổ sung ảnh có mục tiêu cho 6 lớp. v3 được chọn đúng theo quy tắc chốt trước trên dev_ext, trước khi chạy test_v2 (docs/v3_log.md §4). Bằng chứng thứ tự: commit `785a1ed` ghi quyết định lúc 16:57 ngày 09/12, test_v2 chạy lúc 17:10 (data_meta/test_runs.csv).
 
 **5. v3 có tốt hơn v2 không?**
 
@@ -58,7 +68,7 @@ Các lớp được bổ sung có cải thiện, ví dụ khoai lang 5/12 → 11
 
 **6. App xử lý ảnh không phải rau quả thế nào?**
 
-Không có lớp "khác". Thử thêm lớp này (B2) thì kết quả kém hơn B1: −0,5 [−4,9; +3,8]. App dùng độ tin cậy sau hiệu chỉnh nhiệt độ để chia 3 mức:
+Không có lớp "khác". Thử thêm lớp này (B2) thì không cải thiện: top-1 −0,5 [−4,9; +3,8] không có ý nghĩa thống kê, AUROC từ chối trên dev_ext ngang B1 (0,728 so với 0,731; docs/model_comparison.md §9). App dùng độ tin cậy sau hiệu chỉnh nhiệt độ để chia 3 mức:
 
 - ≥ 0,9907: nhận;
 - từ 0,8733 đến dưới 0,9907: "có thể là" (hiện 3 lớp đứng đầu để người dùng chọn);
