@@ -1,0 +1,53 @@
+{
+ "_trang_thai": "v3 bước 3 (2026-12-09): T và ngưỡng chọn tự động theo đúng quy tắc v1/v2; bước 4 chọn v3 cho app (docs/v3_log.md mục 4)",
+ "_mo_hinh": "v3-aug-manh-bo-sung (mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0.1, train cũ + data_meta/v3_train_tong.csv: 1212 ảnh bổ sung v2 (trừ 4 ảnh nhiễu) + 350 ảnh bổ sung v3)",
+ "_che_do_mac_dinh": "che_do_3_muc",
+ "_mac_dinh_tam_thoi": "can_bang",
+ "_ghi_chu": "T khớp trên toàn bộ val_sạch (src/eval_dev_ext.py). t_cao, t_thap và can_bang chọn và đo trên CHÍNH dev_ext (182 ảnh trong phạm vi, 51 ảnh ngoài phạm vi / 19 nhóm) -> số đi kèm lạc quan; số không thiên lệch chỉ có trên test_v2. Ngưỡng dùng đúng T này với nguyên độ chính xác (không làm tròn).",
+ "_diem": "msp = max softmax(logits / temperature) trên 30 lớp",
+ "_nguon": "runs/v3-aug-manh-bo-sung/dev_ext/summary.json (ba_muc, nguong.msp)",
+ "temperature": 0.5920504356133724,
+ "che_do_3_muc": {
+  "t_cao": 0.9906945836700846,
+  "t_thap": 0.873337004208445,
+  "quy_tac_hien_thi": "msp >= t_cao -> chấp nhận (hiện top-1); t_thap <= msp < t_cao -> 'có thể là' (hiện top-3); msp < t_thap -> từ chối",
+  "cach_chon": "OOS chấp nhận thẳng <= 15%, OOS lọt (chấp nhận + có thể là) <= 50% (trọng số nhóm); tối đa (a)+(b) trong phạm vi; chọn trên CHÍNH dev_ext",
+  "tren_dev_ext": {
+   "trong_pham_vi": {
+    "n": 182,
+    "a_chap_nhan_dung": 0.47802197802197804,
+    "chap_nhan_sai": 0.0,
+    "b_co_the_la_dung_top3": 0.27472527472527475,
+    "co_the_la_khong_co_trong_top3": 0.005494505494505495,
+    "c_tu_choi": 0.24175824175824176,
+    "a_cong_b": 0.7527472527472527
+   },
+   "ngoai_pham_vi": {
+    "n": 51,
+    "chap_nhan": 0.04385964912280703,
+    "co_the_la": 0.44736842105263175,
+    "tu_choi": 0.5087719298245615,
+    "khong_trong_so": {
+     "chap_nhan": 2,
+     "co_the_la": 22,
+     "tu_choi": 27
+    }
+   }
+  }
+ },
+ "nguong": {
+  "can_bang": {
+   "gia_tri": 0.9867584073955029,
+   "che_do": "2 mức, chỉ để tham khảo",
+   "cach_chon": "cực đại TPR − FPR (Youden J) trên dev_ext",
+   "tren_dev_ext": {
+    "cach_chon": "cực đại TPR − FPR (Youden J) trên dev_ext",
+    "nguong": 0.9867584073955029,
+    "tpr": 0.554945054945055,
+    "fpr_oos": 0.04385964912280702,
+    "acc_anh_chap_nhan": 0.9801980198019802,
+    "n_chap_nhan": 101
+   }
+  }
+ }
+}

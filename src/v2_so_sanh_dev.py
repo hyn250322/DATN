@@ -1,4 +1,4 @@
-"""v2: so sánh v1 (b1-aug-manh) và v2 (v2-aug-manh-bo-sung) theo cặp (cùng ảnh), CHỈ từ logits đã lưu (không đọc ảnh).
+"""So sánh hai model theo cặp (mặc định v1 b1-aug-manh và v2 v2-aug-manh-bo-sung; v3: --cu v2 --moi v3) (cùng ảnh), CHỈ từ logits đã lưu (không đọc ảnh).
 
 --tap dev_ext (bước 4–5): T, t_cao/t_thap của mỗi model lấy từ runs/<run>/dev_ext/summary.json; logits
   runs/<run>/cache/dev_ext.npz.
@@ -10,8 +10,8 @@ Tính lại và assert khớp số đã báo (summary.json / test_v2/metrics.jso
     (t_thap <= msp < t_cao) có nhãn đúng trong top-3;
   - ngoài phạm vi (lấy lại NHÓM tu_khoa, mỗi nhóm trọng số 1): tỉ lệ lọt (chấp nhận + có thể là), chấp nhận thẳng.
 
-Chạy: python -I src/v2_so_sanh_dev.py [--tap dev_ext|test_v2]
-Đầu ra: runs/v2-aug-manh-bo-sung/<tap>/so_cap_v1.json
+Chạy: python -I src/v2_so_sanh_dev.py [--tap dev_ext|test_v2] [--cu v1|v2] [--moi v2|v3]
+Đầu ra: runs/<run của --moi>/<tap>/so_cap_<--cu>.json (mặc định runs/v2-aug-manh-bo-sung/<tap>/so_cap_v1.json)
 """
 import argparse
 import csv
@@ -22,8 +22,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-V1, V2 = "b1-aug-manh", "v2-aug-manh-bo-sung"
-TH = {V1: "thresholds.json", V2: "thresholds_v2.json"}
+V1, V2, V3 = "b1-aug-manh", "v2-aug-manh-bo-sung", "v3-aug-manh-bo-sung"
+TH = {V1: "thresholds.json", V2: "thresholds_v2.json", V3: "thresholds_v3.json"}
+TEN = {"v1": V1, "v2": V2, "v3": V3}
+CU, MOI = "v1", "v2"  # nhãn khóa trong json, đặt lại ở main()
 N_BOOT, SEED = 2000, 42
 
 
@@ -86,7 +88,7 @@ def cap_nhom(g, a, b):
     rng = np.random.default_rng(SEED)
     idx = rng.integers(0, len(ks), size=(N_BOOT, len(ks)))
     h = (mb[idx] - ma[idx]).mean(1)
-    return {"n_anh": len(a), "n_nhom": len(ks), "v1": ma.mean(), "v2": mb.mean(), "hieu_v2_tru_v1": mb.mean() - ma.mean(),
+    return {"n_anh": len(a), "n_nhom": len(ks), CU: ma.mean(), MOI: mb.mean(), f"hieu_{MOI}_tru_{CU}": mb.mean() - ma.mean(),
             "ci95": [float(np.percentile(h, 2.5)), float(np.percentile(h, 97.5))]}
 
 
@@ -95,31 +97,36 @@ def cap(a, b):
     rng = np.random.default_rng(SEED)
     idx = rng.integers(0, len(a), size=(N_BOOT, len(a)))
     h = (b[idx] - a[idx]).mean(1)
-    return {"n": len(a), "v1": a.mean(), "v2": b.mean(), "hieu_v2_tru_v1": b.mean() - a.mean(),
+    return {"n": len(a), CU: a.mean(), MOI: b.mean(), f"hieu_{MOI}_tru_{CU}": b.mean() - a.mean(),
             "ci95": [float(np.percentile(h, 2.5)), float(np.percentile(h, 97.5))],
-            "chi_v1_dung": int(((a == 1) & (b == 0)).sum()), "chi_v2_dung": int(((a == 0) & (b == 1)).sum())}
+            f"chi_{CU}_dung": int(((a == 1) & (b == 0)).sum()), f"chi_{MOI}_dung": int(((a == 0) & (b == 1)).sum())}
 
 
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--tap", default="dev_ext", choices=["dev_ext", "test_v2"])
-    tap = ap.parse_args(argv).tap
-    r1, o1, n1 = chi_tiet(V1, tap)
-    r2, o2, n2 = chi_tiet(V2, tap)
+    ap.add_argument("--cu", default="v1", choices=sorted(TEN))
+    ap.add_argument("--moi", default="v2", choices=sorted(TEN))
+    a = ap.parse_args(argv)
+    global CU, MOI
+    tap, CU, MOI = a.tap, a.cu, a.moi
+    assert CU != MOI
+    r1, o1, n1 = chi_tiet(TEN[CU], tap)
+    r2, o2, n2 = chi_tiet(TEN[MOI], tap)
     assert set(r1) == set(r2) and set(o1) == set(o2), "hai run khác tập ảnh"
     ids, oid = sorted(r1), sorted(o1)
     g = [o1[i][0] for i in oid]
     out = {"tap": tap,
            "cach_tinh": f"bootstrap theo cặp {N_BOOT} lần, numpy default_rng({SEED}); trong phạm vi lấy lại ảnh, ngoài phạm "
                         "vi lấy lại nhóm tu_khoa (mỗi nhóm trọng số 1); mỗi model dùng T, t_cao, t_thap của chính nó",
-           "v1": V1, "v2": V2,
+           CU: TEN[CU], MOI: TEN[MOI],
            "top1": cap([r1[i][0] for i in ids], [r2[i][0] for i in ids]),
            "a_cong_b": cap([r1[i][1] for i in ids], [r2[i][1] for i in ids]),
            "oos_lot": cap_nhom(g, [o1[i][1] for i in oid], [o2[i][1] for i in oid]),
            "oos_chap_nhan_thang": cap_nhom(g, [o1[i][2] for i in oid], [o2[i][2] for i in oid]),
-           "nguong_v1": n1, "nguong_v2": n2}
-    p = ROOT / "runs" / V2 / tap / "so_cap_v1.json"
+           f"nguong_{CU}": n1, f"nguong_{MOI}": n2}
+    p = ROOT / "runs" / TEN[MOI] / tap / f"so_cap_{CU}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))

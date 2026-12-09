@@ -143,6 +143,41 @@ số hiện có, ghi rõ hạn chế này; không nới tiêu chí duyệt để
   val đầy đủ top-1 0,9818 (v2 0,9826).
 
 
+## 3. Hiệu chỉnh T, ngưỡng 3 mức, đánh giá dev_ext (2026-12-09)
+
+- `python -I src/eval_dev_ext.py --run_dir runs/v3-aug-manh-bo-sung --device cpu` (OMP_NUM_THREADS=1), cùng mã và quy
+  tắc như v1/v2: T khớp trên toàn val_sạch; t_cao/t_thap theo ba_muc (OOS chấp nhận thẳng ≤ 15%, OOS lọt ≤ 50% trọng số
+  nhóm, tối đa (a)+(b)), chọn trên CHÍNH dev_ext → số lạc quan.
+- v3: T = 0,5921 (v2 0,6098); t_cao = 0,99069 (v2 0,99278); t_thap = 0,87334 (v2 0,85973).
+  Ghi data_meta/thresholds_v3.json (cùng cấu trúc thresholds_v2.json; script sinh kiểm hồi quy trên v2: mọi trường khớp).
+- dev_ext trong phạm vi (n 182):
+
+  | chỉ số | v2 v2-aug-manh-bo-sung | v3 v3-aug-manh-bo-sung |
+  |---|---|---|
+  | top-1 | 0,8352 | 0,8516 [0,797; 0,896] |
+  | top-3 | 0,9286 | 0,9286 |
+  | macro-F1 | 0,8309 | 0,8454 |
+  | ECE sau T / NLL sau T | 0,071 / 0,639 | 0,071 / 0,550 |
+  | AUROC msp (OOS) | 0,7264 | 0,7834 |
+  | (a) chấp nhận đúng | 39,0% | 47,8% |
+  | chấp nhận sai | 0,0% | 0,0% |
+  | (b) có thể là, đúng trong top-3 | 35,7% | 27,5% |
+  | có thể là, không trong top-3 | 0,5% | 0,5% |
+  | (c) từ chối | 24,7% | 24,2% |
+  | **(a)+(b)** | **74,73%** | **75,27%** |
+  | OOS chấp nhận / có thể là / từ chối (trọng số nhóm; số ảnh) | 9,2% (5) / 39,0% (20) / 51,8% (26) | 4,4% (2) / 44,7% (22) / 50,9% (27) |
+  | **OOS lọt** | **48,25%** | **49,12%** |
+
+- So theo cặp (`src/v2_so_sanh_dev.py --cu v2 --moi v3 --tap dev_ext`, runs/v3-aug-manh-bo-sung/dev_ext/so_cap_v2.json;
+  bootstrap 2000, rng 42): top-1 v3 − v2 = +1,6 điểm % [−2,7; +6,0] (chỉ v2 đúng 8, chỉ v3 đúng 11); (a)+(b) +0,5
+  [−4,9; +6,6] (14 / 15); OOS lọt +0,9 [−15,4; +18,4]; OOS chấp nhận thẳng −4,8 [−13,6; +4,4]. Mọi CI chứa 0.
+- Theo lớp nhắm tới (dev_ext, đúng/n, v2 → v3): bí đỏ 5/5 → 5/5; củ cải trắng 2/4 → 2/4; khoai lang 3/6 → 6/6;
+  rau muống 4/4 → 4/4; nhãn 3/6 → 6/6; vải 8/8 → 8/8. Bầu (lớp 14, không bổ sung) 2/8 → 1/8. n mỗi lớp rất nhỏ.
+- Cặp dễ nhầm (tỉ lệ nhầm trong nhóm, dev_ext, v3; v2 trong ngoặc): bông cải xanh–súp lơ 0/10 (0/10); bầu–dưa leo
+  0/13 (0/13); chôm chôm–vải 0/15 (0/15); mít–sầu riêng 0/17 (1/17); nhãn–vải 0/14 (0/14).
+- Mít/sầu riêng theo dạng ảnh (v3; v2 trong ngoặc): mít nguyên quả 2/3 (2/3), mít múi 5/5 (4/5), sầu riêng nguyên quả
+  6/6 (6/6), sầu riêng múi 1/3 (2/3).
+
 ## 4. Quy tắc chọn model cho app (CHỐT 2026-12-09 ≈ 04:25, TRƯỚC khi có bất kỳ số nào của v3 và trước test_v2)
 
 Nguyên văn yêu cầu: "chọn v3 nếu top-1 v3 ≥ top-1 v2 − 1 điểm VÀ (a)+(b) v3 ≥ (a)+(b) v2 − 2 điểm VÀ OOS lọt v3 ≤
@@ -155,3 +190,6 @@ OOS lọt v2 + 5 điểm; ngược lại giữ v2."
   top-1 = 0.8351648351648352; (a)+(b) = 0.7472527472527473; OOS lọt = 0.4824561403508773.
 - Ngưỡng chọn v3: top-1 v3 ≥ 0.8251648351648352; (a)+(b) v3 ≥ 0.7272527472527472; OOS lọt v3 ≤ 0.5324561403508773.
   So trên số chưa làm tròn. test_v2 KHÔNG dùng để chọn.
+- **Kết quả áp quy tắc (2026-12-09 ≈ 17:20, TRƯỚC khi chạy test_v2):**
+  top-1 v3 0.8516483516483516 ≥ 0.8251648351648352 (đạt); (a)+(b) v3 0.7527472527472527 ≥ 0.7272527472527472 (đạt);
+  OOS lọt v3 0.4912280701754388 ≤ 0.5324561403508773 (đạt) → **chọn v3 cho app** (bước 8: tích hợp, APK 1.2.0).
