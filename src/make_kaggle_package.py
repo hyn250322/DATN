@@ -13,7 +13,7 @@ OUT = ROOT / "kaggle_upload"
 ZIP = ROOT / "kaggle_upload.zip"
 DATA_META = ["images_metadata.csv", "classes.csv", "class_weights.csv", "out_of_scope.csv",
              "data_roots_kaggle.json", "train_config.json", "val_audit.csv",
-             "khac_train.csv", "v2_train_extra.csv"]
+             "khac_train.csv", "v2_train_extra.csv", "v3_train_tong.csv"]
 FORBIDDEN_NAMES = {"kaggle.json", "claude.md", ".env"}
 FORBIDDEN_PARTS = {".kaggle", "raw"}
 FORBIDDEN_SUBSTR = ("credentials", "token", "secret")
@@ -34,10 +34,13 @@ def main():
     (OUT / "data_meta").mkdir()
     (OUT / "model").mkdir()
     (OUT / "model_v2").mkdir()
+    (OUT / "model_v3").mkdir()
     files = [(p, OUT / "src" / p.name) for p in sorted((ROOT / "src").glob("*.py"))]
     files += [(ROOT / "data_meta" / n, OUT / "data_meta" / n) for n in DATA_META]
     files += [(ROOT / "model" / n, OUT / "model" / n) for n in ("model_config.json", "labels.csv")]
     files += [(ROOT / "model_v2" / n, OUT / "model_v2" / n) for n in ("model_config.json", "labels.csv")]  # v2
+    files += [(ROOT / "model_v3" / n, OUT / "model_v3" / n) for n in ("model_config.json", "labels.csv")
+              if (ROOT / "model_v3" / n).exists()]  # v3 (có sau khi train)
     files += [(ROOT / "requirements.txt", OUT / "requirements.txt")]
     for src, dst in files:
         if forbidden(src.relative_to(ROOT)):

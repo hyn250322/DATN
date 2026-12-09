@@ -106,12 +106,17 @@ def load_khac_rows(path):
     return sorted(rows, key=lambda r: r["image_id"])
 
 
+EXTRA_BO = {"data/raw/v2_extra/": "V2", "data/raw/v3_extra/": "V3"}
+
+
 def load_extra_rows(path):
-    """v2: ảnh TRAIN bổ sung (data_meta/v2_train_extra.csv, trang_thai = ok), bo_nguon = V2 (data/raw/v2_extra)."""
+    """Ảnh TRAIN bổ sung (trang_thai = ok). v2: data_meta/v2_train_extra.csv; v3: data_meta/v3_train_tong.csv (bổ sung v2
+    trừ 4 ảnh nhiễu + bổ sung v3). bo_nguon theo tiền tố duong_dan: data/raw/v2_extra -> V2, data/raw/v3_extra -> V3."""
     p = Path(path)
     p = p if p.is_absolute() else ROOT / p
     with p.open(encoding="utf-8-sig") as f:
-        rows = [{**r, "bo_nguon": "V2"} for r in csv.DictReader(f) if r["trang_thai"] == "ok"]
+        rows = [{**r, "bo_nguon": next(v for k, v in EXTRA_BO.items() if r["duong_dan"].startswith(k))}
+                for r in csv.DictReader(f) if r["trang_thai"] == "ok"]
     assert rows, f"{p}: không có dòng trang_thai = ok"
     assert all(r["class_id"].isdigit() and 1 <= int(r["class_id"]) <= 30 for r in rows)
     return sorted(rows, key=lambda r: r["image_id"])
