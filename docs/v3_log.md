@@ -18,6 +18,111 @@
 
 ## 1. Dữ liệu train bổ sung v3
 
+### 1.1 Tải ứng viên (src/v3_train_fetch.py, 2026-12-09 04:15–05:21)
+
+- Danh mục Wikimedia kiểm bằng API (list=search ns 14 + categoryinfo): "Cucurbita moschata bell group" (100 tệp, 2
+  danh mục con; butternut), "Cucurbita moschata" (67), "Cucurbita maxima buttercup type" (6), "Sweet potatoes" (168, 8
+  con), "Longan in the Philippines" (90), "Daikon" (154, 14 con), "Ipomoea aquatica in the Philippines" (122),
+  "Litchi chinensis" (75, 16 con). Không có danh mục "Butternut squash" (0 tệp).
+- iNaturalist: C. moschata 122869, C. maxima 122866, nhãn 191503, vải 223964 (ảnh có quả trước rồi tất cả); v2 đã dùng
+  hết 10 trang đầu nên v3 bỏ url đã gặp ngay khi gom và đi tới 40 trang (lần chạy đầu ra +0 do lỗi này, đã sửa).
+  Không lấy iNat cho khoai lang / củ cải / rau muống (v2: gần như toàn ảnh hoa, lá, CLIP loại 69/70, 216/218, 51/71).
+- Openverse (chỉ kết quả Flickr; CC0 / BY / BY-SA / BY-NC): từ khóa trong src/v3_train_fetch.py (OV). Lớp 7 không
+  dùng từ khóa "pumpkin" đơn lẻ.
+- Bỏ khi tải: url đã có (external, test_v2, mọi ứng viên v2); tác giả trùng dev_ext / test_ext / test_v2 (tên, login
+  iNat, user Flickr); tối đa 4 ảnh / tác giả / lớp; cạnh ngắn < 224.
+- Wikimedia trả HTTP 429 (chờ 600 s theo Retry-After) vài lần; không lỗi khác.
+- Kết quả: 1427 ứng viên, 311 MB (data/raw/v3_extra/):
+
+  | lớp | wikimedia | inaturalist | openverse | tổng |
+  |---|---|---|---|---|
+  | 7 bí đỏ | 66 | 92 | 151 | 309 |
+  | 16 khoai lang | 61 | — | 183 | 244 |
+  | 29 nhãn | 1 | 41 | 126 | 168 |
+  | 15 củ cải trắng | 61 | — | 201 | 262 |
+  | 17 rau muống | 0 | — | 141 | 141 |
+  | 30 vải | 61 | 41 | 201 | 303 |
+
+### 1.2 Lọc tự động + duyệt tay đợt 1 (src/v3_train_filter.py, data_meta/v3_train_review.txt)
+
+Lọc tự động (tác giả, sha/pHash ≤ 6 và cosine ≥ 0,95 với train/val/oos_val/de_danh/khac_pool/external/test_v2/ứng viên
+v2, trùng nội bộ, CLIP clip-vit-large-patch14 với nhãn âm; trần 120 ảnh lớp 7, 100 lớp khác, chọn seed 42):
+
+| lớp | ok | loại tự động | dư (vượt trần) |
+|---|---|---|---|
+| 7 | 120 | 132 | 57 |
+| 15 | 99 | 163 | 0 |
+| 16 | 77 | 167 | 0 |
+| 17 | 45 | 96 | 0 |
+| 29 | 45 | 123 | 0 |
+| 30 | 66 | 237 | 0 |
+
+Claude xem toàn bộ contact sheet runs/v3_data/review/ (cả ảnh ok và ảnh dư), loại tay 308 ảnh (lý do từng ảnh trong
+data_meta/v3_train_review.txt): chủ yếu món đã nấu (rau muống xào, súp bí, chè nhãn, oden), chỉ hoa/lá (iNat bí đỏ),
+bí cam kiểu Halloween/bí cảnh/bí trắng/acorn (lớp 7, theo prompt), củ cải đỏ/tím (lớp 15), đồ uống/đóng gói, quá xa,
+nhiều lớp trong ảnh. Còn lại sau duyệt: 7: 50; 15: 41; 16: 39; 17: 6; 29: 22; 30: 51 — mọi lớp dưới mức prompt
+(7: 80–120; khác: 60–100) -> tải đợt 2 (mục 1.3). Không đảo quyết định loại của CLIP (như v2).
+
+### 1.3 Tải đợt 2 (src/v3_train_fetch.py --dot 2, 2026-12-09 06:35–07:33)
+
+Danh mục Wikimedia mới (kiểm bằng API, số tệp theo categoryinfo): Cucurbita maxima kabocha group (47), Ipomoea aquatica
+(145, độ sâu 0 — không lấy danh mục con "Stir fried water spinach"…), Stacks of Chinese water spinach (7), Ipomoea
+aquatica harvest (2), Dimocarpus longan (fruit) (150), Dimocarpus longan (90), Lychees (85), Litchi chinensis (fruit)
+(49). Từ khóa Openverse mới: bảng OV2 trong src/v3_train_fetch.py (nhắm quả/củ nguyên, bó rau sống, chợ). Cùng quy tắc
+bỏ url đã có và tác giả của dev_ext/test_ext/test_v2.
+
+| lớp | wikimedia | openverse | tổng đợt 2 |
+|---|---|---|---|
+| 7 | 20 | 201 | 221 |
+| 15 | — | 55 | 55 |
+| 16 | — | 135 | 135 |
+| 17 | 50 | 221 | 271 |
+| 29 | 51 | 7 | 58 |
+| 30 | 51 | 80 | 131 |
+
+Tổng 871 ảnh; thư mục data/raw/v3_extra 470 MB (cả hai đợt). Openverse nhãn chỉ +7: hầu hết kết quả đã gặp ở đợt 1 /
+v2 hoặc trùng tác giả bị cấm.
+
+### 1.4 Lọc + duyệt tay đợt 2
+
+Lọc tự động chạy lại trên toàn bộ 2298 ứng viên (CLIP tính thêm cho ảnh mới; quyết định duyệt tay đợt 1 giữ nguyên).
+Claude xem bảng runs/v3_data/review_dot2/ (chỉ ảnh đợt 2 còn ok/dư: 7: 135; 15: 15; 16: 27; 17: 41; 29: 17; 30: 39),
+loại tay thêm 191 ảnh (tổng 499 dòng trong data_meta/v3_train_review.txt). Lớp 7 đợt 2 phần lớn là bí cam Halloween,
+bí khắc, tượng bí Kusama, bí cảnh lẫn lộn — đều loại theo prompt. Lớp 17 đợt 2 phần lớn vẫn là rau muống xào.
+Còn lại sau duyệt đợt 2: 7: 71; 15: 44; 16: 47; 17: 16; 29: 30; 30: 84 -> tải đợt 3 (cuối) cho 7, 15, 16, 17, 29.
+
+### 1.5 Tải đợt 3 + duyệt tay đợt 3 + chốt (2026-12-09)
+
+Tải đợt 3 (`--dot 3`, từ khóa WM3/INAT3/OV3 trong src/v3_train_fetch.py), 449 ứng viên:
+wikimedia honeynut +6 (lớp 7), củ cải +35 (lớp 15); iNaturalist rau muống (taxon 164077) +151; Openverse bí đỏ +151,
+khoai lang +106. Openverse trả HTTP 429 liên tục từ ≈ 08:35 (lúc đang gom ứng viên nhãn), mỗi truy vấn chờ 3 × 600 s
+rồi bỏ; đến 15:03 vẫn 429 (thử lại 1 lần bằng curl: 429) -> dừng tiến trình. Nhãn, củ cải, rau muống đợt 3 không có
+phần Openverse (chưa ảnh nào của các lớp này bị tải dở; ứng viên Openverse chỉ ghi sau khi gom xong).
+
+Lọc tự động lại (runs/v3_filter_stdout3.txt), rồi Claude xem runs/v3_data/review_dot3/ (mọi ảnh đợt 3 còn lại sau CLIP),
+loại tay thêm 98 ảnh (tổng file duyệt: 597 dòng): lớp 7 chủ yếu bí cam Halloween, bí cảnh, spaghetti/delicata/acorn,
+mèo/khăn/đồ trang trí; lớp 15 củ tròn hồng, chỉ lá, lẫn quả khác; lớp 16 người chiếm chính, khoai chiên/nghiền, chỉ lá;
+lớp 17 (iNat, cây đang mọc) ảnh quá xa, thưa, cỏ chiếm chính, có chữ chèn. Giữ ảnh rau muống đang mọc rõ lá/thân
+(không có ảnh bó rau ở chợ trong đợt 3).
+
+Chốt (runs/v3_filter_stdout3b.txt): **350 ảnh bổ sung v3**; data_meta/v3_train_tong.csv = v2 ok 1216 − 4 nhiễu + 350
+= 1562 dòng.
+
+| lớp | wikimedia | inaturalist | openverse (Flickr) | tổng v3 | mức prompt | đạt? |
+|---|---|---|---|---|---|---|
+| 7 bí đỏ | 28 | 6 | 46 | 80 | 80–120 | đạt (sát mức dưới) |
+| 15 củ cải trắng | 30 | 0 | 29 | 59 | 60–100 | thiếu 1 |
+| 16 khoai lang | 17 | 0 | 35 | 52 | 60–100 | thiếu 8 |
+| 17 rau muống | 8 | 29 | 8 | 45 | 60–100 | thiếu 15 |
+| 29 nhãn | 8 | 0 | 22 | 30 | 60–100 | thiếu 30 |
+| 30 vải | 43 | 5 | 36 | 84 | 60–100 | đạt |
+
+Giấy phép 350 ảnh: CC BY-NC 2.0 74, CC BY 2.0 65, CC BY-SA 4.0 49, CC BY-SA 2.0 46, CC BY-SA 3.0 41, CC BY-NC 35,
+CC0 15, CC BY 3.0 8, CC BY 4.0 6, CC BY-SA 2.5 4, CC BY 3, khác (bản địa hóa BY/BY-SA) 4.
+Thiếu so với prompt ở 4 lớp: nguồn mở cho ra phần lớn món đã nấu, cây/lá, bí Halloween; Openverse bị chặn ở đợt 3; hạn
+2026-12-11 không cho thêm vòng tải. Quyết định (Claude, không dừng hỏi vì prompt không quy định khi thiếu): train v3 với
+số hiện có, ghi rõ hạn chế này; không nới tiêu chí duyệt để đủ số.
+
 ## 4. Quy tắc chọn model cho app (CHỐT 2026-12-09 ≈ 04:25, TRƯỚC khi có bất kỳ số nào của v3 và trước test_v2)
 
 Nguyên văn yêu cầu: "chọn v3 nếu top-1 v3 ≥ top-1 v2 − 1 điểm VÀ (a)+(b) v3 ≥ (a)+(b) v2 − 2 điểm VÀ OOS lọt v3 ≤
