@@ -123,6 +123,26 @@ Thiếu so với prompt ở 4 lớp: nguồn mở cho ra phần lớn món đã 
 2026-12-11 không cho thêm vòng tải. Quyết định (Claude, không dừng hỏi vì prompt không quy định khi thiếu): train v3 với
 số hiện có, ghi rõ hạn chế này; không nới tiêu chí duyệt để đủ số.
 
+## 2. Train v3 trên Kaggle (2026-12-09)
+
+- Cấu hình giống hệt v2 (kaggle/compare_b.ipynb, RUNS): mobilenetv3_large_100.ra_in1k, aug mạnh, LS 0,1, 15 epoch,
+  patience 4, seed 42, cap 800/lớp/epoch; chỉ khác `--extra_csv data_meta/v3_train_tong.csv` (1212 ảnh bổ sung v2 +
+  350 ảnh v3). Kiểm trên máy trước khi đẩy: load_extra_rows đọc 1562 dòng (V2 1212, V3 350), 0 tệp thiếu, 4 ảnh nhiễu
+  không còn; pytest 131 passed.
+- Dataset Private datn-v3-extra (`kaggle_kernel.py v3_tao`): 350 ảnh ok + v3_train_extra.csv, 27,6 MB; không ảnh
+  test/dev. Gói mã datn-code cập nhật (có v3_train_tong.csv).
+- Lần 1 (15:35, RUNNING ngay): ERROR sau ≈ 2 phút ở cell đầu — tìm thấy 2 thư mục chứa v2_train_extra.csv (dataset
+  datn-v2-extra và data_meta/ của gói mã). Sửa: thư mục ảnh bổ sung phải chứa tệp đánh dấu VÀ thư mục con wikimedia/.
+  Không đổi gì về dữ liệu hay cấu hình train. Lần 2 đẩy 15:40.
+- Lần 2: RUNNING ngay, COMPLETE 16:55 (4510 s ≈ 75 phút, T4). Tải runs/_kaggle_out/v3-aug-manh-bo-sung/v2/
+  ket_qua_v3-aug-manh-bo-sung.zip, giải nén vào runs/v3-aug-manh-bo-sung/.
+- Log: `train=26418 val=6210 cap=800 ...` (= 26072 của v2 − 1216 + 1562: đủ ảnh bổ sung; dòng log in
+  `bo_sung_v2=1212` vì chỉ đếm bo_nguon V2, 350 ảnh V3 nằm trong train=26418). n_train mỗi epoch 20240 (v2 20084).
+  15/15 epoch, best = epoch 15 (như v1, v2).
+- val_sạch (n 5007): top-1 0,9776 (v2 0,9784), top-3 0,9932 (v2 0,9936), macro-F1 0,9753 (v2 0,9762).
+  val đầy đủ top-1 0,9818 (v2 0,9826).
+
+
 ## 4. Quy tắc chọn model cho app (CHỐT 2026-12-09 ≈ 04:25, TRƯỚC khi có bất kỳ số nào của v3 và trước test_v2)
 
 Nguyên văn yêu cầu: "chọn v3 nếu top-1 v3 ≥ top-1 v2 − 1 điểm VÀ (a)+(b) v3 ≥ (a)+(b) v2 − 2 điểm VÀ OOS lọt v3 ≤
