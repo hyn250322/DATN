@@ -21,9 +21,9 @@ void main() {
     expect(c.threshold, m['nguong_lam_viec_tam']['gia_tri']);
     expect(c.tCao, m['che_do_3_muc']['t_cao']);
     expect(c.tThap, m['che_do_3_muc']['t_thap']);
-    expect(c.version, '2.0.0');
-    expect(c.nguonRun, 'v2-aug-manh-bo-sung');
-    expect(c.tepMoHinh, 'v2-aug-manh-bo-sung_fp32.tflite');
+    expect(c.version, '3.0.0');
+    expect(c.nguonRun, 'v3-aug-manh-bo-sung');
+    expect(c.tepMoHinh, 'v3-aug-manh-bo-sung_fp32.tflite');
     expect(c.classOrder, m['thu_tu_lop']);
     expect(c.labels.length, 30);
     expect(c.labels['1'], 'cà chua');

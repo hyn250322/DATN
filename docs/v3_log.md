@@ -245,3 +245,24 @@ OOS lọt v2 + 5 điểm; ngược lại giữ v2."
 - Mít/sầu riêng theo dạng ảnh (v3; v2 giống hệt): mít nguyên quả 12/12, mít múi 1/2, sầu riêng nguyên quả 5/6,
   sầu riêng múi 8/9.
 - Báo cáo đầy đủ: docs/test_v2_result_v3.md.
+
+## 7. 8 ảnh bí đỏ tự chụp (kiểm tra định tính)
+
+- **Chưa chạy được**: data/own/ (trong_pham_vi/, ngoai_pham_vi/) vẫn không có tệp nào (kiểm 2026-12-09 ≈ 17:15).
+  Giả thuyết ghi trước trong docs/kiem_tra_bi_do_tu_chup.md giữ nguyên, không sửa. Khi có ảnh: chạy v1, v2, v3 trên
+  8 ảnh (top-3, MSP, mức 3 mức, kiểu ảnh gán bằng mắt trước khi xem dự đoán) như mô tả trong tệp đó.
+
+## 8. Tích hợp v3 vào app 1.2.0 (bước 4 chọn v3)
+
+- `src/sync_app_assets.py`: APP_MODEL_DIR = model_v3, APP_THRESHOLDS = data_meta/thresholds_v3.json (kiểm T, t_cao,
+  t_thap của config bằng đúng thresholds_v3.json trước khi chép). app/assets/model/: v3-aug-manh-bo-sung_fp32.tflite
+  (d7de15a6…), model_config.json (b282ed1e…), labels.csv (069e45f7…); .tflite v2 trong assets bị thay (bản gốc vẫn ở
+  model_v2/).
+- Fixture Dart app/test/fixtures/ba_muc_dev_ext.json sinh lại từ logits dev_ext của v3 (src/xuat_fixture_ba_muc.py):
+  logic 3 mức Dart khớp Python 233/233 ảnh; đếm mức nhan 89 / coTheLa 73 / tuChoi 71 (cập nhật số đếm cố định trong
+  test/decision_test.dart; v2 là 76/86/71).
+- versionName 1.2.0 (versionCode 4), kPhienBanApp '1.2.0'; test Dart model_config/giới thiệu đổi sang 3.0.0 /
+  v3-aug-manh-bo-sung. pytest 131 passed; dart format không đổi tệp; flutter analyze không lỗi; flutter test 141 passed.
+- APK release `app/build/app/outputs/flutter-apk/app-release.apk` (55 243 614 byte, SHA-256 `5cb92132…`), aapt:
+  versionName 1.2.0, versionCode 4; model trong APK đúng SHA-256 trên. Chưa cài lên điện thoại (adb không thấy thiết
+  bị lúc build); chưa đo lại trên điện thoại.

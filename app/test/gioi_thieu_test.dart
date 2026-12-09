@@ -18,6 +18,6 @@ void main() {
     await t.pumpAndSettle();
     final w = t.widget<Text>(find.byKey(const Key('phien_ban')));
     expect(w.data, contains('Ứng dụng $kPhienBanApp'));
-    expect(w.data, contains('Model ${s.config.version} (v2-aug-manh-bo-sung)'));
+    expect(w.data, contains('Model ${s.config.version} (v3-aug-manh-bo-sung)'));
   });
 }

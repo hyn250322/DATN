@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Model dùng trong app. 2026-12-09: v2 (docs/freeze_v2.md mục 8, quyết định của người dùng sau khi xem test_v2).
+# Model dùng trong app. 2026-12-09 (app 1.2.0): v3 (docs/freeze_v3.md; quy tắc chọn chốt trước, docs/v3_log.md mục 4).
+# v2 (app 1.1.0): APP_MODEL_DIR = "model_v2", APP_THRESHOLDS = "data_meta/thresholds_v2.json" (docs/freeze_v2.md).
 # v1: APP_MODEL_DIR = "model", APP_THRESHOLDS = "data_meta/thresholds.json" (docs/freeze.md).
-APP_MODEL_DIR = "model_v2"
-APP_THRESHOLDS = "data_meta/thresholds_v2.json"
+APP_MODEL_DIR = "model_v3"
+APP_THRESHOLDS = "data_meta/thresholds_v3.json"
 
 
 def sha256(path):

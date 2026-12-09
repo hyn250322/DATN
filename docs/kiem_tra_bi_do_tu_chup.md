@@ -31,4 +31,4 @@ top-3, MSP, mức (chấp nhận / có thể là / từ chối) cho từng ảnh
 
 ## Kết quả
 
-Chưa chạy: chưa có 8 ảnh tự chụp trên máy.
+Chưa chạy: chưa có 8 ảnh tự chụp trên máy. Kiểm lại 2026-12-09 ≈ 17:15 (sau khi có model v3, bước 7 prompt v3): data/own vẫn trống → vẫn chưa chạy.

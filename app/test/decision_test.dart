@@ -100,7 +100,7 @@ void main() {
         expect(d.msp, closeTo(a['msp'] as double, 1e-12), reason: a['id'] as String);
         dem[d.muc] = (dem[d.muc] ?? 0) + 1;
       }
-      expect(dem, {Muc.nhan: 76, Muc.coTheLa: 86, Muc.tuChoi: 71}); // v2 (src/xuat_fixture_ba_muc.py)
+      expect(dem, {Muc.nhan: 89, Muc.coTheLa: 73, Muc.tuChoi: 71}); // v3 (src/xuat_fixture_ba_muc.py)
     });
   });
 

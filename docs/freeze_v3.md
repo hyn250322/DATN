@@ -83,7 +83,7 @@ Báo cáo: `docs/export_report_v3.md`, `docs/export_report_v3_dev_ext.md`. Logit
 
 ## 6. Ứng dụng
 
-Tích hợp v3 vào app 1.2.0 (docs/v3_log.md mục 8).
+Tích hợp v3 vào app 1.2.0 (docs/v3_log.md mục 8). `src/sync_app_assets.py` (APP_MODEL_DIR = model_v3, APP_THRESHOLDS = data_meta/thresholds_v3.json); APK release versionName 1.2.0 (versionCode 4), SHA-256 `5cb92132ebce9bcc86b9a23e01cac8c18d949fd9456db76b5a694e34d8d72d99`.
 
 ## 7. Giới hạn
 

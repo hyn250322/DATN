@@ -1,11 +1,11 @@
 {
- "version": "2.0.0",
- "trang_thai": "CHỐT 2026-12-09 (v2-aug-manh-bo-sung), chọn sau khi xem test_v2",
- "ghi_chu": "Model v2 dùng trong app 1.1.0 (docs/freeze_v2.md mục 8: quyết định sau khi xem test_v2). T và ngưỡng 3 mức chọn trên dev_ext theo đúng quy tắc v1. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
- "nguon_run": "v2-aug-manh-bo-sung",
+ "version": "3.0.0",
+ "trang_thai": "CHỐT 2026-12-09 (v3-aug-manh-bo-sung), chọn theo quy tắc chốt trước trên dev_ext (docs/v3_log.md mục 4)",
+ "ghi_chu": "Model v3 dùng trong app 1.2.0. T và ngưỡng 3 mức chọn trên dev_ext theo đúng quy tắc v1/v2. Mọi thông số tiền xử lý trong app phải đọc từ file này.",
+ "nguon_run": "v3-aug-manh-bo-sung",
  "kien_truc": "mobilenetv3_large_100.ra_in1k",
  "checkpoint_epoch": 15,
- "checkpoint_sha256": "d8b926ce39aebc4a978a2e44917b982e45f9ed2e588ace2dd044f7d1660f31b8",
+ "checkpoint_sha256": "380c32c8fbac15bd3f30c9fb4e8b96f625984f6365687d1894964849031d3ed6",
  "img_size": 224,
  "resize_canh_ngan": 256,
  "crop": "center",
@@ -61,23 +61,23 @@
   "29",
   "30"
  ],
- "nhiet_do_T": 0.609796371769193,
+ "nhiet_do_T": 0.5920504356133724,
  "diem_tu_choi": "msp",
  "cach_tinh_diem": "softmax(logits / nhiet_do_T), lấy giá trị lớn nhất; từ chối nếu < nguong_lam_viec_tam.gia_tri",
  "nguong_lam_viec_tam": {
   "ten": "can_bang",
-  "gia_tri": 0.9805342768825652,
-  "nguon": "data_meta/thresholds_v2.json",
-  "pham_vi_do": "runs/v2-aug-manh-bo-sung/dev_ext/summary.json (ba_muc, nguong.msp)"
+  "gia_tri": 0.9867584073955029,
+  "nguon": "data_meta/thresholds_v3.json",
+  "pham_vi_do": "runs/v3-aug-manh-bo-sung/dev_ext/summary.json (ba_muc, nguong.msp)"
  },
  "che_do_3_muc": {
-  "t_cao": 0.9927839854064561,
-  "t_thap": 0.8597313822648258,
+  "t_cao": 0.9906945836700846,
+  "t_thap": 0.873337004208445,
   "quy_tac_hien_thi": "msp >= t_cao -> chấp nhận (hiện top-1); t_thap <= msp < t_cao -> 'có thể là' (hiện top-3); msp < t_thap -> từ chối",
-  "nguon": "data_meta/thresholds_v2.json"
+  "nguon": "data_meta/thresholds_v3.json"
  },
- "tep_mo_hinh": "v2-aug-manh-bo-sung_fp32.tflite",
- "tep_sha256": "6d473b30de89af8b75ecf17293df9002f6f1e46a9f626523404cb1f89cf79ab1",
+ "tep_mo_hinh": "v3-aug-manh-bo-sung_fp32.tflite",
+ "tep_sha256": "d7de15a67dc842e8f4babe904742e7460f9cae4b9d85b4ca8d4e337c7f5a1444",
  "tep_dinh_dang": "litert",
  "cong_cu_xuat": "litert-torch 0.10.0"
 }
