@@ -193,3 +193,55 @@ OOS lọt v2 + 5 điểm; ngược lại giữ v2."
 - **Kết quả áp quy tắc (2026-12-09 ≈ 17:20, TRƯỚC khi chạy test_v2):**
   top-1 v3 0.8516483516483516 ≥ 0.8251648351648352 (đạt); (a)+(b) v3 0.7527472527472527 ≥ 0.7272527472527472 (đạt);
   OOS lọt v3 0.4912280701754388 ≤ 0.5324561403508773 (đạt) → **chọn v3 cho app** (bước 8: tích hợp, APK 1.2.0).
+
+## 5. Export LiteRT, verify, freeze_v3.md (2026-12-09)
+
+- `make_model_config.py --run_dir runs/v3-aug-manh-bo-sung --version 3.0.0 --thresholds data_meta/thresholds_v3.json
+  --out_dir model_v3` (không đụng model/, model_v2/). Đẩy gói mã (có model_v3/), kernel `export-v3`
+  (kaggle/export_v3.ipynb: chỉ khác export_v2 ở RUN, CFG_DIR, tên zip) → COMPLETE 135 s. SHA-256 best.pt khớp config;
+  lệch logit lớn nhất 8 tensor ngẫu nhiên 5.48e-06. .tflite 17 052 028 byte, SHA-256 d7de15a6….
+- verify_export trên máy (1 luồng): val_sạch 5007 ảnh và dev_ext 233 ảnh trùng top-1 / top-3 / quyết định 3 mức 100%,
+  lệch logit lớn nhất 5.9e-05 / 1.3e-05. Báo cáo docs/export_report_v3.md, docs/export_report_v3_dev_ext.md.
+- docs/freeze_v3.md. Commit 7303cba (trước test_v2).
+
+## 6. test_v2 (một lần) và so theo cặp với v2 (2026-12-09)
+
+**test_v2 đã dùng một lần để so v1–v2; v3 được thiết kế dựa trên kiểm tra thành phần train và ảnh tự chụp, không dựa trên lỗi test_v2.**
+
+- `eval_test.py --run_dir runs/v3-aug-manh-bo-sung --tap test_v2 --thresholds data_meta/thresholds_v3.json
+  --freeze docs/freeze_v3.md --report docs/test_v2_result_v3.md --confirm-final` lúc 2026-12-09T17:10:13 (một lần;
+  data_meta/test_runs.csv trạng thái `xong`). Chạy SAU khi đã áp quy tắc bước 4 và commit (785a1ed) + freeze (7303cba).
+  Logits runs/v3-aug-manh-bo-sung/test_v2/logits.npz (SHA-256 c524d84c…).
+- test_v2 (402 trong / 69 ngoài phạm vi, 19 nhóm), v2 lấy từ lần chạy 03:04:21 (không chạy lại):
+
+  | chỉ số | v2 | v3 | v3 − v2 theo cặp [CI 95%] |
+  |---|---|---|---|
+  | top-1 | 0,8781 [0,846; 0,908] | 0,8930 [0,861; 0,923] | +1,5 điểm [−1,2; +4,2] (chỉ v2 đúng 14, chỉ v3 đúng 20) |
+  | top-3 | 0,9602 | 0,9627 | |
+  | macro-F1 | 0,8607 | 0,8742 | |
+  | ECE / NLL sau T | 0,049 / 0,482 | 0,038 / 0,411 | |
+  | (a) chấp nhận đúng | 45,0% (181) | 52,2% (210) | |
+  | chấp nhận sai | 0,5% (2) | 0,0% (0) | |
+  | (b) có thể là, đúng top-3 | 35,6% (143) | 27,6% (111) | |
+  | (c) từ chối | 18,2% (73) | 19,4% (78) | |
+  | (a)+(b) | 80,6% | 79,9% | −0,7 điểm [−4,5; +2,5] (27 / 24) |
+  | OOS lọt (trọng số nhóm) | 31,1% | 41,8% | **+10,7 điểm [+2,1; +19,7]** |
+  | OOS chấp nhận thẳng | 1,3% | 2,6% | +1,3 [0,0; +4,0] |
+  | AUROC msp (OOS) | 0,856 | 0,823 | |
+
+  (bootstrap theo cặp 2000 lần, rng 42; trong phạm vi lấy lại ảnh, ngoài phạm vi lấy lại nhóm;
+  runs/v3-aug-manh-bo-sung/test_v2/so_cap_v2.json.)
+- Đọc kết quả: top-1 và (a)+(b) của v3 tương đương v2 (CI chứa 0). Ảnh ngoài phạm vi lọt qua của v3 **cao hơn v2 có
+  ý nghĩa thống kê** (+10,7 điểm, CI không chứa 0), dù trên dev_ext hai model gần bằng nhau (49,1% so với 48,2%). Tức
+  là quy tắc chọn trên dev_ext (51 ảnh OOS / 19 nhóm) không phát hiện được khác biệt này. Không đổi lựa chọn (test_v2
+  không dùng để chọn; quy tắc đã chốt trước).
+- Theo lớp (đúng/n, v2 → v3), các lớp bổ sung ảnh: bí đỏ 14/15 → 14/15; củ cải trắng 11/13 → 12/13; khoai lang 5/12 →
+  11/12; rau muống 2/6 → 4/6; nhãn 7/8 → 8/8; vải 6/6 → 6/6. Lớp khác thay đổi: bầu 4/9 → 1/9 (bầu → củ cải trắng 3,
+  → xoài 3, → chuối 2); khoai tây 14 → 12; cà chua 14 → 13; bắp cải 14 → 13; khổ qua 12 → 11; dưa leo 15 → 14;
+  thanh long 14 → 13; dứa 15 → 14; hành tây 14 → 15; chuối 13 → 14; cam 13 → 14; xoài 13 → 15; dưa hấu 10 → 12.
+  Nhầm khoai lang → khoai tây (v2: 6 ảnh, nhiều nhất) không còn trong danh sách nhầm nhiều nhất của v3.
+- Cặp dễ nhầm (tỉ lệ nhầm trong nhóm, test_v2; v3 và v2 giống nhau): bông cải xanh–súp lơ 0/26; bầu–dưa leo 0/24;
+  chôm chôm–vải 0/20; mít–sầu riêng 1/29 (3,4%); nhãn–vải 0/14.
+- Mít/sầu riêng theo dạng ảnh (v3; v2 giống hệt): mít nguyên quả 12/12, mít múi 1/2, sầu riêng nguyên quả 5/6,
+  sầu riêng múi 8/9.
+- Báo cáo đầy đủ: docs/test_v2_result_v3.md.
