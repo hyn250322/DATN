@@ -66,4 +66,7 @@ docs/GIAOVIEC*.md
 !app/assets/avatars/**
 !app/android/app/src/main/res/**/*.png
 !docs/figures/*.png
+!docs/bao_cao_tien_do/hinh/*.png
+# h5 chứa ảnh test_ext của bên thứ ba: chỉ giữ trên máy
+docs/bao_cao_tien_do/hinh/h5_vi_du_loi_test_ext.png
 !app/assets/branding/**
