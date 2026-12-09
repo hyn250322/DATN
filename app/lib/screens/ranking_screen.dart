@@ -54,6 +54,115 @@ class _RankingScreenState extends State<RankingScreen> {
     _load();
   }
 
+  ChatInfo get _dangChon => _dm.firstWhere((c) => c.ma == _chat, orElse: () => _dm.first);
+
+  /// Danh sách chất (cuộn, chia nhóm theo bảng `chat`) mở từ dưới lên; trả về mã chất hoặc null nếu đóng.
+  Future<void> _moDanhSach() async {
+    final ma = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: Mau.nen,
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+      builder: (c) {
+        final dong = <Widget>[];
+        String? nhomTruoc;
+        for (final x in _dm) {
+          if (x.nhom != nhomTruoc) {
+            dong.add(
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
+                child: Text(tenNhomChat(x.nhom).toUpperCase(), style: Chu.nho.copyWith(fontWeight: FontWeight.w700)),
+              ),
+            );
+            nhomTruoc = x.nhom;
+          }
+          final chon = x.ma == _chat;
+          dong.add(
+            ListTile(
+              key: ValueKey('muc_chat_${x.ma}'),
+              title: Text(
+                x.ten,
+                style: TextStyle(fontSize: 17, fontWeight: chon ? FontWeight.w800 : FontWeight.w500, color: Mau.chu),
+              ),
+              subtitle: x.ghiChu == null || x.ghiChu!.isEmpty ? null : Text(x.ghiChu!),
+              trailing: chon ? const Icon(Icons.check_circle, color: Mau.xanh) : Text(x.donVi, style: Chu.phu),
+              onTap: () => Navigator.pop(c, x.ma),
+            ),
+          );
+        }
+        // Không dùng ListView lười: 21 chất, dựng hết để cuộn mượt và test tìm được mọi dòng.
+        return SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: dong),
+        );
+      },
+    );
+    if (ma != null && ma != _chat) _chon(ma);
+  }
+
+  /// Ô chọn chất (chạm để mở danh sách) + nút tròn "ⓘ" mở trang về chất đang chọn.
+  Widget _oChon() {
+    final c = _dangChon;
+    return Row(
+      children: [
+        Expanded(
+          child: Material(
+            color: Mau.trang,
+            borderRadius: BorderRadius.circular(24),
+            child: InkWell(
+              key: const Key('chon_chat'),
+              borderRadius: BorderRadius.circular(24),
+              onTap: _moDanhSach,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('${tenNhomChat(c.nhom)} · ${c.donVi} / 100 g', style: Chu.phu),
+                          const SizedBox(height: 2),
+                          Text(
+                            c.ten,
+                            key: const Key('chat_dang_chon'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Mau.chu),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.keyboard_arrow_down_rounded, size: 32, color: Mau.xanh),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Tooltip(
+          message: 'Về ${c.ten.toLowerCase()}',
+          child: Material(
+            color: Mau.nhan,
+            shape: const CircleBorder(),
+            child: InkWell(
+              key: const Key('mo_chat'),
+              customBorder: const CircleBorder(),
+              onTap: () => moChat(context, widget.services, c.ma),
+              child: const SizedBox(
+                width: 64,
+                height: 64,
+                child: Icon(Icons.info_outline_rounded, size: 34, color: Mau.xanh),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final items = _items;
@@ -75,20 +184,7 @@ class _RankingScreenState extends State<RankingScreen> {
                   style: TextStyle(fontSize: 16, color: Mau.chuPhu),
                 ),
                 const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [for (final c in _dm) ChipChon(c.ten, selected: _chat == c.ma, onTap: () => _chon(c.ma))],
-                ),
-                if (_chat != null)
-                  TextButton.icon(
-                    key: const Key('mo_chat'),
-                    onPressed: () => moChat(context, widget.services, _chat!),
-                    icon: const Icon(Icons.info_outline),
-                    label: Text(
-                      'Về ${_dm.firstWhere((c) => c.ma == _chat, orElse: () => _dm.first).ten.toLowerCase()}',
-                    ),
-                  ),
+                if (_chat != null) _oChon(),
               ],
             ),
           ),

@@ -77,7 +77,11 @@ void main() {
 
   testWidgets('xếp hạng magie: khoai lang 25 có dấu *', (t) async {
     await pump(t, RankingScreen(services: fakeServices()));
-    await t.tap(find.text('Magie'));
+    await t.tap(find.byKey(const Key('chon_chat')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('muc_chat_magie')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('muc_chat_magie')));
     await t.pumpAndSettle();
     expect(find.text('25 mg'), findsWidgets);
     expect(find.byKey(const Key('sao_nguon')), findsOneWidget);

@@ -267,3 +267,14 @@ OOS lọt v2 + 5 điểm; ngược lại giữ v2."
   versionName 1.2.0, versionCode 4; model trong APK đúng SHA-256 trên. Lúc build adb không thấy thiết bị; 2026-12-09
   18:13 (người dùng yêu cầu "cài đi") cài qua adb lên Xiaomi 2406APNFAG: `adb install -r` Success, dumpsys versionName
   1.2.0 / versionCode 4; mở app chạy (có pid), logcat không có FATAL. Chưa đo lại trên điện thoại.
+
+### App 1.2.1 — thiết kế lại màn Xếp hạng (người dùng góp ý sau khi cài 1.2.0, 2026-12-09)
+
+- Góp ý: nút "ⓘ Về …" nhỏ, khó thấy; khối 21 chip chất dinh dưỡng trông bừa → đề xuất danh sách cuộn.
+- Sửa (chỉ giao diện, không đổi model/số liệu): bỏ khối chip; thay bằng ô chọn lớn (nhóm · đơn vị, tên chất 22 pt,
+  mũi tên ▾) mở danh sách cuộn từ dưới lên, chia nhóm Thành phần chính / Vitamin / Khoáng chất / Khác theo bảng `chat`
+  (dấu ✓ ở chất đang chọn, đơn vị bên phải, ghi chú như "tiền chất vitamin A"); nút "ⓘ" tròn 64 px nền màu nhấn đặt
+  cạnh ô chọn (mở trang về chất đang chọn, giữ key `mo_chat`).
+- Test Dart chọn chất qua danh sách mới (screens_test, sao_nguon_test). dart format không đổi tệp; flutter analyze
+  không lỗi; flutter test 141 passed. versionName 1.2.1 (versionCode 5). APK SHA-256 `bce21586…`; cài qua adb lên
+  Xiaomi (versionName 1.2.1), mở app không lỗi FATAL, chụp màn hình Xếp hạng + danh sách chất hiển thị đúng.

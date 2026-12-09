@@ -197,19 +197,32 @@ void main() {
     expect((t.widget(find.byKey(const Key('dem_ket_qua'))) as Text).data, '1 kết quả trong 30 loại');
   });
 
-  testWidgets('xếp hạng: chip theo bảng chat, Vitamin C đầu là ớt 250 mg, chỉ loại có số; đổi sang Kali', (t) async {
+  testWidgets('xếp hạng: danh sách chất theo bảng chat, Vitamin C đầu là ớt 250 mg, chỉ loại có số; đổi sang Kali', (
+    t,
+  ) async {
     await pump(t, RankingScreen(services: fakeServices()));
+    expect((t.widget(find.byKey(const Key('chat_dang_chon'))) as Text).data, 'Vitamin C');
+    await t.tap(find.byKey(const Key('chon_chat')));
+    await t.pumpAndSettle();
     for (final c in kDb['chat']!) {
-      expect(find.text(c['ten_hien_thi'] as String), findsOneWidget);
+      expect(find.byKey(ValueKey('muc_chat_${c['ma']}')), findsOneWidget);
     }
+    await t.tapAt(const Offset(10, 10)); // đóng danh sách, không đổi chất
+    await t.pumpAndSettle();
+    expect((t.widget(find.byKey(const Key('chat_dang_chon'))) as Text).data, 'Vitamin C');
     expect((t.widget(find.byKey(const Key('hang_1'))) as Text).data, 'Ớt');
     expect(find.text('250'), findsOneWidget);
     expect(find.text('88,1 mg'), findsOneWidget); // súp lơ xanh, hạng 2
     expect(find.text('Nhãn'), findsOneWidget);
     expect(find.text('9,6 mg'), findsOneWidget); // thanh long
     expect(find.text('Chôm chôm'), findsNothing); // không có số vitamin C
-    await t.tap(find.text('Kali'));
+    await t.tap(find.byKey(const Key('chon_chat')));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('muc_chat_kali')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('muc_chat_kali')));
+    await t.pumpAndSettle();
+    expect((t.widget(find.byKey(const Key('chat_dang_chon'))) as Text).data, 'Kali');
     expect((t.widget(find.byKey(const Key('hang_1'))) as Text).data, 'Sầu riêng');
     expect(find.text('Thanh long'), findsNothing); // không có số kali
   });

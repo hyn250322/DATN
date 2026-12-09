@@ -34,7 +34,7 @@ class NoiDungLuuY extends StatelessWidget {
 }
 
 /// Phiên bản ứng dụng; phải trùng versionName trong pubspec.yaml (test/gioi_thieu_test.dart kiểm).
-const kPhienBanApp = '1.2.0';
+const kPhienBanApp = '1.2.1';
 
 /// Dòng phiên bản trên trang Giới thiệu: app + model (version, nguon_run trong model_config.json).
 String phienBanText(ModelConfig c) =>
